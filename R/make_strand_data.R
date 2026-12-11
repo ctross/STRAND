@@ -15,6 +15,9 @@
 #' @param block_covariates A data.frame of group IDs (e.g., ethnicity, class, religion, etc.) corresponding to the individuals in the 'self_report' network(s). Each variable should be provided as a factor.
 #' @param individual_covariates An N_id by N_parameters dataframe of all individual-level covariates that are to be included in the model.
 #' @param dyadic_covariates A named list of N_id by N_id by N_dyadic_parameters matrices.
+#' @param cu_ID A string giving the colname of the clustering unit ID variable in individual_covariates. Clustering unit SRM models require such a variable to be included. The rownames of cu_individual_covariates and cu_dyadic_covariates must match these IDs.
+#' @param cu_individual_covariates An N_cu by N_cu_parameters dataframe of all individual-level (that is, non-dyadic) clustering unit covariates that are to be included in the model.
+#' @param cu_dyadic_covariates A named list of N_cu by N_cu by N_cu_dyadic_parameters matrices.
 #' @param exposure A named list of matrices matched to the self_report matrices. If self_report is a count data set with binomial outcomes, then this variable holds the sample size information.
 #' @param m_e_data A list of integer vectors: list(sampled=sampled, sampled_exposure=sampled_exposure, sampled_mask=sampled_mask, detected=detected, detected_exposure=detected_exposure, detected_mask=detected_mask), to be used in measurement error models.
 #' @param mask A list of matrices matched to the self_report matrices. If mask[i,j,m]==0, then ties between i and j in layer m are detectable. If mask[i,j,m]==1, then i to j ties in layer m are censored (e.g., if i and j were monkeys kept in different enclosures).
@@ -37,6 +40,7 @@
 #'
 
 make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, link_mode=NULL, ground_truth=NULL, block_covariates=NULL, individual_covariates=NULL, dyadic_covariates=NULL, 
+                            cu_ID=NULL, cu_individual_covariates=NULL, cu_dyadic_covariates=NULL, 
                             exposure=NULL, m_e_data = NULL, mask=NULL, diffusion_outcome = NULL, diffusion_exposure = NULL, diffusion_mask = NULL, multiplex = FALSE, longitudinal = FALSE, 
                             directed = TRUE, imputation = FALSE, check_data_organization = TRUE, check_standardization = TRUE, standardization_threshold = c(0.5, 2)){
 
@@ -259,6 +263,21 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
          if(!is.null(dyadic_covariates)){ 
          if(!is.list(dyadic_covariates)) stop("dyadic_covariates must be a list of matrices.")
          } 
+
+         # Check cu_ID data
+         if(!is.null(cu_ID)){ 
+         if(!is.character(cu_ID)) stop("cu_ID must be a string. It should be a column name in individual_covariates, which links each individual to the rownames of the clustering unit data.")
+         } 
+
+         # Check cu_individual_covariates data
+         if(!is.null(cu_individual_covariates)){ 
+         if(!is.data.frame(cu_individual_covariates)) stop("cu_individual_covariates must be a data frame.")
+         }
+
+         # Check cu_dyadic data
+         if(!is.null(cu_dyadic_covariates)){ 
+         if(!is.list(cu_dyadic_covariates)) stop("cu_dyadic_covariates must be a list of matrices.")
+         } 
           
          ###################### Check rownames and colnames
          if(check_data_organization==TRUE){
@@ -305,6 +324,55 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
           if(all(rownames(block_covariates) == node_names)==FALSE) stop("block_covariates must have same rownames as outcome matrix.")
          }
          }
+
+         if(!is.null(cu_ID)){ 
+          pull_col = function(x, Y){
+           if(!x %in% names(Y)){
+            stop("Cluster unit ID column not found in individual_covariates: ", x)
+           }
+           return(Y[[x]])
+           }
+
+          if(check_data_organization == FALSE){stop("check_data_organization cannot be set to false if multi-level clustering unit data are provided.")}
+          if(is.null(cu_individual_covariates)){stop("If cu_ID is provided, then cu_individual_covariates must be provided, and minimally contain rownames.")}
+
+          if(anyDuplicated(rownames(cu_individual_covariates))>0){stop("rownames of cu_individual_covariates must be unique.")}
+
+         cluster_label_name = pull_col(cu_ID, individual_covariates)
+
+
+        if(!is.null(cu_individual_covariates)){ 
+          if(is.null(rownames(cu_individual_covariates))) stop("cu_individual_covariates must have rownames.")
+          if(all(cluster_label_name %in% rownames(cu_individual_covariates))==FALSE) stop("cu_individual_covariates must have rownames and be defined for all labels in cu_ID. Check that every individual in individual_covariates has a clustering unit ID that appears as a rowname in cu_individual_covariates.")
+         }
+
+        if(!is.null(cu_dyadic_covariates)){ 
+         for(i in 1:length(cu_dyadic_covariates)){
+          if(is.null(rownames(cu_dyadic_covariates[[i]]))) stop("All cluster unit dyadic layers must have rownames.")
+          if(is.null(colnames(cu_dyadic_covariates[[i]]))) stop("All cluster unit dyadic layers must have colnames.")
+          if(all(cluster_label_name %in% rownames(cu_dyadic_covariates[[i]]))==FALSE) stop("All cluster unit dyadic matrices must have the same colnames and be defined for all labels in cu_ID. Check that every individual in individual_covariates has a clustering unit ID that appears as a rowname in cu_individual_covariates.")
+          if(all(cluster_label_name %in% colnames(cu_dyadic_covariates[[i]]))==FALSE) stop("All cluster unit dyadic matrices must have the same rownames and be defined for all labels in cu_ID. Check that every individual in individual_covariates has a clustering unit ID that appears as a rowname in cu_individual_covariates.")
+
+          if(all(rownames(cu_dyadic_covariates[[i]]) == rownames(cu_individual_covariates))==FALSE) stop("All dyadic matrices must have the same rownames and match cu_individual_covariates.")
+          if(all(colnames(cu_dyadic_covariates[[i]]) == rownames(cu_individual_covariates))==FALSE) stop("All dyadic matrices must have the same colnames and match cu_individual_covariates.")
+         }}
+
+         cu_ID_numeric = rep(NA, length(cluster_label_name))
+
+         for(i in 1:length(cluster_label_name)){
+          cu_ID_numeric[i] = which(rownames(cu_individual_covariates)==cluster_label_name[i])
+         }
+
+         N_cu = length(rownames(cu_individual_covariates))
+
+         } else{
+           N_cu =0
+           cu_ID_numeric = rep(0, dim(self_report[[1]])[1])
+
+           if(!is.null(cu_individual_covariates)){stop("If cu_ID is not provided, then cu_individual_covariates cannot be provided.")}
+           if(!is.null(cu_dyadic_covariates)){stop("If cu_ID is not provided, then cu_dyadic_covariates cannot be provided.")}
+         }
+
 
          ############################################################################# Process data
          N_id =  dim(self_report[[1]])[1]
@@ -424,18 +492,75 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
 
          }
 
+
+       if(is.null(cu_individual_covariates)){
+          N_individual_predictors_cu = 0
+          individual_predictors_cu = 0
+         } else{
+          N_individual_predictors_cu = dim(cu_individual_covariates)[2]  
+          individual_predictors_cu = cu_individual_covariates
+
+         if(check_standardization == TRUE){
+            for(i in 1:dim(cu_individual_covariates)[2]){
+              if(is_numeric_not_binary(cu_individual_covariates[,i])==TRUE){
+                sd_test = sd(cu_individual_covariates[,i],na.rm=TRUE)
+                if(sd_test > standardization_threshold[1] & sd_test < standardization_threshold[2]){
+                    # All good
+                  } else{
+                    stop(paste0("Column ", i, " in cu_individual_covariates has not been standardized. Use standardize_strand(). \n Setting: 'check_standardization = FALSE' turns off this error check. \n Predictors in STRAND models should generally be standardized, igonore at your own risk."))
+                  }
+              }
+            }
+          }
+
+
+         }
+
+
+        if(is.null(cu_dyadic_covariates)){
+          N_dyadic_predictors_cu = 0
+          dyadic_predictors_cu = 0
+         } else{
+          N_dyadic_predictors_cu = length(cu_dyadic_covariates)
+          dyadic_predictors_cu = cu_dyadic_covariates
+
+          if(check_standardization == TRUE){
+            for(i in 1:length(cu_dyadic_covariates)){
+              if(is_numeric_not_binary(cu_dyadic_covariates[[i]])==TRUE){
+                sd_test = sd(cu_dyadic_covariates[[i]],na.rm=TRUE)
+                if(sd_test > standardization_threshold[1] & sd_test < standardization_threshold[2]){
+                    # All good
+                  } else{
+                    stop(paste0("Element ", i, " in cu_dyadic_covariates has not been standardized. Use standardize_strand(). \n Setting: 'check_standardization = FALSE' turns off this error check. \n Predictors in STRAND models should generally be standardized, igonore at your own risk."))
+                  }
+              }
+            }
+          }
+
+
+         }
+
+
+
+
          ############################################################################# Determine legal models
          if(multiplex==FALSE){
           if(longitudinal==TRUE){
             supported_models = c("Longitudinal")
             } else{
          if(N_responses==1){
-          if(is.null(m_e_data)){
+
+          if(!is.null(cu_ID)){
+            supported_models = c("SRM", "SBM", "SRM+SBM", "SRM+SBM+CU")
+            }else{
+            if(is.null(m_e_data)){
             supported_models = c("SRM", "SBM", "SRM+SBM")
             } else{
             supported_models = c("SRM", "SBM", "SRM+SBM","SRM+SBM+ME")
             }
-         } 
+         }
+          }
+ 
 
          if(N_responses==2 & N_networktypes==2){
           supported_models = c("LNM")
@@ -444,9 +569,10 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
          if(N_responses==2 & N_networktypes==3){
           supported_models = c("LNM","LNM+Flows")
          }
+
          }} else{
           if(N_responses > 1){
-           supported_models = c("Multiplex")
+           supported_models = c("Multiplex", "Multiplex-DimReduction")
           }
          }
 
@@ -524,8 +650,17 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
      diffusion_outcomes = diffusion_outcome,
      diffusion_exposure = diffusion_exposure,
      diffusion_mask = diffusion_mask,
-     imputation = ifelse(imputation==TRUE, 1, 0)
+     imputation = ifelse(imputation==TRUE, 1, 0),
+     N_cu = N_cu,                                                                                                          
+     N_individual_predictors_cu = N_individual_predictors_cu,                                       
+     N_dyadic_predictors_cu =  N_dyadic_predictors_cu,  
+     individual_predictors_cu = individual_predictors_cu,      
+     dyadic_predictors_cu = dyadic_predictors_cu,
+     CU = cu_ID_numeric
      )
+
+
+
     
     if(imputation == FALSE){
       # GPT recursive wizardry
