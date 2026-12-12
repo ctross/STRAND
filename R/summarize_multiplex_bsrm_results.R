@@ -178,9 +178,9 @@ summarize_multiplex_bsrm_results = function(input, include_samples=TRUE, HPDI=0.
      Q2 = dim(input$data$target_set)[2]-1
      Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(N_responses + Q1*N_responses), ncol=7)
-     results_srm_target = matrix(NA, nrow=(N_responses + Q2*N_responses), ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(N_responses + Q3*N_responses), ncol=7)
+     results_srm_focal = matrix(NA, nrow=(N_responses + Q1*N_responses), ncol=10)
+     results_srm_target = matrix(NA, nrow=(N_responses + Q2*N_responses), ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(N_responses + Q3*N_responses), ncol=10)
 
     ######### Calculate all focal effects
      for(q in 1:N_responses){
@@ -231,7 +231,7 @@ summarize_multiplex_bsrm_results = function(input, include_samples=TRUE, HPDI=0.
     ######### Calculate all corr and block effects
     layer_names_long = c(paste0(layer_names, " (out)"), paste0(layer_names, " (in)"))
     layer_names_long2 = c(paste0(layer_names, " (i to j)"), paste0(layer_names, " (j to i)"))
-     results_srm_base = matrix(NA, nrow = (N_responses + (2*N_responses*(2*N_responses-1)) + N_responses*dim(block_effects)[3]), ncol=7)
+     results_srm_base = matrix(NA, nrow = (N_responses + (2*N_responses*(2*N_responses-1)) + N_responses*dim(block_effects)[3]), ncol=10)
      ticker = 0
      
     for(q in 1:N_responses){
@@ -239,7 +239,7 @@ summarize_multiplex_bsrm_results = function(input, include_samples=TRUE, HPDI=0.
      if(outcome_mode == 4){
         results_srm_base[ticker,] = sum_stats(paste0("error sd - ", layer_names[q]), samples$srm_model_samples$error_sd[,q], HPDI)
         } else{
-        results_srm_base[ticker,] = c(paste0("error sd - ", layer_names[q]), rep(NA,6))     
+        results_srm_base[ticker,] = c(paste0("error sd - ", layer_names[q]), rep(NA,9))     
         }
      }
 
@@ -297,14 +297,14 @@ summarize_multiplex_bsrm_results = function(input, include_samples=TRUE, HPDI=0.
 
    ############# Finally, merge all effects into a list
      for(i in 1:4)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c( "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
           
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")  
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")  
 
    res_final = list(summary=df, summary_list=results_list)
 

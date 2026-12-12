@@ -59,8 +59,8 @@ exclude=c("false positive rate intercept, layer 1",
 "focal effects sd",                                            
 "target effects sd",                                            
 "dyadic effects sd",                                                         
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")   
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")   
 
 df = df[which(!df$Variable %in% exclude),]
 }
@@ -79,16 +79,16 @@ include=c("false positive rate intercept, layer 1",
 "focal effects sd",                                            
 "target effects sd",                                            
 "dyadic effects sd",                                                         
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")   
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")   
 
 unit=c("false positive rate intercept, layer 1",               
 "false positive rate intercept, layer 2",                                  
 "recall rate of true ties intercept, layer 1",          
 "recall rate of true ties intercept, layer 2",                          
 "theta intercept, layer 1 to 2",                                                                                                             
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")
 
 df = df[which(df$Variable %in% include),]
 
@@ -109,8 +109,8 @@ if(normalized==TRUE) {
  
  df$Site = site
 
-df$Variable[which(df$Variable=="focal-target effects rho (generalized recipocity)")] = "focal-target effects rho"
-df$Variable[which(df$Variable=="dyadic effects rho (dyadic recipocity)")] = "dyadic effects rho"
+df$Variable[which(df$Variable=="focal-target effects rho (generalized reciprocity)")] = "focal-target effects rho"
+df$Variable[which(df$Variable=="dyadic effects rho (dyadic reciprocity)")] = "dyadic effects rho"
 
 df$Submodel = factor(df$SubModel)
 df$Submodel = factor(df$SubModel, levels=c("False positive rate", "Recall of true ties","Theta: question-order effects",

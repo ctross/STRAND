@@ -156,7 +156,7 @@ parameters{
 transformed parameters{
     matrix[2*N_responses, 2*N_responses] G_corr; 
     matrix[2*N_responses, 2*N_responses] D_corr; 
-    matrix[2*N_responses, 2*N_responses] G_cu_corr; 
+    matrix[3*N_responses, 3*N_responses] G_cu_corr; 
     matrix[2*N_responses, 2*N_responses] D_cu_corr; 
 
     G_corr = tcrossprod(sr_L); 
@@ -326,7 +326,7 @@ generated quantities{
     //# compute posterior prob of each network tie
     matrix[N_id*export_network, N_id*export_network] p;
     array[N_id*export_network] vector[2*export_network] sr;
-    array[N_cu*export_network] vector[2*export_network] cu_sr;
+    array[N_cu*export_network] vector[3*export_network] cu_sr;
     matrix[N_id*export_network, N_id*export_network] dr;
     matrix[N_cu*export_network, N_cu*export_network] cu_dr;
 

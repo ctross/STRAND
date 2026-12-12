@@ -93,9 +93,9 @@ summarize_srm_results = function(input, include_samples=TRUE, HPDI=0.9){
     Q2 = dim(input$data$target_set)[2]-1
     Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
      results_srm_focal[1,] = sum_stats("focal effects sd", samples$srm_model_samples$focal_target_sd[,1], HPDI)
      if(Q1>0){
@@ -126,22 +126,22 @@ summarize_srm_results = function(input, include_samples=TRUE, HPDI=0.9){
       }
      results_list[[3]] = results_srm_dyadic
 
-     results_srm_base = matrix(NA, nrow=4, ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+     results_srm_base = matrix(NA, nrow=4, ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
      results_srm_base[3,] = sum_stats("intercept, any to any", samples$srm_model_samples$block_parameters[,1,1], HPDI)
      
 
      if(outcome_mode == 4){
         results_srm_base[4,] = sum_stats("error sd", c(samples$srm_model_samples$error_sd), HPDI)
         } else{
-        results_srm_base[4,] = c("error sd", rep(NA,6))     
+        results_srm_base[4,] = c("error sd", rep(NA,9))     
         }
      
      results_list[[4]] = results_srm_base
 
      for(i in 1:4)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
 
      names(results_list) = c( "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
@@ -149,7 +149,7 @@ summarize_srm_results = function(input, include_samples=TRUE, HPDI=0.9){
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
    res_final = list(summary=df, summary_list=results_list)
 

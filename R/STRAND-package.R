@@ -1,9 +1,11 @@
-#' STRAND: Social network analysis and simulation in R using Stan
+#' STRAND: Social network analysis and simulation in R using Stan and Numpyro
 #'
 #' The STRAND package provides four categories of important functions:
 #' network simulation functions, network analysis functions, summary functions, and results visualization functions.
 #'
 #' If you use STRAND, please cite us: 
+#' 
+#' Ross, C. T., Kajokaite, K., Pinkney, S., & Sosa, S. (2025). Bayesian multiplex network models in R using STRAND: methods for biologists and social scientists. Royal Society Open Science, 12(10), 250555.
 #'
 #' Ross, C. T., McElreath, R., and Redhead, D. (2024). Modelling animal network data in R using STRAND. Journal of Animal Ecology, 93(3), 254-266.
 #' 

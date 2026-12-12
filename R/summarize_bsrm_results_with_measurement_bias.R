@@ -135,11 +135,11 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
      Q4 = dim(input$data$sampling_set)[2]-1
      Q5 = dim(input$data$censoring_set)[2]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_sampling = matrix(NA, nrow=(2+Q4) , ncol=7)
-     results_srm_censoring = matrix(NA, nrow=(2+Q5) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_sampling = matrix(NA, nrow=(2+Q4) , ncol=10)
+     results_srm_censoring = matrix(NA, nrow=(2+Q5) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
     ######### Calculate all focal effects
      results_srm_focal[1,] = sum_stats("focal effects sd", samples$srm_model_samples$focal_target_sd[,1], HPDI)
@@ -198,9 +198,9 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
      results_list[[3]] = results_srm_dyadic
 
     ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
  
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
@@ -237,7 +237,7 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
 
    ############# Finally, merge all effects into a list
      for(i in 1:6)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c( "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates", "Sampling estimates", "Censoring estimates")
           

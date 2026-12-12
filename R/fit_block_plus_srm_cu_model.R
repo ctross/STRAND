@@ -232,6 +232,8 @@ fit_block_plus_social_relations_cu_model = function(data,
     data$individual_predictors = NULL
     data$dyadic_predictors = NULL
     data$block_predictors = NULL
+    data$individual_predictors_cu = NULL
+    data$dyadic_predictors_cu = NULL
 
     if(mode=="mcmc"){
       fit = model$sample(
@@ -264,10 +266,6 @@ fit_block_plus_social_relations_cu_model = function(data,
       
       fit = fit_bsrm_cu_with_numpyro(data, mcmc_parameters)
     }
-
-
-  fit=0
-
     
     # Return results
     end_time = Sys.time()

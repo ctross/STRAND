@@ -572,7 +572,7 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
 
          }} else{
           if(N_responses > 1){
-           supported_models = c("Multiplex", "Multiplex-DimReduction")
+           supported_models = c("Multiplex", "Multiplex_Dimension_Reduction")
           }
          }
 

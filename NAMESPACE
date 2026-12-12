@@ -16,13 +16,18 @@ export(colMaxs)
 export(colMins)
 export(convert_posterior)
 export(create_strand_venv)
+export(cu_edgelist_from_dyadic_edgelist)
+export(cu_to_dyad_map)
+export(cu_to_indiv_map)
 export(dyadic_set_to_long)
 export(fit_NBDA_model)
 export(fit_block_model)
+export(fit_block_plus_social_relations_cu_model)
 export(fit_block_plus_social_relations_model)
 export(fit_block_plus_social_relations_model_missings)
 export(fit_block_plus_social_relations_model_with_measurement_bias)
 export(fit_block_plus_social_relations_model_with_measurement_bias_missings)
+export(fit_bsrm_cu_with_numpyro)
 export(fit_bsrm_with_numpyro)
 export(fit_downstream_nodal_model)
 export(fit_latent_network_model)
@@ -78,6 +83,7 @@ export(simulate_diffusion)
 export(simulate_longitudinal_network)
 export(simulate_multiplex_network)
 export(simulate_sbm_network)
+export(simulate_sbm_plus_srm_cu_network)
 export(simulate_sbm_plus_srm_network)
 export(simulate_sbm_plus_srm_network_with_measurement_bias)
 export(simulate_selfreport_network)
@@ -87,6 +93,7 @@ export(strand_VPCs)
 export(strand_caterpillar_plot)
 export(sum_stats)
 export(summarize_bm_results)
+export(summarize_bsrm_cu_results)
 export(summarize_bsrm_results)
 export(summarize_bsrm_results_with_measurement_bias)
 export(summarize_downstream_nodal_results)
@@ -99,21 +106,26 @@ export(summarize_nbda_results)
 export(summarize_srm_results)
 export(summarize_strand_results)
 export(target_set_to_long)
+export(within_set_to_long)
 importFrom(grDevices,terrain.colors)
 importFrom(graphics,pairs)
 importFrom(jsonlite,read_json)
-importFrom(stats,complete.cases)
-importFrom(stats,median)
-importFrom(stats,model.frame)
-importFrom(stats,model.matrix)
-importFrom(stats,na.omit)
-importFrom(stats,na.pass)
-importFrom(stats,pnorm)
-importFrom(stats,rbeta)
-importFrom(stats,rbinom)
-importFrom(stats,rgamma)
-importFrom(stats,rnorm)
-importFrom(stats,rpois)
-importFrom(stats,sd)
-importFrom(utils,download.file)
-importFrom(utils,modifyList)
+importFrom(stats,
+  complete.cases,
+  median,
+  model.frame,
+  model.matrix,
+  na.omit,
+  na.pass,
+  pnorm,
+  rbeta,
+  rbinom,
+  rgamma,
+  rnorm,
+  rpois,
+  sd
+)
+importFrom(utils,
+  download.file,
+  modifyList
+)

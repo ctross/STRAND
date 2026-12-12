@@ -13,6 +13,9 @@ make_strand_data(
   block_covariates = NULL,
   individual_covariates = NULL,
   dyadic_covariates = NULL,
+  cu_ID = NULL,
+  cu_individual_covariates = NULL,
+  cu_dyadic_covariates = NULL,
   exposure = NULL,
   m_e_data = NULL,
   mask = NULL,
@@ -48,6 +51,12 @@ Data is presumed to be organized such that ground_truth[[t]][i,j] represents obs
 \item{individual_covariates}{An N_id by N_parameters dataframe of all individual-level covariates that are to be included in the model.}
 
 \item{dyadic_covariates}{A named list of N_id by N_id by N_dyadic_parameters matrices.}
+
+\item{cu_ID}{A string giving the colname of the clustering unit ID variable in individual_covariates. Clustering unit SRM models require such a variable to be included. The rownames of cu_individual_covariates and cu_dyadic_covariates must match these IDs.}
+
+\item{cu_individual_covariates}{An N_cu by N_cu_parameters dataframe of all individual-level (that is, non-dyadic) clustering unit covariates that are to be included in the model.}
+
+\item{cu_dyadic_covariates}{A named list of N_cu by N_cu by N_cu_dyadic_parameters matrices.}
 
 \item{exposure}{A named list of matrices matched to the self_report matrices. If self_report is a count data set with binomial outcomes, then this variable holds the sample size information.}
 

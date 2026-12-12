@@ -63,7 +63,7 @@ summarize_downstream_nodal_results = function(input, include_samples=TRUE, HPDI=
     ################### Regression model
      Q1 = dim(input$data$focal_set)[2]-1
 
-     results_srm_focal = matrix(NA, nrow=(4+Q1) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(4+Q1) , ncol=10)
 
     ######### Calculate all focal effects
      results_srm_focal[1,] = sum_stats("intercept", samples$srm_model_samples$intercept, HPDI)
@@ -98,14 +98,14 @@ summarize_downstream_nodal_results = function(input, include_samples=TRUE, HPDI=
 
    ############# Finally, merge all effects into a list
      for(i in 1:1)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c("Downstream nodal model")
           
    results_out = rbind(results_srm_focal)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
    res_final = list(summary=df, summary_list=results_list)
 

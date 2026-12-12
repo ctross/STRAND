@@ -110,10 +110,10 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
     Q2 = dim(input$data$target_set)[2]-1
     Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_ind_focal = matrix(NA, nrow=((Q0)+1) , ncol=7)
-     results_srm_focal = matrix(NA, nrow=(Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(Q2) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(Q3) , ncol=7)
+     results_srm_ind_focal = matrix(NA, nrow=((Q0)+1) , ncol=10)
+     results_srm_focal = matrix(NA, nrow=(Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(Q2) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(Q3) , ncol=10)
 
      results_srm_ind_focal[1,] = sum_stats("Individual learning propensity (focal), intercept", samples$srm_model_samples$lambda, HPDI)
 
@@ -157,7 +157,7 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
      results_list[[4]] = results_srm_dyadic
 
       ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow=dim(block_effects)[2], ncol=7)
+     results_srm_base = matrix(NA, nrow=dim(block_effects)[2], ncol=10)
  
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
@@ -194,7 +194,7 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
      results_list[[5]] = results_srm_base
 
 
-     results_srm_base_extra = matrix(NA, nrow=3, ncol=7)
+     results_srm_base_extra = matrix(NA, nrow=3, ncol=10)
      
      if(input$data$ces_settings == 1){
      results_srm_base_extra[1,] = sum_stats("Out-to-In share (CES)", samples$srm_model_samples$alpha, HPDI)
@@ -218,7 +218,7 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
 
 
      for(i in 1:6)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c( "Individual learning propensity", "Social learning propensity: Focal", "Social learning propensity: Target", 
                               "Social learning propensity: Dyadic", "Social learning propensity: Block", "CES function parameters")
@@ -226,7 +226,7 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
    res_final = list(summary=df, summary_list=results_list)
 

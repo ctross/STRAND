@@ -60,7 +60,7 @@ fit_multiplex_model_dimension_reduction = function(data,
         stop("fit_multiplex_model_dimension_reduction() requires a data object of class: STRAND Data Object. Please use make_strand_data() to build your data list.")
     }
 
-    if(!("Multiplex" %in% attributes(data)$supported_models)){
+    if(!("Multiplex_Dimension_Reduction" %in% attributes(data)$supported_models)){
         stop("The supplied data are not appropriate for a multiplex block plus social relations model. Please ensure that a list of >1 networks is provided as the output layer.")
     }
 

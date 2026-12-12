@@ -177,11 +177,11 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
      Q2 = dim(input$data$target_set)[2]-1
      Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
-     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*2) , ncol=7)
+     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*2) , ncol=10)
 
     ######### Calculate all loadings
     for(m in 1:input$data$N_responses){
@@ -227,15 +227,15 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
      results_list[[4]] = results_srm_dyadic
 
     ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow = 2 + input$data$N_responses + dim(block_effects)[2], ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+     results_srm_base = matrix(NA, nrow = 2 + input$data$N_responses + dim(block_effects)[2], ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
       
       for(q in 1:input$data$N_responses){
         if(outcome_mode == 4){
         results_srm_base[2+q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
         } else{
-        results_srm_base[2+q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,6))     
+        results_srm_base[2+q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,9))     
         }
       }
 
@@ -276,14 +276,14 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
 
    ############# Finally, merge all effects into a list
      for(i in 1:5)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c("Layer loadings", "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
           
    results_out = rbind(results_srm_loadings, results_srm_focal, results_srm_target, results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
    res_final = list(summary=df, summary_list=results_list)
 

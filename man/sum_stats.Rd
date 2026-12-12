@@ -4,7 +4,7 @@
 \alias{sum_stats}
 \title{A function to summarize samples}
 \usage{
-sum_stats(y, x, z)
+sum_stats(y, x, z, extras = TRUE)
 }
 \arguments{
 \item{y}{A string.}
@@ -12,6 +12,8 @@ sum_stats(y, x, z)
 \item{x}{Samples.}
 
 \item{z}{HPDI level}
+
+\item{extras}{Add ess and rhat}
 }
 \value{
 A vector of summaries.

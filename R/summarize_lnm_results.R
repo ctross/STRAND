@@ -146,7 +146,7 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
      results_list = list()
     ################### FPR model
      Q = dim(input$data$fpr_set)[2]-1
-     results_fpr = matrix(NA, nrow=(4+(Q*2)), ncol=7)
+     results_fpr = matrix(NA, nrow=(4+(Q*2)), ncol=10)
 
      results_fpr[1,] = sum_stats("false positive rate intercept, layer 1", samples$measurement_model_samples$false_positive_rate_intercept[,1], HPDI)
      results_fpr[2,] = sum_stats("false positive rate intercept, layer 2", samples$measurement_model_samples$false_positive_rate_intercept[,2], HPDI)
@@ -165,7 +165,7 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
 
     ################### RTT model
      Q = dim(input$data$rtt_set)[2]-1
-     results_rtt = matrix(NA, nrow=(4+(Q*2)), ncol=7)
+     results_rtt = matrix(NA, nrow=(4+(Q*2)), ncol=10)
 
      results_rtt[1,] = sum_stats("recall rate of true ties intercept, layer 1", samples$measurement_model_samples$recall_of_true_ties_intercept[,1], HPDI)
      results_rtt[2,] = sum_stats("recall rate of true ties intercept, layer 2", samples$measurement_model_samples$recall_of_true_ties_intercept[,2], HPDI)
@@ -184,7 +184,7 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
 
     ################### Theta model
      Q = dim(input$data$theta_set)[2]-1
-     results_theta = matrix(NA, nrow=(2+(Q)), ncol=7)
+     results_theta = matrix(NA, nrow=(2+(Q)), ncol=10)
 
      results_theta[1,] = sum_stats("theta intercept, layer 1 to 2", c(samples$measurement_model_samples$theta_intercept), HPDI)
      results_theta[2,] = sum_stats("theta sd, layer 1 to 2", c(samples$measurement_model_samples$theta_sd), HPDI)
@@ -205,9 +205,9 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
     Q2 = dim(input$data$target_set)[2]-1
     Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
      ######### Calculate all focal effects
      results_srm_focal[1,] = sum_stats("focal effects sd", samples$srm_model_samples$focal_target_sd[,1], HPDI)
@@ -242,9 +242,9 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
      results_list[[6]] = results_srm_dyadic
 
      ######### Calculate all other effects
-     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
 
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
@@ -278,14 +278,14 @@ summarize_lnm_results = function(input, include_samples=TRUE, HPDI=0.9){
   ############# Finally, merge all effects into a list
 
      for(i in 1:7)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c("False positive rate", "Recall of true ties", "Theta: question-order effects", "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
           
    results_out = rbind(measurement_results, results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
 
    res_final = list(summary=df, summary_list=results_list)
