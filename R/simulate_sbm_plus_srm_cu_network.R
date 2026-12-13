@@ -3,60 +3,33 @@
 #' This is a function to simulate single layer network data with a stochastic block structure, sender-receiver effects, and dyadic reciprocity. This function
 #' is essentially the union of a social relations model and a stochastic block model. Includes SRM structure at both individual and clustering unit level.
 #'
-#' @param 
-#' N_id Number of individuals.
-#' @param 
-#' N_cu Number of clustering units.
-#' @param 
-#' B List of matrices that hold intercept and offset terms. Log-odds. The first matrix should be  1 x 1 with the value being the intercept term.
-#' @param 
-#' V Number of blocking variables in B.
-#' @param 
-#' groups Dataframe of the block IDs of each individual for each variable in B.
-#' @param 
-#' sr_mu Mean A vector for sender and receivier random effects. In most cases, this should be c(0,0).
-#' @param 
-#' dr_mu Mean A for dyadic random effects. In most cases, this should be 0.
-#' @param 
-#' sr_sigma A standard deviation vector for sender and receivier random effects. The first element controls node-level variation in out-degree, the second in in-degree.
-#' @param 
-#' dr_sigma Standard deviation for dyadic random effects.
-#' @param 
-#' sr_rho Correlation of sender-receiver effects (i.e., generalized reciprocity).
-#' @param 
-#' dr_rho Correlation of dyad effects (i.e., dyadic reciprocity).
-#' @param
-#' cu_dr_mu Mean for dyadic random effects. In most cases, this should be 0.
-#' @param 
-#' cu_dr_sigma Standard deviation for dyadic random effects.
-#' @param 
-#' cu_dr_rho Correlation of dyad effects (i.e., dyadic reciprocity).
-#' @param 
-#' cu_sr_mu Mean A vector for sender and receivier random effects. In most cases, this should be c(0,0,0).
-#' @param 
-#' cu_sr_sigma A standard deviation vector for sender, receivier, and within cu random effects. The first element controls cu-level variation in out-degree, the second in in-degree, and finally in within cu.
-#' @param 
-#' cu_sr_rho Correlation of sender-receiver-within cu effects (i.e., generalized reciprocity).
-#' @param 
-#' mode Outcome mode: can be "bernoulli", "poisson", or "binomial".
-#' @param 
-#' individual_predictors An N_id by N_individual_parameters matrix of covariates.
-#' @param 
-#' dyadic_predictors An N_id by N_id by N_dyadic_parameters array of covariates.
-#' @param 
-#' individual_effects A 2 by N_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). 
-#' The second row gives effects of target characteristics (on in-degree).
-#' @param 
-#' dyadic_effects An N_dyadic_parameters vector of slopes.
-#' @param 
-#' cu_individual_predictors An N_cu by N_cu_individual_parameters matrix of covariates.
-#' @param 
-#' cu_dyadic_predictors An N_cu by N_cu by N_cu_dyadic_parameters array of covariates.
-#' @param 
-#' cu_individual_effects A 3 by N_cu_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). 
-#' The second row gives effects of target characteristics (on in-degree). And third on within cu.
-#' @param 
-#' cu_dyadic_effects An N_cu_dyadic_parameters vector of slopes.
+#' @param N_id Number of individuals.
+#' @param N_cu Number of clustering units.
+#' @param CU Clustering units of each individual.
+#' @param B List of matrices that hold intercept and offset terms. Log-odds. The first matrix should be  1 x 1 with the value being the intercept term.
+#' @param V Number of blocking variables in B.
+#' @param groups Dataframe of the block IDs of each individual for each variable in B.
+#' @param sr_mu Mean A vector for sender and receivier random effects. In most cases, this should be c(0,0).
+#' @param dr_mu Mean A for dyadic random effects. In most cases, this should be 0.
+#' @param sr_sigma A standard deviation vector for sender and receivier random effects. The first element controls node-level variation in out-degree, the second in in-degree.
+#' @param dr_sigma Standard deviation for dyadic random effects.
+#' @param sr_rho Correlation of sender-receiver effects (i.e., generalized reciprocity).
+#' @param dr_rho Correlation of dyad effects (i.e., dyadic reciprocity).
+#' @param cu_dr_mu Mean for dyadic random effects. In most cases, this should be 0.
+#' @param cu_dr_sigma Standard deviation for dyadic random effects.
+#' @param cu_dr_rho Correlation of dyad effects (i.e., dyadic reciprocity).
+#' @param cu_sr_mu Mean A vector for sender and receivier random effects. In most cases, this should be c(0,0,0).
+#' @param cu_sr_sigma A standard deviation vector for sender, receivier, and within cu random effects. The first element controls cu-level variation in out-degree, the second in in-degree, and finally in within cu.
+#' @param cu_sr_rho Correlation of sender-receiver-within cu effects (i.e., generalized reciprocity).
+#' @param mode Outcome mode: can be "bernoulli", "poisson", or "binomial".
+#' @param individual_predictors An N_id by N_individual_parameters matrix of covariates.
+#' @param dyadic_predictors An N_id by N_id by N_dyadic_parameters array of covariates.
+#' @param individual_effects A 2 by N_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree).  The second row gives effects of target characteristics (on in-degree).
+#' @param dyadic_effects An N_dyadic_parameters vector of slopes.
+#' @param cu_individual_predictors An N_cu by N_cu_individual_parameters matrix of covariates.
+#' @param cu_dyadic_predictors An N_cu by N_cu by N_cu_dyadic_parameters array of covariates.
+#' @param cu_individual_effects A 3 by N_cu_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). The second row gives effects of target characteristics (on in-degree). And third on within cu.
+#' @param cu_dyadic_effects An N_cu_dyadic_parameters vector of slopes.
 #' @return A list of objects including: network (an adjacency matrix of binary outcomes), tie_strength (an adjacency matrix with probability weights), 
 #' group_ids (a vector of length N_id, giving the group of each individual), individual_predictors (the supplied covariate data is saved along with the network data), 
 #' and dyadic_predictors (the supplied covariate data is saved along with the network data).

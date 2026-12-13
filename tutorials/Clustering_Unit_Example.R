@@ -159,9 +159,9 @@ fit_np = fit_block_plus_social_relations_cu_model(data=dat,
 )
 
 
-res = summarize_strand_results(fit)
+res_np = summarize_strand_results(fit_np)
 
- fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
+fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
                                                block_regression = ~ Clan,
                                                focal_regression = ~ Emeralds + Gold + Freckles,
                                                target_regression = ~ Emeralds + Gold + Freckles,
@@ -177,7 +177,7 @@ res = summarize_strand_results(fit)
 )
 
 
-df = res$summary
+df = res_np$summary
 colnames(df) = c("Variable",  "Median",  "L",  "H",    "Mean",    "SD", "P", "rhat", "ess_bulk", "ess_tail")
 
 df$Type = c("SD", "Slope","Slope", "Slope",
@@ -222,7 +222,7 @@ df$True = c(sr_sigma[1], individual_effects[1,],
             cu_sr_sigma[2], cu_individual_effects[2,], 
             cu_sr_sigma[3], cu_individual_effects[3,],
             cu_dr_sigma, cu_dyadic_effects,
-            0,
+            cu_sr_mu[3],
             cu_sr_rho[1,2],cu_sr_rho[1,3],cu_sr_rho[2,3],cu_dr_rho)
 
 

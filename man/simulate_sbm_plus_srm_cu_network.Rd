@@ -40,6 +40,8 @@ simulate_sbm_plus_srm_cu_network(
 
 \item{N_cu}{Number of clustering units.}
 
+\item{CU}{Clustering units of each individual.}
+
 \item{B}{List of matrices that hold intercept and offset terms. Log-odds. The first matrix should be  1 x 1 with the value being the intercept term.}
 
 \item{V}{Number of blocking variables in B.}
@@ -76,8 +78,7 @@ simulate_sbm_plus_srm_cu_network(
 
 \item{dyadic_predictors}{An N_id by N_id by N_dyadic_parameters array of covariates.}
 
-\item{individual_effects}{A 2 by N_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). 
-The second row gives effects of target characteristics (on in-degree).}
+\item{individual_effects}{A 2 by N_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree).  The second row gives effects of target characteristics (on in-degree).}
 
 \item{dyadic_effects}{An N_dyadic_parameters vector of slopes.}
 
@@ -85,8 +86,7 @@ The second row gives effects of target characteristics (on in-degree).}
 
 \item{cu_dyadic_predictors}{An N_cu by N_cu by N_cu_dyadic_parameters array of covariates.}
 
-\item{cu_individual_effects}{A 3 by N_cu_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). 
-The second row gives effects of target characteristics (on in-degree). And third on within cu.}
+\item{cu_individual_effects}{A 3 by N_cu_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree). The second row gives effects of target characteristics (on in-degree). And third on within cu.}
 
 \item{cu_dyadic_effects}{An N_cu_dyadic_parameters vector of slopes.}
 }

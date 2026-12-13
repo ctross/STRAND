@@ -85,7 +85,7 @@ Networks typically influence each other. Users may wish to study if outgoing tie
 + Deploy the Multiplex SRM using NumPyro (empirical data): [**NumPyro for the RICH games data**](https://github.com/ctross/STRAND/blob/main/tutorials/JAX_Multiplex_Empirical_Example.R)
 
 
-Multi-level network models 
+Multi-level network models (experimental)
 --------------
 A slightly more advanced use-case is when network data are collected at one level, but researchers hope to learn about network influences at a higher level. For example, individuals may be clustered in households, and a researcher may hope to estimate how wealth differences between households influence the probability of household-to-household ties, adjusting for differences in the number of household members who reported data.
 This model is again a generalization of the SRM that accounts for both dyadic reciprocity (i.e., correlation in dyadic connections) and generalized reciprocity (i.e., correlations in nodal degree), but the model estimates these effects at both the individual- and clustering-unit level. Users can further account for focal, target, dyadic, and block-level covariates using simple lm-style syntax. Here, individual-level and clustering-unit level regressions are provided separately, and the model generates latent household-to-household and individual-to-individual networks. 

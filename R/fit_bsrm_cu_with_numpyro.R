@@ -68,10 +68,7 @@ fit_bsrm_cu_with_numpyro = function(
    print(jax$devices())
   
   numpyro_bsrm_model = NULL
-  # reticulate::source_python(paste0(path.package("STRAND"),"/","numpyro_bsrm_cu.py"))  
-  reticulate::source_python("C:/Users/pound/Desktop/STRAND-cu_support/inst/numpyro_bsrm_cu.py")
-
-
+  reticulate::source_python(paste0(path.package("STRAND"),"/","numpyro_bsrm_cu.py"))  
 
 ########################### NumPyro backend prep
   dyadic_block_set = block_set_to_dyadic_block_set(data$block_set, data$priors)
