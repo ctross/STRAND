@@ -27,7 +27,8 @@ def numpyro_multiplex_dimension_reduction(
     N_var_dyad, 
     N_var_block, 
     N_layers,
-    A_F, A_T, A_D):
+    A_F, A_T, A_D,
+    prior_loadings):
 
     # Observation noise (for Gaussian outcome)
     error_sigma = numpyro.sample("error_sigma", dist.TruncatedNormal(loc=jnp.full((N_layers, 1, 1), prior_23_1), scale=jnp.full((N_layers, 1, 1), prior_23_2), low=jnp.full((N_layers, 1, 1), 0.0)))
@@ -86,9 +87,11 @@ def numpyro_multiplex_dimension_reduction(
 
     # Outcome regression
     alpha = numpyro.sample("alpha", dist.Normal(jnp.zeros((N_layers, 1, 1)), 5.0))
-    beta_raw = numpyro.sample("beta_raw", dist.Normal(jnp.full((N_layers - 1, 1, 1), 3.0), 3.0))
+    pl = jnp.asarray(prior_loadings, dtype=float).reshape(N_layers, 1, 1)
     beta_0 = numpyro.sample("beta_0", dist.TruncatedNormal(loc=6.0, scale=3.0, low=0.0))
-    beta = numpyro.deterministic("beta", jnp.concatenate([jnp.reshape(beta_0, (1, 1, 1)), beta_raw], axis=0))
+    beta_raw = numpyro.sample("beta_raw", dist.Normal(jnp.full((N_layers - 1, 1, 1), 6.0), 3.0))
+    beta_unscaled = jnp.concatenate([jnp.reshape(beta_0, (1, 1, 1)), beta_raw], axis=0)
+    beta = numpyro.deterministic("beta", beta_unscaled * pl)
 
     with numpyro.handlers.mask(mask=keep_mask):
         if outcome_mode == 1:
@@ -107,5 +110,3 @@ def numpyro_multiplex_dimension_reduction(
     # Store correlation matrices for diagnostics
     numpyro.deterministic("G_corr", jnp.matmul(sr_L, sr_L.T))
     numpyro.deterministic("D_corr", jnp.matmul(dr_L, dr_L.T))
-
-

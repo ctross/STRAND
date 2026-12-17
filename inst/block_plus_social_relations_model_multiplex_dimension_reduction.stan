@@ -28,10 +28,12 @@ data{
     int link_mode;                              //# Link type
     real expected_ties;                         //# Density measure to stop reflection loading
     int stop_reflection_invariance;             //# Boolean to turn on penalty
+    real penalty_raw;                           //# penalty term on sparsity
+    vector[N_responses] prior_loadings;         //#         
 }
 
 transformed data{
-  //# Refactor to the first predictor slot, becuase it is unity
+  //# Refactor to the first predictor slot, because it is unity
     matrix[N_id, N_params[1]-1] focal_predictors;           //# Same as focal_set without first column
     matrix[N_id, N_params[2]-1] target_predictors;          //# Same as target_set without first column
     array[N_id, N_id, N_params[3]-1] real dyad_predictors;  //# Same as dyad_set without first shelf
@@ -82,7 +84,7 @@ transformed data{
      }}
     
     S = expected_ties;
-    penalty = S^(1/priors[19,1]);
+    penalty = S^(1/penalty_raw);
 }
 
 parameters{
@@ -122,6 +124,10 @@ transformed parameters{
 
     alpha = alpha_raw;
     alpha[1,2] = alpha_1_2;
+
+    for(s in 1:N_responses){
+      alpha[s,2] = alpha_raw[s,2]*prior_loadings[s];
+    }
 }
 
 model{
@@ -134,7 +140,7 @@ model{
     matrix[N_id, N_id] p;                                      //# Scrap  
 
     //# Loading priors
-    to_vector(alpha_raw) ~ normal(3, 3);   
+    to_vector(alpha_raw) ~ normal(6, 3);   
     alpha_1_2 ~ normal(6, 3);
            
     //# Sender-receiver priors for social relations model

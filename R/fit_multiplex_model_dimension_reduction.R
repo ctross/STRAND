@@ -45,6 +45,8 @@ fit_multiplex_model_dimension_reduction = function(data,
                                target_regression,
                                dyad_regression,
                                expected_ties = NULL,
+                               penalty = 2,
+                               prior_loadings = NULL,
                                stop_reflection_invariance = TRUE,
                                return_predicted_network = FALSE,
                                mode="mcmc",
@@ -83,6 +85,18 @@ fit_multiplex_model_dimension_reduction = function(data,
     if(attributes(data)$directed == "undirected" & (focal_regression != target_regression) ){
         warning("You have an undirected outcome, but focal_regression and target_regression are not equal. 
         In undirected models, these should be the same. Rethink your model.")
+    }
+    
+    if(is.null(prior_loadings)){
+     stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers.")
+    } 
+
+    if(prior_loadings[1] != 1){
+     stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers. The first cell must be 1.")
+    } 
+
+    if(data$N_responses != length(prior_loadings)){
+        stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers.")
     }
     
     ############################################################################# Prepare data and parse formulas
@@ -148,6 +162,8 @@ fit_multiplex_model_dimension_reduction = function(data,
     ############### Priors
     data$export_network = ifelse(return_predicted_network==TRUE, 1, 0)
 
+    data$penalty_raw = penalty
+
     if(is.null(expected_ties)){
      data$expected_ties = (0.15*data$N_id)^2 
      } else{
@@ -165,6 +181,8 @@ fit_multiplex_model_dimension_reduction = function(data,
     } else{
      data$stop_reflection_invariance = 0    
     }
+
+    data$prior_loadings = prior_loadings
 
     ############################################################################# Fit model
     mcmc_parameters = merge_mcmc_parameters(mcmc_parameters)
