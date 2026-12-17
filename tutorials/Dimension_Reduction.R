@@ -11,7 +11,7 @@ library(STRAND)
 
 # Make data
 set.seed(1)
-N_id = 60
+N_id = 40
 
 # Covariates
 Kinship = standardize_strand(rlkjcorr( 1 , N_id , eta=1.5 ))
@@ -164,7 +164,7 @@ fit_np = fit_multiplex_model_dimension_reduction(
  return_predicted_network = TRUE,
  expected_ties = 150,
  penalty = 2.5,
- prior_loadings = c(1,1,1,1,-1),
+ prior_loadings = c(1,1,1,1,-1), 
  stop_reflection_invariance = TRUE,
  mcmc_parameters = list(
    chains = 1, 
@@ -197,8 +197,8 @@ fit_stan = fit_multiplex_model_dimension_reduction(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.98)
 )
@@ -212,5 +212,10 @@ par(mfrow=c(2,3))
 image(apply(res_np$samples$predicted_network_sample, 2:3, mean))
 image(G$tie_strength)
 plot(c(apply(res_np$samples$predicted_network_sample, 2:3, mean)), c(G$tie_strength))
+
+image(apply(res_stan$samples$predicted_network_sample, 2:3, mean))
+image(G$tie_strength)
+plot(c(apply(res_stan$samples$predicted_network_sample, 2:3, mean)), c(G$tie_strength))
+
 
 
