@@ -11,6 +11,8 @@ fit_multiplex_model_dimension_reduction(
   target_regression,
   dyad_regression,
   expected_ties = NULL,
+  penalty = 2,
+  prior_loadings = NULL,
   stop_reflection_invariance = TRUE,
   return_predicted_network = FALSE,
   mode = "mcmc",
