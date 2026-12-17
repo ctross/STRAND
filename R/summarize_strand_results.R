@@ -77,6 +77,11 @@ summarize_strand_results = function(input, include_samples=TRUE, HPDI=0.9){
        res = summarize_bsrm_cu_results(input=input, include_samples=include_samples, HPDI=HPDI)
       }
 
+    if(attributes(input)$model_type == "Multiplex_Dimension_Reduction+CU"){
+       res = summarize_multiplex_dimension_reduction_cu_results(input=input, include_samples=include_samples, HPDI=HPDI)
+      }
+      
+
     return(res)
 }
 

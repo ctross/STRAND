@@ -297,7 +297,7 @@ fit_multiplex_model_dimension_reduction_cu = function(data,
       print("The NumPyro back-end is a new option, we recommend cross-checking final model fits against Stan models fit with 'mcmc'.")
       print("In particular, we have noticed a higher frequency of stuck chains. Be sure to check ESS and rhat values post-fitting.")
       
-      fit = fit_bsrm_cu_with_numpyro(data, mcmc_parameters)
+      fit = fit_multiplex_dimension_reduction_cu_with_numpyro(data, mcmc_parameters)
     }
     
     # Return results

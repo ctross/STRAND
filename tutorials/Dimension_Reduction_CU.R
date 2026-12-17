@@ -13,8 +13,8 @@
  set.seed(1)
  V = 2            # One blocking variable
  G = 3            # Three categories in this variable
- N_id = 60        # Number of people
- N_cu = 15        # Number of households
+ N_id = 40        # Number of people
+ N_cu = 12        # Number of households
 
  B1 = matrix(-13, nrow=1, ncol=1)
  B2 = matrix(0, nrow=G, ncol=G)
@@ -212,11 +212,11 @@ fit_np = fit_multiplex_model_dimension_reduction_cu(
  cu_target_regression = ~ Land + Trees,
  cu_within_regression = ~ Land + Trees,
  cu_between_regression = ~ Distance + WealthDifference,
- mode="numpyro",
+ mode="mcmc",
  return_predicted_network = TRUE,
- expected_ties = 150,
+ expected_ties = 250,
  penalty = 2.5,
- prior_loadings = c(1,1,1,1,-1), 
+ prior_loadings = c(1,1,1,-1), 
  stop_reflection_invariance = TRUE,
  mcmc_parameters = list(
    chains = 1, 
