@@ -572,7 +572,11 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
 
          }} else{
           if(N_responses > 1){
-           supported_models = c("Multiplex", "Multiplex_Dimension_Reduction")
+            if(!is.null(cu_ID)){
+               supported_models = c("Multiplex", "Multiplex_Dimension_Reduction", "Multiplex_Dimension_Reduction+CU")
+              }{
+               supported_models = c("Multiplex", "Multiplex_Dimension_Reduction")
+              }
           }
          }
 
@@ -659,9 +663,6 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
      CU = cu_ID_numeric
      )
 
-
-
-    
     if(imputation == FALSE){
       # GPT recursive wizardry
       has_na = function(x){

@@ -145,7 +145,7 @@ for(s in 1:2){
                         link_mode="logit"
                         )
 
-fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
+fit_stan = fit_block_plus_social_relations_model_cu(data=dat,
                                                block_regression = ~ Clan,
                                                focal_regression = ~ Emeralds + Gold + Freckles,
                                                target_regression = ~ Emeralds + Gold + Freckles,
@@ -163,7 +163,7 @@ fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
 
  res_stan = summarize_strand_results(fit_stan)
 
-fit_np = fit_block_plus_social_relations_cu_model(data=dat,
+fit_np = fit_block_plus_social_relations_model_cu(data=dat,
                                                block_regression = ~ Clan,
                                                focal_regression = ~ Emeralds + Gold + Freckles,
                                                target_regression = ~ Emeralds + Gold + Freckles,
