@@ -160,7 +160,7 @@ parameters{
     vector[N_params_cu[4]-1] cu_between_effects;   
 
     //# Error in Gaussian model
-    real<lower=0> error_sigma;  
+    vector<lower=0>[N_responses] error_sigma; 
 
     //# Loading parameters
     vector[N_responses] alpha_intecept_raw; 
