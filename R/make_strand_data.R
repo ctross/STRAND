@@ -574,7 +574,7 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
           if(N_responses > 1){
             if(!is.null(cu_ID)){
                supported_models = c("Multiplex", "Multiplex_Dimension_Reduction", "Multiplex_Dimension_Reduction+CU")
-              }{
+              }else{
                supported_models = c("Multiplex", "Multiplex_Dimension_Reduction")
               }
           }
