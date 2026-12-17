@@ -115,9 +115,9 @@ cu_Rho_dr[1,2] = cu_Rho_dr[2,1] = cu_dr_rho
 cu_Rho_sr = cu_sr_rho
 
 # Varying effects on individuals
-sr = matrix(NA, nrow=N_id, ncol=2)
+sr_pure = sr = matrix(NA, nrow=N_id, ncol=2)
 for( i in 1:N_id){
- sr[i,] = rmvnorm2(1 , Mu=sr_mu, sigma=sr_sigma, Rho=Rho_sr ) 
+ sr_pure[i,] = sr[i,] = rmvnorm2(1 , Mu=sr_mu, sigma=sr_sigma, Rho=Rho_sr ) 
 
  if(!is.null(individual_predictors)){
   sr[i,1] = sr[i,1] + sum(individual_effects[1,]*individual_predictors[i,]) 
@@ -126,9 +126,9 @@ for( i in 1:N_id){
  }
 
 # Varying effects on households
- cu_sr = matrix(NA, nrow=N_cu, ncol=3)
+ cu_sr_pure = cu_sr = matrix(NA, nrow=N_cu, ncol=3)
 for( i in 1:N_cu){
- cu_sr[i,] = rmvnorm2(1 , Mu=cu_sr_mu, sigma=cu_sr_sigma, Rho=cu_Rho_sr ) 
+ cu_sr_pure[i,] = cu_sr[i,] = rmvnorm2(1 , Mu=cu_sr_mu, sigma=cu_sr_sigma, Rho=cu_Rho_sr ) 
 
  if(!is.null(cu_individual_predictors)){
   cu_sr[i,1] = cu_sr[i,1] + sum(cu_individual_effects[1,]*cu_individual_predictors[i,]) 
@@ -138,10 +138,13 @@ for( i in 1:N_cu){
  }
 
  # cu dyadic effects. Loop over upper triangle and create ties from i to j, and j to i
- cu_dr = matrix(NA, nrow=N_cu, ncol=N_cu)
+ cu_dr_pure = cu_dr = matrix(NA, nrow=N_cu, ncol=N_cu)
  for( i in 1:(N_cu-1) ){
   for( j in (i+1):N_cu){
-    cu_dr_scrap = rmvnorm2(1, Mu=rep(cu_dr_mu,2), sigma=rep(cu_dr_sigma,2), Rho=cu_Rho_dr)
+   cu_dr_scrap = rmvnorm2(1, Mu=rep(cu_dr_mu,2), sigma=rep(cu_dr_sigma,2), Rho=cu_Rho_dr)
+
+    cu_dr_pure[i,j] = cu_dr_scrap[1] 
+    cu_dr_pure[j,i] = cu_dr_scrap[2] 
 
    if(!is.null(cu_dyadic_predictors)){
     cu_dr_scrap[1] = cu_dr_scrap[1] + sum(cu_dyadic_effects*cu_dyadic_predictors[i,j,]) 
@@ -153,11 +156,12 @@ for( i in 1:N_cu){
  }}
 
  for(i in 1:N_cu){
+  cu_dr_pure[i,i] = cu_sr_pure[i,3]
   cu_dr[i,i] = cu_sr[i,3] 
  }
 
 # Build true network
-dr = p = y_true = matrix(NA, N_id, N_id)
+dr_pure = dr = p = y_true = matrix(NA, N_id, N_id)
 samps = matrix(rpois(N_id^2, 15), nrow=N_id, ncol=N_id)
 
 # Loop over upper triangle and create ties from i to j, and j to i
@@ -176,6 +180,9 @@ for ( i in 1:(N_id-1) ){
     B_i_j[v] =  B[[v]][groups[i,v] , groups[j,v] ]
     B_j_i[v] =  B[[v]][groups[j,v] , groups[i,v] ]
   }
+
+ dr_pure[i,j] = dr_scrap[1] 
+ dr_pure[j,i] = dr_scrap[2] 
 
  dr[i,j] = dr_scrap[1] + sum(B_i_j)
  dr[j,i] = dr_scrap[2] + sum(B_j_i)
@@ -214,7 +221,9 @@ for ( i in 1:N_id ){
  }
 
 return(list(network=y_true, tie_strength=p,  group_ids=groups, individual_predictors=individual_predictors, dyadic_predictors=dyadic_predictors, cu_ids=CU,
-            cu_individual_predictors=cu_individual_predictors, cu_dyadic_predictors=cu_dyadic_predictors, sr=sr, dr=dr, cu_sr=cu_sr, cu_dr=cu_dr, samps=samps))
+            cu_individual_predictors=cu_individual_predictors, cu_dyadic_predictors=cu_dyadic_predictors, sr=sr, dr=dr, cu_sr=cu_sr, cu_dr=cu_dr, samps=samps,
+            sr_pure=sr_pure, dr_pure=dr_pure, cu_sr_pure=cu_sr_pure, cu_dr_pure=cu_dr_pure
+            ))
 }
 
 

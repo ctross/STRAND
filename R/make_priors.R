@@ -76,7 +76,7 @@ make_priors = function(priors_to_change=NULL, include_rownames=FALSE){
   priors[17,1] = 2.5
   priors[18,1] = 2.5
 
-  priors[19,1] = 1.5
+  priors[19,1] = 2
 
   priors[20,1] = 3
   priors[20,2] = 1

@@ -134,8 +134,8 @@ model{
     matrix[N_id, N_id] p;                                      //# Scrap  
 
     //# Loading priors
-    to_vector(alpha_raw) ~ normal(0, 5);   
-    alpha_1_2 ~ normal(3, 3);
+    to_vector(alpha_raw) ~ normal(3, 3);   
+    alpha_1_2 ~ normal(6, 3);
            
     //# Sender-receiver priors for social relations model
     for(i in 1:N_id)

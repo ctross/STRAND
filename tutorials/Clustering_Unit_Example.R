@@ -5,18 +5,21 @@
  library(GGally)
 
  set.seed(1)
- V = 1            # One blocking variable
+ V = 2            # One blocking variable
  G = 3            # Three categories in this variable
- N_id = 270       # Number of people
- N_cu = 70        # Number of households
+ N_id = 170       # Number of people
+ N_cu = 15        # Number of households
 
- B = matrix(-19, nrow=G, ncol=G)
- diag(B) = -10.5 # Block matrix
+ B1 = matrix(-13, nrow=1, ncol=1)
+ B2 = matrix(0, nrow=G, ncol=G)
+ diag(B2) = c(1.5, 1, 2)
 
- B[1,3] = -16.9
- B[3,2] = -13.9
+ B2[1,3] = -1
+ B2[3,2] = -0.5
 
+ Intercept = rep("Any", N_id)
  Clan = sample(c("Darmok", "Jalad", "Tanagra"), N_id, replace=TRUE)
+
  CU = sample(1:N_cu, size=N_id, replace=TRUE)
 
  dd = data.frame(ID=c(1:N_id),
@@ -62,16 +65,16 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
  CUDyadicPreds[,,2] = WealthDifference
 
 
-  individual_effects=cbind(c(1.7, -2.3), c(-1.1, 0.99), c(1.2, 2.4))
-  dyadic_effects=c(1.3, -0.8)
-  cu_individual_effects=cbind(c(1.2, -1.3, 2.5),c(2.5, 2.5, -1.5))
-  cu_dyadic_effects=c(-2.3, 1.8)
-  sr_sigma = c(1.9, 0.8) 
-  sr_rho = -0.5
-  dr_sigma = 1.2
+  individual_effects=cbind(c(0.7, -0.3), c(-0.1, 0.09), c(0.2, 0.4))
+  dyadic_effects=c(0.3, -0.8)
+  cu_individual_effects=cbind(c(0.2, -0.3, 0.5),c(0.5, 0.5, 0.5))
+  cu_dyadic_effects=c(-0.3, 0.8)
+  sr_sigma = c(0.9, 0.8) 
+  sr_rho = -0.75
+  dr_sigma = 2.2
   dr_rho = 0.7
-  cu_sr_sigma = c(0.3, 1.5, 1.2)
-  cu_sr_mu = c(0, 0, 1.9)                                                      
+  cu_sr_sigma = c(1.3, 1.5, 3.7)
+  cu_sr_mu = c(0, 0, 4.1)                                                      
   cu_sr_rho = matrix(c(1.00,  0.59,  0.34, 0.59,  1.00, -0.55, 0.34, -0.55,  1.00), nrow = 3, byrow = TRUE)
   cu_dr_sigma = 3.3
   cu_dr_rho = 0.7
@@ -80,9 +83,9 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
                           N_id = N_id, 
                           N_cu=N_cu, 
                           CU=CU, 
-                          B=list(B=B), 
+                          B=list(B1=B1, B2=B2), 
                           V=V, 
-                          groups=data.frame(Clan=factor(Clan)),
+                          groups=data.frame(Intercept=factor(Intercept), Clan=factor(Clan)),
                           individual_predictor=data.frame(dd$Emeralds, dd$Gold, dd$Freckles), 
                           individual_effects=individual_effects,
                           dyadic_predictor=DyadicPreds, 
@@ -104,20 +107,20 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
                                 )
 
  Net = graph_from_adjacency_matrix(A$network, mode = c("directed"))
- V(Net)$color = c("turquoise4","gray13", "goldenrod3")[A$group_ids$Clan]
+ V(Net)$color = rainbow(N_cu)[A$cu_ids]
 
  bob = ggnet2(Net, size = 6, color = "color",layout.par = list(repulse.rad = 10, area = 300))
  bob
 
 
 
-block_stuff = data.frame(Clan=factor(Clan))
+block_covariates = data.frame(Clan=factor(Clan))
 individual_covariates = data.frame(IndID=paste0("Ind_", c(1:N_id)), ClusterID=paste0("Group_", CU), Emeralds = dd$Emeralds, Gold = dd$Gold, Freckles = dd$Freckles)
 dyadic_covariates = list(IncomeDifference = IncomeDifference, KindnessDifference = KindnessDifference)
 cu_individual_covariates = data.frame(Land = standardize_strand(cu$Land), Trees = cu$Trees)
 cu_dyadic_covariates = list(Distance = Distance, WealthDifference = WealthDifference)
 
-rownames(block_stuff) = rownames(individual_covariates) = individual_covariates$IndID
+rownames(block_covariates) = rownames(individual_covariates) = individual_covariates$IndID
 rownames(A$network) = colnames(A$network) = individual_covariates$IndID
 
 for(s in 1:2){
@@ -133,7 +136,7 @@ for(s in 1:2){
 
  dat = make_strand_data(outcome = list(Outcome=A$network),
                         cu_ID = "ClusterID",
-                        block_covariates = block_stuff, 
+                        block_covariates = block_covariates, 
                         individual_covariates = individual_covariates, 
                         dyadic_covariates = dyadic_covariates,
                         cu_individual_covariates = cu_individual_covariates, 
@@ -141,25 +144,6 @@ for(s in 1:2){
                         outcome_mode="bernoulli",
                         link_mode="logit"
                         )
-
-
-fit_np = fit_block_plus_social_relations_cu_model(data=dat,
-                                               block_regression = ~ Clan,
-                                               focal_regression = ~ Emeralds + Gold + Freckles,
-                                               target_regression = ~ Emeralds + Gold + Freckles,
-                                               dyad_regression = ~ IncomeDifference + KindnessDifference,
-                                               cu_focal_regression = ~ Land + Trees,
-                                               cu_target_regression = ~ Land + Trees,
-                                               cu_within_regression = ~ Land + Trees,
-                                               cu_between_regression = ~ Distance + WealthDifference,
-                                               mode="numpyro",
-                                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                          iter_warmup = 1000, iter_sampling = 1000,
-                                                                          max_treedepth = NULL, adapt_delta = 0.98)
-)
-
-
-res_np = summarize_strand_results(fit_np)
 
 fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
                                                block_regression = ~ Clan,
@@ -177,7 +161,30 @@ fit_stan = fit_block_plus_social_relations_cu_model(data=dat,
 )
 
 
-df = res_np$summary
+ res_stan = summarize_strand_results(fit_stan)
+
+fit_np = fit_block_plus_social_relations_cu_model(data=dat,
+                                               block_regression = ~ Clan,
+                                               focal_regression = ~ Emeralds + Gold + Freckles,
+                                               target_regression = ~ Emeralds + Gold + Freckles,
+                                               dyad_regression = ~ IncomeDifference + KindnessDifference,
+                                               cu_focal_regression = ~ Land + Trees,
+                                               cu_target_regression = ~ Land + Trees,
+                                               cu_within_regression = ~ Land + Trees,
+                                               cu_between_regression = ~ Distance + WealthDifference,
+                                               mode="numpyro",
+                                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1, seed=7,
+                                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                                          max_treedepth = NULL, adapt_delta = 0.98)
+)
+
+
+res_np = summarize_strand_results(fit_np)
+
+
+make_plot = function(X){
+  df = X$summary
+
 colnames(df) = c("Variable",  "Median",  "L",  "H",    "Mean",    "SD", "P", "rhat", "ess_bulk", "ess_tail")
 
 df$Type = c("SD", "Slope","Slope", "Slope",
@@ -212,12 +219,12 @@ df$Category2 = c("SD", "Sender","Sender", "Sender",
                  "Within",
                  "Rho","Rho","Rho","Rho")
 
-Offset = -8.9   # The data had no intercept parameter, but the model does, so we have to shift these data points
+Offset = 6.4   # The data had no intercept parameter, but the model does, so we have to shift these data points
 
 df$True = c(sr_sigma[1], individual_effects[1,],
             sr_sigma[2], individual_effects[2,],
             dr_sigma, dyadic_effects, sr_rho, dr_rho, NA,
-            Offset-Offset, B[1,]-Offset, B[2,]-Offset, B[3,]-Offset,
+            Offset-Offset, B2[1,]-Offset, B2[2,]-Offset, B2[3,]-Offset,
             cu_sr_sigma[1], cu_individual_effects[1,],
             cu_sr_sigma[2], cu_individual_effects[2,], 
             cu_sr_sigma[3], cu_individual_effects[3,],
@@ -232,7 +239,18 @@ df$H = as.numeric(as.character(df$H))
 
 df = df[which(df$Variable != "offset, Any to Any"),]
 
-testfit = ggplot(df,aes(x=Variable,y=Median,ymin=L,ymax=H, group=Type, color=Type))+ 
+return(df)
+}
+
+df_np = make_plot(res_np)
+df_np$Engine = "NumPyro"
+
+df_stan = make_plot(res_stan)
+df_stan$Engine = "Stan"
+
+df = rbind(df_stan, df_np)
+
+testfit = ggplot(df, aes(x=Variable,y=Median,ymin=L,ymax=H, group=Engine, color=Engine))+ 
      geom_linerange(size=1.25, position = position_dodge(width = 0.5))+
      geom_point(size=2, position = position_dodge(width = 0.5))+
      geom_point(aes(x=Variable,y=True),size=2, position = position_dodge(width = 0.5), color="darkred")+

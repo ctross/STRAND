@@ -86,8 +86,8 @@ def numpyro_multiplex_dimension_reduction(
 
     # Outcome regression
     alpha = numpyro.sample("alpha", dist.Normal(jnp.zeros((N_layers, 1, 1)), 5.0))
-    beta_raw = numpyro.sample("beta_raw", dist.Normal(jnp.zeros((N_layers - 1, 1, 1)), 5.0))
-    beta_0 = numpyro.sample("beta_0", dist.TruncatedNormal(loc=3.0, scale=3.0, low=0.0))
+    beta_raw = numpyro.sample("beta_raw", dist.Normal(jnp.full((N_layers - 1, 1, 1), 3.0), 3.0))
+    beta_0 = numpyro.sample("beta_0", dist.TruncatedNormal(loc=6.0, scale=3.0, low=0.0))
     beta = numpyro.deterministic("beta", jnp.concatenate([jnp.reshape(beta_0, (1, 1, 1)), beta_raw], axis=0))
 
     with numpyro.handlers.mask(mask=keep_mask):

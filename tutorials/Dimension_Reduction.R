@@ -154,7 +154,30 @@ dat = make_strand_data(
 )
 
 # Model 
-fit = fit_multiplex_model_dimension_reduction(
+fit_np = fit_multiplex_model_dimension_reduction(
+ data=dat,
+ block_regression = ~ Merica + Quantum,
+ focal_regression = ~ Mass,
+ target_regression = ~ Mass,
+ dyad_regression = ~ Kinship * Dominant,
+ mode="numpyro",
+ return_predicted_network = TRUE,
+ mcmc_parameters = list(
+   chains = 1, 
+   parallel_chains = 1, 
+   refresh = 1, 
+   iter_warmup = 1000, 
+   iter_sampling = 1000,
+   init=0, 
+   max_treedepth = 12, 
+   adapt_delta = 0.98)
+)
+
+# Check fit and loadings
+res_np = summarize_strand_results(fit_np)
+
+# Model 
+fit_stan = fit_multiplex_model_dimension_reduction(
  data=dat,
  block_regression = ~ Merica + Quantum,
  focal_regression = ~ Mass,
@@ -166,20 +189,20 @@ fit = fit_multiplex_model_dimension_reduction(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 500, 
-   iter_sampling = 500, 
+   iter_warmup = 1000, 
+   iter_sampling = 1000, 
    max_treedepth = 12, 
    adapt_delta = 0.98)
 )
 
 # Check fit and loadings
-res = summarize_strand_results(fit)
+res_stan = summarize_strand_results(fit_stan)
 
 ##########################################
 # Check latent network recovery
-par(mfrow=c(1,3))
-image(apply(res$samples$predicted_network_sample, 2:3, mean))
+par(mfrow=c(2,3))
+image(apply(res_np$samples$predicted_network_sample, 2:3, mean))
 image(G$tie_strength)
-plot(c(apply(res$samples$predicted_network_sample, 2:3, mean)), c(G$tie_strength))
+plot(c(apply(res_np$samples$predicted_network_sample, 2:3, mean)), c(G$tie_strength))
 
 

@@ -80,7 +80,7 @@ create_strand_venv = function(rebuild = FALSE,
     }
    }
 
-   stop("This looks like you first time running a NumPyro model. Your toolchain has now been built, but you need to restart R before changes take effect. Try to run your model in a fresh R session.")
+   message("This looks like you first time running a NumPyro model. Your toolchain has now been built, but you need to restart R before changes take effect. Try to run your model in a fresh R session.")
   }
  
  if(rebuild == FALSE){
