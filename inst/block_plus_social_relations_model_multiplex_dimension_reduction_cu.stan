@@ -169,10 +169,10 @@ parameters{
 }
 
 transformed parameters{
-    matrix[2*N_responses, 2*N_responses] G_corr; 
-    matrix[2*N_responses, 2*N_responses] D_corr; 
-    matrix[3*N_responses, 3*N_responses] G_cu_corr; 
-    matrix[2*N_responses, 2*N_responses] D_cu_corr; 
+    matrix[2, 2] G_corr; 
+    matrix[2, 2] D_corr; 
+    matrix[3, 3] G_cu_corr; 
+    matrix[2, 2] D_cu_corr; 
     matrix[N_responses, 2] alpha; 
 
     G_corr = tcrossprod(sr_L); 
