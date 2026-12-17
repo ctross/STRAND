@@ -86,10 +86,10 @@ def numpyro_multiplex_dimension_reduction(
         numpyro.deterministic("p", p)
 
     # Outcome regression
-    alpha = numpyro.sample("alpha", dist.Normal(jnp.zeros((N_layers, 1, 1)), 5.0))
+    alpha = numpyro.sample("alpha", dist.Normal(jnp.zeros((N_layers, 1, 1)), 2.0))
     pl = jnp.asarray(prior_loadings, dtype=float).reshape(N_layers, 1, 1)
-    beta_0 = numpyro.sample("beta_0", dist.TruncatedNormal(loc=6.0, scale=3.0, low=0.0))
-    beta_raw = numpyro.sample("beta_raw", dist.Normal(jnp.full((N_layers - 1, 1, 1), 6.0), 3.0))
+    beta_0 = numpyro.sample("beta_0", dist.TruncatedNormal(loc=4.0, scale=2.0, low=0.0))
+    beta_raw = numpyro.sample("beta_raw", dist.TruncatedNormal(loc=jnp.full((N_layers - 1, 1, 1), 4.0), scale=2.0, low=0.0))
     beta_unscaled = jnp.concatenate([jnp.reshape(beta_0, (1, 1, 1)), beta_raw], axis=0)
     beta = numpyro.deterministic("beta", beta_unscaled * pl)
 
@@ -110,3 +110,4 @@ def numpyro_multiplex_dimension_reduction(
     # Store correlation matrices for diagnostics
     numpyro.deterministic("G_corr", jnp.matmul(sr_L, sr_L.T))
     numpyro.deterministic("D_corr", jnp.matmul(dr_L, dr_L.T))
+

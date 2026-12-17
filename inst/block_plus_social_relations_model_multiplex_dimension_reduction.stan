@@ -110,7 +110,8 @@ parameters{
     vector<lower=0>[N_responses] error_sigma;  
 
     //# Loading parameters
-    matrix[N_responses, 2] alpha_raw; 
+    vector[N_responses] alpha_intecept_raw; 
+    vector<lower=0>[N_responses] alpha_slope_raw;
     real<lower=0> alpha_1_2;
 }
 
@@ -122,12 +123,12 @@ transformed parameters{
     D_corr = tcrossprod(dr_L);  
     G_corr = tcrossprod(sr_L); 
 
-    alpha = alpha_raw;
-    alpha[1,2] = alpha_1_2;
-
     for(s in 1:N_responses){
-      alpha[s,2] = alpha_raw[s,2]*prior_loadings[s];
+      alpha[s,1] = alpha_intecept_raw[s];
+      alpha[s,2] = alpha_slope_raw[s]*prior_loadings[s];
     }
+
+     alpha[1,2] = alpha_1_2;
 }
 
 model{
@@ -140,8 +141,9 @@ model{
     matrix[N_id, N_id] p;                                      //# Scrap  
 
     //# Loading priors
-    to_vector(alpha_raw) ~ normal(6, 3);   
-    alpha_1_2 ~ normal(6, 3);
+    to_vector(alpha_intecept_raw) ~ normal(0, 2);   
+    to_vector(alpha_raw) ~ normal(4, 2);   
+    alpha_1_2 ~ normal(4, 2);
            
     //# Sender-receiver priors for social relations model
     for(i in 1:N_id)
