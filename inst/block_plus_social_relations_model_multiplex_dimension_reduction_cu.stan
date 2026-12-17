@@ -198,6 +198,7 @@ model{
     vector[2] scrap;                                           //# Local storage  
     array[N_cu] vector[3] cu_sr;                               //# CU Sender and receiver effects
     matrix[N_cu, N_cu] cu_dr;                                  //# CU Dyadic effects
+    matrix[N_id, N_id] p;                                      //# Scrap  
                    
     //# Loading priors
      alpha_intecept_raw ~ normal(0, 2);   
