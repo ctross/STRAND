@@ -45,6 +45,14 @@ fit_multiplex_model_dimension_reduction_cu(
 
 \item{cu_between_regression}{A formula for the clustering-unit predictors of between clustering-unit relationships. This should be specified as in lm(), e.g.: ~ Kinship + Friendship}
 
+\item{expected_ties}{In your latent network, of N_id by N_id nodes, about how many strong ties do you expect? This parameter helps stop reflection invariance. Default is to construct it automatically assuming sparsity: expected_ties = (0.15*N)^2.}
+
+\item{penalty}{Controls the strength of shrinkage of sum(p) towards S. The default of 2 means that the sd of the regularizing priors is of size sqrt(S). Higher numbers force tighter coupling of sum(p) to S, by decreasing the sd.}
+
+\item{prior_loadings}{must be a vector of 1s or -1s. These values determine the direction of loadings onto the latent network. The first element must be 1. After that, -1s mean that the given layer loads opposite of layer 1.}
+
+\item{stop_reflection_invariance}{If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, S^(1/penalty)). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.}
+
 \item{return_predicted_network}{Should predicted tie probabilities be returned? Requires large memory overhead, but can be used to check model fit.}
 
 \item{mode}{A string giving the mode that stan should use to fit the model. "mcmc" via Stan is default and recommended, "numpyro" is substantially faster if you have a Python pipeline. For numpyro models,  mcmc_parameters will have float_type="x64" 

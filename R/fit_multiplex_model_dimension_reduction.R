@@ -12,7 +12,9 @@
 #' @param target_regression A formula for the predictors of in-degree (i.e., target effects, or the effects of individual covariates on incoming ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param dyad_regression A formula for the predictors of dyadic relationships. This should be specified as in lm(), e.g.: ~ Kinship + Friendship
 #' @param expected_ties In your latent network, of N_id by N_id nodes, about how many strong ties do you expect? This parameter helps stop reflection invariance. Default is to construct it automatically assuming sparsity: expected_ties = (0.15*N)^2.
-#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, penalty). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.
+#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, S^(1/penalty)). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.
+#' @param penalty Controls the strength of shrinkage of sum(p) towards S. The default of 2 means that the sd of the regularizing priors is of size sqrt(S). Higher numbers force tighter coupling of sum(p) to S, by decreasing the sd.
+#' @param prior_loadings must be a vector of 1s or -1s. These values determine the direction of loadings onto the latent network. The first element must be 1. After that, -1s mean that the given layer loads opposite of layer 1. 
 #' @param return_predicted_network Should predicted tie probabilities be returned? Requires large memory overhead, but can be used to check model fit.
 #' @param mode A string giving the mode that stan should use to fit the model. "mcmc" via Stan is default and recommended, "numpyro" is substantially faster if you have a Python pipeline. For numpyro models,  mcmc_parameters will have float_type="x64" 
 #' set as default. This helps the HMC run more smoothly, at the cost of speed. For some models, float_type="x32" runs much faster without introducing problems.  Other options are "optim", to

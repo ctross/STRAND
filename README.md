@@ -88,9 +88,13 @@ Networks typically influence each other. Users may wish to study if outgoing tie
 Multi-level network models (experimental)
 --------------
 A slightly more advanced use-case is when network data are collected at one level, but researchers hope to learn about network influences at a higher level. For example, individuals may be clustered in households, and a researcher may hope to estimate how wealth differences between households influence the probability of household-to-household ties, adjusting for differences in the number of household members who reported data.
-This model is again a generalization of the SRM that accounts for both dyadic reciprocity (i.e., correlation in dyadic connections) and generalized reciprocity (i.e., correlations in nodal degree), but the model estimates these effects at both the individual- and clustering-unit level. Users can further account for focal, target, dyadic, and block-level covariates using simple lm-style syntax. Here, individual-level and clustering-unit level regressions are provided separately, and the model generates latent household-to-household and individual-to-individual networks. 
+This model is again a generalization of the SRM that accounts for both dyadic reciprocity (i.e., correlation in dyadic connections) and generalized reciprocity (i.e., correlations in nodal degree), but the model estimates these effects at both the individual- and clustering-unit level. Users can further account for focal, target, dyadic, and block-level covariates using simple lm-style syntax. Here, individual-level and clustering-unit level regressions are provided separately, and the model generates latent household-to-household and individual-to-individual networks. We also provide support for dimension reduction models, where multiple outcome layers are used to estimate a single underlying latent network.
 
 + Multi-level networks (using simulated data): [**Modeling within- and between clustering-unit ties in Stan and JAX**](https://github.com/ctross/STRAND/blob/main/tutorials/Clustering_Unit_Example.R)
+
++ Multi-level networks, with dimension reducation (using simulated data): [**Modeling within- and between clustering-unit ties with dimension reduction in Stan and JAX**](https://github.com/ctross/STRAND/blob/main/tutorials/Dimension_Reduction_CU.R)
+
++ Multi-level networks, with dimension reducation (using ENDOW data): [**An empirical example on food/money lending and household wealth**](https://github.com/ctross/STRAND/blob/main/tutorials/Dimension_Reduction_CU_ENDOW.R)
 
 
 Multiplex dimension-reduction network models (experimental)
