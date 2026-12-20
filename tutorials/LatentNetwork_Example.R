@@ -47,7 +47,6 @@ fit = fit_latent_network_model(data=dat,
                                 fpr_regression = ~ Age + Wealth + Depressed,
                                 rtt_regression = ~ Age + Wealth + Depressed,
                                 theta_regression = ~ 1,
-
                                 mode="mcmc",
                                 return_predicted_network = FALSE,
                                 mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
