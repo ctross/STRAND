@@ -67,6 +67,7 @@ data{
     matrix[23, 2] priors;                      //# Priors in a matrix, see details in the make_priors() function
     int export_network;                        //# Controls export of predictions
     int stop_reflection_invariance;            //# Boolean to turn on penalty
+    real penalty_raw;                          //# penalty term on sparsity
 }
 
 transformed data{
@@ -117,7 +118,7 @@ transformed data{
        }}
    }}
 
-   penalty = S^(1/priors[19,1]);
+   penalty = S^(1/penalty_raw);
 
  //# Make pruned data
   if(N_params[1]>1){

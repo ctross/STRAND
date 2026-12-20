@@ -13,7 +13,8 @@
 #' @param focal_regression A formula for the predictors of out-degree (i.e., focal effects, or the effects of individual covariates on outgoing ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param target_regression A formula for the predictors of in-degree (i.e., target effects, or the effects of individual covariates on incoming ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param dyad_regression A formula for the predictors of dyadic relationships. This should be specified as in lm(),, e.g.: ~ Kinship + Friendship
-#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, penalty). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.
+#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, S^(1/penalty)). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime. S here is the average number of ties in the two layers.
+#' @param penalty Controls the strength of shrinkage of sum(p) towards S. The default of 2 means that the sd of the regularizing priors is of size sqrt(S). Higher numbers force tighter coupling of sum(p) to S, by decreasing the sd.
 #' @param mode A string giving the mode stan should use to fit the model. "mcmc" is default and recommended, and STRAND has functions to make processing the mcmc samples easier. Other options are "optim", to
 #' use the optimizer provided by Stan, and "vb" to run the variational inference routine provided by Stan. "optim" and "vb" are fast and can be used for test runs. To process their output, however,
 #' users must be familar with [cmdstanr](https://mc-stan.org/users/interfaces/cmdstan). We recommmend that users refer to the [Stan user manual](https://mc-stan.org/users/documentation/) for more information about the different modes that Stan can use. 
@@ -51,6 +52,7 @@ fit_latent_network_plus_flows_model = function(data,
                                     target_regression,
                                     dyad_regression,
                                     stop_reflection_invariance = TRUE,
+                                    penalty = 2,
                                     mode="mcmc",
                                     return_predicted_network=FALSE,
                                     mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, 
@@ -179,6 +181,7 @@ fit_latent_network_plus_flows_model = function(data,
 
     ############### Priors
     data$export_network = ifelse(return_predicted_network==TRUE, 1, 0)
+    data$penalty_raw = penalty
 
     if(is.null(priors)){
       data$priors =  make_priors()

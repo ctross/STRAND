@@ -14,6 +14,7 @@ fit_latent_network_plus_flows_model(
   target_regression,
   dyad_regression,
   stop_reflection_invariance = TRUE,
+  penalty = 2,
   mode = "mcmc",
   return_predicted_network = FALSE,
   mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1,
@@ -39,7 +40,9 @@ fit_latent_network_plus_flows_model(
 
 \item{dyad_regression}{A formula for the predictors of dyadic relationships. This should be specified as in lm(),, e.g.: ~ Kinship + Friendship}
 
-\item{stop_reflection_invariance}{If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, penalty). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.}
+\item{stop_reflection_invariance}{If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, S^(1/penalty)). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime. S here is the average number of ties in the two layers.}
+
+\item{penalty}{Controls the strength of shrinkage of sum(p) towards S. The default of 2 means that the sd of the regularizing priors is of size sqrt(S). Higher numbers force tighter coupling of sum(p) to S, by decreasing the sd.}
 
 \item{mode}{A string giving the mode stan should use to fit the model. "mcmc" is default and recommended, and STRAND has functions to make processing the mcmc samples easier. Other options are "optim", to
 use the optimizer provided by Stan, and "vb" to run the variational inference routine provided by Stan. "optim" and "vb" are fast and can be used for test runs. To process their output, however,
