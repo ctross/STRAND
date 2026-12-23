@@ -116,7 +116,7 @@ def numpyro_bsrm_model(
     cu_gr = jnp.transpose(jnp.matmul(cu_sr_sigma_scaled, cu_sr_raw))
     # dim N_cu x 3
 
-    # Map from gr (N x 2) to gr_long (N_dyads x 2)
+    # Map from cu_gr (N x 2) to gr_cu_long (N_dyads x 2)
     i_cu_idx = long_cu_ids_int[:, 0]
     j_cu_idx = long_cu_ids_int[:, 1]
     S_cu_i = cu_gr[i_cu_idx, 0]
