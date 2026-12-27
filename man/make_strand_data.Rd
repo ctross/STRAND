@@ -71,9 +71,10 @@ Data are presumed to be organized such that ground_truth[[t]][i,j] represents ob
 
 \item{diffusion_mask}{An N-vector of indicators for diffusion outcomes that were masked.}
 
-\item{multiplex}{If TRUE, then all layers in outcome are modeled jointly.}
+\item{multiplex}{If TRUE, then all layers in outcome are modeled jointly. If multiplex = TRUE, then all outcome layers represent flows from i to j.}
 
-\item{double_sampled}{This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled.}
+\item{double_sampled}{This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled. For double-sampled networks, data are presumed to be organized such that outcome[[1]][i,j] represents i's reports of transfers from i to j, and outcome[[2]][i,j]
+represents i's reports of transfers from j to i. For example, layer 1 might be i's report of i giving food to j (who did you give to?), while layer 2 might be i's report of j giving food to i (who gave to you?).}
 
 \item{longitudinal}{If TRUE, then checks for longitudinal data structure are performed.}
 

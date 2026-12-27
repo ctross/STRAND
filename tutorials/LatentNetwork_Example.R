@@ -36,7 +36,8 @@ dat = make_strand_data(outcome = outcome,
                        individual_covariates = indiv, 
                        dyadic_covariates = dyad,
                        outcome_mode = "bernoulli",
-                       link_mode = "logit")
+                       link_mode = "logit",
+                       double_sampled = TRUE)
 
 # Run model
 fit = fit_latent_network_model(data=dat,

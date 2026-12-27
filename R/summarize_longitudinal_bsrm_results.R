@@ -79,7 +79,7 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
     samps = convert_posterior(input$fit$get_samples())
 
     if(input$data$coefficient_mode==2){
-        if(length(dim(samps$block_effects))==2) dim(samps$block_effects) = c(dim(samps$block_effects),1)
+        if(length(dim(samps$block_effects))==2) dim(samps$block_effects) = c(dim(samps$block_effects),1) # c(nrow(samps$block_effects), 1, ncol(samps$block_effects)) CHECK
         if(length(dim(samps$dyad_effects))==2) dim(samps$dyad_effects) = c(dim(samps$dyad_effects),1)
         if(length(dim(samps$focal_effects))==2) dim(samps$focal_effects) = c(dim(samps$focal_effects),1)
         if(length(dim(samps$target_effects))==2) dim(samps$target_effects) = c(dim(samps$target_effects),1)

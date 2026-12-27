@@ -25,8 +25,9 @@
 #' @param diffusion_exposure An N-vector matched with the diffusion_outcome matrix. If diffusion_outcome is a count data set with binomial outcomes, then this variable holds the sample size information.
 #' @param diffusion_mask An N-vector of indicators for diffusion outcomes that were masked.
 #' @param directed If TRUE, then STRAND will treat the outcomes as directed. If set to FALSE, STRAND will treat the outcomes as undirected; this leads to some addition checks on model definition.
-#' @param multiplex If TRUE, then all layers in outcome are modeled jointly.
-#' @param double_sampled This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled.
+#' @param multiplex If TRUE, then all layers in outcome are modeled jointly. If multiplex = TRUE, then all outcome layers represent flows from i to j.
+#' @param double_sampled This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled. For double-sampled networks, data are presumed to be organized such that outcome[[1]][i,j] represents i's reports of transfers from i to j, and outcome[[2]][i,j]
+#' represents i's reports of transfers from j to i. For example, layer 1 might be i's report of i giving food to j (who did you give to?), while layer 2 might be i's report of j giving food to i (who gave to you?).
 #' @param imputation If TRUE, then checks for NAs in data are omitted, and supported models will impute the missings.
 #' @param longitudinal If TRUE, then checks for longitudinal data structure are performed.
 #' @param check_data_organization If TRUE, then checks that all colnames and rownames match. This will catch mis-sorted data.
@@ -580,6 +581,10 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
    ############################################################################# Determine legal models
    if(multiplex==TRUE & N_responses==1){stop("Multiplex data must have more than one outcome layer.")}
    if(multiplex==FALSE & N_responses>1 & N_networktypes==1){stop("If data have more than one outcome layer, multiplex should be set to TRUE, unless double_sampled=TRUE is set.")}
+   if(multiplex==TRUE & double_sampled==TRUE){stop("multiplex and double_sampled cannot both be TRUE. Please pick multiplex=TRUE for multiplex models and double_sampled=TRUE for latent network models. These two options make different assumption about how the second layer of ties are organized. Refer to the documentation.")}
+   if(double_sampled==TRUE & N_responses==1){stop("double_sampled data must have more than one outcome layer.")}
+   if(double_sampled==TRUE & N_responses>2){stop("double_sampled data must have exactly two outcome layers.")}
+   if(double_sampled==TRUE){message("double_sampled is set to TRUE: the first outcome layer is i's report of i sending to j, the second outcome layer must be i's report of i receiving ties from j.")}
 
          if(multiplex==FALSE){
           if(longitudinal==TRUE){

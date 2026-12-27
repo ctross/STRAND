@@ -42,6 +42,7 @@ dat = make_strand_data(outcome = outcome,
                        dyadic_covariates = dyad,
                        outcome_mode = "bernoulli",
                        link_mode = "logit",
+                       double_sampled = TRUE,
                        imputation = TRUE) 
 
 ###################################################################
@@ -60,6 +61,7 @@ dat_nas = make_strand_data(outcome = outcome,
                        dyadic_covariates = dyad,
                        outcome_mode = "bernoulli",
                        link_mode = "logit",
+                       double_sampled = TRUE,
                        imputation = TRUE)
 
 # Run model
