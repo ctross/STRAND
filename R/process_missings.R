@@ -56,7 +56,7 @@ process_missings = function(data){
         data$dyad_lims = dyad_lims[, -1, drop=FALSE]
 
             if(N_missing_dyad_set>0){
-            warnings("Missing data detected in the dyadic predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
+            warning("Missing data detected in the dyadic predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
             Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }

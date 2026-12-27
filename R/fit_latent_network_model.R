@@ -51,8 +51,8 @@ fit_latent_network_model = function(data,
                                     focal_regression,
                                     target_regression,
                                     dyad_regression,
-                                    stop_reflection_invariance = TRUE,
-                                    penalty = 2,
+                                    stop_reflection_invariance = FALSE,
+                                    penalty = 1,
                                     mode="mcmc",
                                     return_predicted_network=FALSE,
                                     mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, 
@@ -188,7 +188,7 @@ fit_latent_network_model = function(data,
     if(is.null(priors)){
       data$priors =  make_priors()
       } else{
-    data$priors = priors
+      data$priors = priors
       }
 
     if(stop_reflection_invariance==TRUE){

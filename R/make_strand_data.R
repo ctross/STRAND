@@ -54,6 +54,8 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
            stop("Longitudinal models require single-layer networks.")
          }
 
+         node_names = rownames(self_report[[1]])
+
          ######################################################## Check types
          if(is.null(outcome_mode)){
           stop("outcome_mode must be either bernoulli, binomial, poisson, or gaussian.")
@@ -286,8 +288,7 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
           
          ###################### Check rownames and colnames
          if(check_data_organization==TRUE){
-          node_names = rownames(self_report[[1]])
-
+          
          for(i in 1:length(self_report)){
           if(is.null(rownames(self_report[[i]]))) stop("All outcome layers must have rownames.")
           if(is.null(colnames(self_report[[i]]))) stop("All outcome layers must have colnames.")

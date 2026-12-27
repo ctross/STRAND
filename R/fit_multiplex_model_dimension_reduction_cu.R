@@ -58,9 +58,9 @@ fit_multiplex_model_dimension_reduction_cu = function(data,
                                     cu_within_regression,
                                     cu_between_regression,
                                     expected_ties = NULL,
-                                    penalty = 2,
+                                    penalty = 1,
                                     prior_loadings = NULL,
-                                    stop_reflection_invariance = TRUE,
+                                    stop_reflection_invariance = FALSE,
                                     return_predicted_network = FALSE,
                                     mode="mcmc",
                                     mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, 
@@ -233,22 +233,22 @@ fit_multiplex_model_dimension_reduction_cu = function(data,
 
     data$penalty_raw = penalty
 
-    if(is.null(expected_ties)){
-     data$expected_ties = (0.15*data$N_id)^2 
-     } else{
-     data$expected_ties = expected_ties
-     }
-
     if(is.null(priors)){
       data$priors =  make_priors()
       } else{
-    data$priors = priors
+      data$priors = priors
       }
 
     if(stop_reflection_invariance==TRUE){
+     if(is.null(expected_ties)){
+     stop("If stop_reflection_invariance is TRUE, you must give a prior estimate of expected_ties.")
+     } 
+
      data$stop_reflection_invariance = 1
+     data$expected_ties = expected_ties
     } else{
-     data$stop_reflection_invariance = 0    
+     data$stop_reflection_invariance = 0 
+     data$expected_ties = 1 # scrap   
     }
 
     data$prior_loadings = prior_loadings
