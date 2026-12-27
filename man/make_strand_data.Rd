@@ -23,6 +23,7 @@ make_strand_data(
   diffusion_exposure = NULL,
   diffusion_mask = NULL,
   multiplex = FALSE,
+  double_sampled = FALSE,
   longitudinal = FALSE,
   directed = TRUE,
   imputation = FALSE,
@@ -71,6 +72,8 @@ Data are presumed to be organized such that ground_truth[[t]][i,j] represents ob
 \item{diffusion_mask}{An N-vector of indicators for diffusion outcomes that were masked.}
 
 \item{multiplex}{If TRUE, then all layers in outcome are modeled jointly.}
+
+\item{double_sampled}{This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled.}
 
 \item{longitudinal}{If TRUE, then checks for longitudinal data structure are performed.}
 

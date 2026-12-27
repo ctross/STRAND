@@ -27,14 +27,7 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
     }
 
     if(!attributes(input)$fit_type %in% c("mcmc","numpyro")){
-      if(attributes(input)$fit_type == "vb"){
-         warning("Final, publication-ready model fits for STRAND models should always be produced using MCMC! Variational inference via Pathfinder can be used in Stan
-              during experimental model runs, but final inferences should be based on MCMC sampling. In our tests, Pathfinder results are decently similar to MCMC results, 
-              but often failed to recover strong true effects. ")  
-         } else{
-         stop("Fitted results can only be reorganized for STRAND model objects fit using MCMC. Variational inference or optimization can be used in Stan
-              during experimental model runs, but final inferences should be based on MCMC sampling.")  
-      }    
+         stop("strand_VPCs() can only be used on mcmc or numpyro fits.")   
     }
 
     if(!n_partitions %in% c(3,4,5)){stop("n_partitions must be 3, 4, or 5")}

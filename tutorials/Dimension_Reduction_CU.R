@@ -1,6 +1,5 @@
 #############################################################################################################
 # Multiplex dimension reduction with clustering-unit effects
-# 
 #############################################################################################################
 
 # Load libraries
@@ -200,7 +199,6 @@ dat = make_strand_data(outcome = outcome,
                         )
 
 
-
 # Model 
 fit_np = fit_multiplex_model_dimension_reduction_cu(
  data=dat,
@@ -214,8 +212,8 @@ fit_np = fit_multiplex_model_dimension_reduction_cu(
  cu_between_regression = ~ Distance + WealthDifference,
  mode="numpyro",
  return_predicted_network = TRUE,
- expected_ties = 250,
- penalty = 2.5,
+ expected_ties = 200,
+ penalty = 1.5,
  prior_loadings = c(1,1,1,-1), 
  stop_reflection_invariance = TRUE,
  mcmc_parameters = list(
@@ -285,7 +283,8 @@ colnames(df) = c("Variable",  "Median",  "L",  "H",    "Mean",    "SD", "P", "rh
 df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
             "SD", "Slope","Slope", "Slope",
             "SD", "Slope","Slope", "Slope",
-            "SD", "Slope", "Slope", "Other", "Other", "SD",
+            "SD", "Slope", "Slope", "Other", "Other", 
+            "SD", "SD", "SD", "SD",
             "Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset",
             "SD","Slope", "Slope",
             "SD", "Slope","Slope", 
@@ -294,10 +293,12 @@ df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "L
             "Other",
             "Other","Other","Other","Other")
 
+
 df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
                 "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level",
-                "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level",
+                "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level", 
+                "Loading","Loading","Loading","Loading",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Cluster-level","Cluster-level", "Cluster-level",
                 "Cluster-level", "Cluster-level","Cluster-level", 
@@ -308,7 +309,7 @@ df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading"
 df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
                  "SD", "Sender","Sender", "Sender",
                  "SD", "Receiver","Receiver", "Receiver",
-                 "SD", "Dyadic", "Dyadic", "Rho", "Rho", "SD",
+                 "SD", "Dyadic", "Dyadic", "Rho", "Rho", "Loading", "Loading", "Loading", "Loading",
                  "Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block",
                  "SD", "Sender", "Sender",
                  "SD", "Receiver","Receiver", 
@@ -321,7 +322,7 @@ Offset = 5.4   # The data had no intercept parameter, but the model does, so we 
 
 df$True = c(alpha[,1], alpha[,2], sr_sigma[1], individual_effects[1,],
             sr_sigma[2], individual_effects[2,],
-            dr_sigma, dyadic_effects, sr_rho, dr_rho, NA,
+            dr_sigma, dyadic_effects, sr_rho, dr_rho, NA, NA, NA, NA,
             Offset-Offset, B2[1,]-Offset, B2[2,]-Offset, B2[3,]-Offset,
             cu_sr_sigma[1], cu_individual_effects[1,],
             cu_sr_sigma[2], cu_individual_effects[2,], 

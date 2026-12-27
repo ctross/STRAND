@@ -26,6 +26,7 @@
 #' @param diffusion_mask An N-vector of indicators for diffusion outcomes that were masked.
 #' @param directed If TRUE, then STRAND will treat the outcomes as directed. If set to FALSE, STRAND will treat the outcomes as undirected; this leads to some addition checks on model definition.
 #' @param multiplex If TRUE, then all layers in outcome are modeled jointly.
+#' @param double_sampled This must be set to true if the user wants to run the latent network models. Default is to assume that multiple layers are multiplex and not double sampled.
 #' @param imputation If TRUE, then checks for NAs in data are omitted, and supported models will impute the missings.
 #' @param longitudinal If TRUE, then checks for longitudinal data structure are performed.
 #' @param check_data_organization If TRUE, then checks that all colnames and rownames match. This will catch mis-sorted data.
@@ -41,7 +42,7 @@
 
 make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, link_mode=NULL, ground_truth=NULL, block_covariates=NULL, individual_covariates=NULL, dyadic_covariates=NULL, 
                             cu_ID=NULL, cu_individual_covariates=NULL, cu_dyadic_covariates=NULL, 
-                            exposure=NULL, m_e_data = NULL, mask=NULL, diffusion_outcome = NULL, diffusion_exposure = NULL, diffusion_mask = NULL, multiplex = FALSE, longitudinal = FALSE, 
+                            exposure=NULL, m_e_data = NULL, mask=NULL, diffusion_outcome = NULL, diffusion_exposure = NULL, diffusion_mask = NULL, multiplex = FALSE, double_sampled = FALSE, longitudinal = FALSE, 
                             directed = TRUE, imputation = FALSE, check_data_organization = TRUE, check_standardization = TRUE, standardization_threshold = c(0.5, 2)){
 
          ############################################################################# Check inputs
@@ -123,6 +124,10 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
 
          if(!multiplex %in% c(TRUE, FALSE)){
           stop("multiplex must be either TRUE or FALSE.")
+         }
+
+         if(!double_sampled %in% c(TRUE, FALSE)){
+          stop("double_sampled must be either TRUE or FALSE.")
          }
 
          if(!longitudinal %in% c(TRUE, FALSE)){
@@ -320,6 +325,14 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
           if(all(colnames(exposure[[i]]) == node_names)==FALSE) stop("All exposure matrices must have the same rownames and match outcomes.")
          }}
 
+         if(!is.null(ground_truth)){ 
+         for(i in 1:length(ground_truth)){
+          if(is.null(rownames(ground_truth[[i]]))) stop("All ground_truth layers must have rownames.")
+          if(is.null(colnames(ground_truth[[i]]))) stop("All ground_truth layers must have colnames.")
+          if(all(rownames(ground_truth[[i]]) == node_names)==FALSE) stop("All ground_truth matrices must have the same colnames and match outcomes.")
+          if(all(colnames(ground_truth[[i]]) == node_names)==FALSE) stop("All ground_truth matrices must have the same rownames and match outcomes.")
+         }}
+
          if(!is.null(individual_covariates)){ 
           if(is.null(rownames(individual_covariates))) stop("individual_covariates must have rownames.")
           if(all(rownames(individual_covariates) == node_names)==FALSE) stop("individual_covariates must have same rownames as outcome matrix.")
@@ -399,10 +412,10 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
 
          if(is.null(exposure)){
           exposure_on = 0
-          exposure_risk = array(0, c(N_id, N_id, N_responses))
+          exposure_risk = array(1, c(N_id, N_id, N_responses))
          } else{
           exposure_on = 1
-          exposure_risk = array(NA, c(N_id, N_id, N_responses))
+          exposure_risk = array(1, c(N_id, N_id, N_responses))
           for(i in 1:length(exposure)){
           exposure_risk[,,i] = exposure[[i]]
           }
@@ -411,6 +424,18 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
          for(i in 1:length(self_report)){
           outcomes[,,i] = self_report[[i]]
          }
+
+         if(outcome_mode %in% c("binomial","poisson")){
+          for(y in self_report){
+               if(any(y < 0 | y != round(y), na.rm=TRUE)){stop("In binomial or Poisson models, counts must be non-negative integers.")}
+              }
+             }
+
+         if(outcome_mode == "binomial"){
+          for(i in seq_along(self_report)){
+            if(any(self_report[[i]] > exposure[[i]], na.rm=TRUE)){stop("In binomial models, counts may not exceed exposure.")}
+            }
+           }
 
         if(is.null(block_covariates)){
          block_covariates = rep(1, N_id)
@@ -436,20 +461,27 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
           group_ids = data.frame(group_ids)
           colnames(group_ids) = colnames(block_covariates)
          }
+
+        if(double_sampled==TRUE){
+          if(length(self_report) != 2){stop("If double_sampled==TRUE, the outcome data list must be length 2. Only latent network models may be used, not multiplex models.")}
+          }
  
         if(is.null(ground_truth)){
-         N_networktypes = N_responses
+         N_networktypes = ifelse(double_sampled==TRUE, 2, 1)
          N_periods = 0
-         flows=0
+         flows = 0
          } else{
-         N_networktypes = N_responses + 1
+         if(double_sampled==FALSE){stop("If ground_truth data are supplied, it is implied that a latent network model will be used. Set: double_sampled=TRUE.")} 
+         N_networktypes = ifelse(double_sampled==TRUE, 2, 1) + 1
          N_periods = length(ground_truth)
 
          flows = array(NA, c(N_id, N_id, N_periods))
          
-         for(i in 1:length(ground_truth))
-         flows[,,i] = ground_truth[[i]]
+         for(i in 1:length(ground_truth)){
+          flows[,,i] = ground_truth[[i]]
+         }
 
+         if(all(flows %in% c(0,1))==FALSE){stop("ground_truth must be binary data.")}
          }
 
         if(is.null(individual_covariates)){
@@ -471,8 +503,6 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
               }
             }
           }
-
-
          }
 
         if(is.null(dyadic_covariates)){
@@ -547,9 +577,10 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
          }
 
 
-
-
    ############################################################################# Determine legal models
+   if(multiplex==TRUE & N_responses==1){stop("Multiplex data must have more than one outcome layer.")}
+   if(multiplex==FALSE & N_responses>1 & N_networktypes==1){stop("If data have more than one outcome layer, multiplex should be set to TRUE, unless double_sampled=TRUE is set.")}
+
          if(multiplex==FALSE){
           if(longitudinal==TRUE){
             supported_models = c("Longitudinal")

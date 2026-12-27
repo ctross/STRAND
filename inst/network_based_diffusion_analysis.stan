@@ -79,7 +79,7 @@ transformed data{
     
     for(q in 1: N_group_vars){
      block_param_size += N_groups_per_var[q]*N_groups_per_var[q];                       //# Count up number of parameters in each K by K block matrix and add to total
-     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];   //# Create cummulative sum of block indices, by adding new sum to old sum
+     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];   //# Create cumulative sum of block indices, by adding new sum to old sum
      }
 
   //# First fill with scrap
@@ -125,7 +125,13 @@ transformed data{
         if(i == j){
           A[i,j,t] = 0;
         } else{
-          A[i,j,t] = outcomes[i,j,t]*1.0 / exposure[i,j,t]; 
+
+         if(exposure[i,j,t]==0){
+           A[i,j,t] = 0;    
+            } else{
+           A[i,j,t] = outcomes[i,j,t]*1.0 / exposure[i,j,t];   
+            }
+          
          }
          }}
     }
@@ -215,7 +221,7 @@ model{
 
           psi_star = psi .* to_vector(diffusion_outcomes[, t-1]);
          
-         //# to get to social learning from weights, we need to multply psi by the effective exposure to social information  
+         //# to get to social learning from weights, we need to multiply psi by the effective exposure to social information  
          if(ces_settings == 1){
           attention_weighted_network = CES(to_vector(A[i,,t]) .* psi_star, to_vector(A[,i,t]) .* psi_star, alpha, sigma, eta);
          }

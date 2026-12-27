@@ -33,7 +33,8 @@ model_dat = make_strand_data(outcome = nets,
                              dyadic_covariates = dyad,
                              outcome_mode = "binomial",
                              link_mode = "logit",
-                             exposure = exposure
+                             exposure = exposure,
+                             multiplex = TRUE
                              )
 
 # model

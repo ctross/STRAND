@@ -61,7 +61,7 @@ data{
 }
 
 transformed data{
-  //# Refactor to the first predictor slot, becuase it is unity
+  //# Refactor to the first predictor slot, because it is unity
     array[N_id, N_params[1]-1, N_responses] real focal_predictors;                      //# Same as focal_set without first column
     array[N_id, N_params[2]-1, N_responses] real target_predictors;                     //# Same as target_set without first column
     array[N_id, N_id, N_params[3]-1, N_responses] real dyad_predictors;                 //# Same as dyad_set without first shelf
@@ -78,7 +78,7 @@ transformed data{
     
     for(q in 1: N_group_vars){
      block_param_size += N_groups_per_var[q]*N_groups_per_var[q];                       //# Count up number of parameters in each K by K block matrix and add to total
-     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];   //# Create cummulative sum of block indices, by adding new sum to old sum
+     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];   //# Create cumulative sum of block indices, by adding new sum to old sum
      }
 
   //# First fill with scrap
