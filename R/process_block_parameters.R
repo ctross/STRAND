@@ -53,6 +53,11 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
       }   
 
     ################### Block model parameters
+    if(attr(input, "model_type") %in% c("Multiplex_Dimension_Reduction", "Multiplex_Dimension_Reduction+CU")){
+      N_responses = 1
+      layer_names = "Latent"
+    }
+
     if(attr(input, "model_type") %in% c("LNM","LNM+Flows")){
        N_responses = 1
        layer_names = layer_names[1]

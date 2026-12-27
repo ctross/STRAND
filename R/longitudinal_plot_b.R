@@ -13,6 +13,8 @@
 
 longitudinal_plot_b = function(input, results, plot = TRUE, save_plot = NULL, height=6, width=6, palette=NULL){
  H = L = LayerNumeric = Median = Target = NULL
+
+ results = as.data.frame(results)
  
  if(is.null(palette)){
   palette = terrain.colors(nrow(results)) 
