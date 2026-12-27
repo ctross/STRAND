@@ -1,6 +1,6 @@
-#' A function to standardize data
+#' A function to standardize data.
 #'
-#' This is a simple helper function to standardize data. We recommmend to standardize covariates as it makes parameter interpretation easier.
+#' This is a simple helper function to standardize data. We recommend to standardize covariates as it makes parameter interpretation easier.
 #'
 #' @param input A vector of data to standardize.
 #' @param type Divide by "max" or "sd"?

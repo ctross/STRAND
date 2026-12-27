@@ -2,9 +2,9 @@
 % Please edit documentation in R/sum_stats.R
 \name{sum_stats}
 \alias{sum_stats}
-\title{A function to summarize samples}
+\title{A function to summarize samples.}
 \usage{
-sum_stats(y, x, z, extras = TRUE)
+sum_stats(y, x, z)
 }
 \arguments{
 \item{y}{A string.}
@@ -12,8 +12,6 @@ sum_stats(y, x, z, extras = TRUE)
 \item{x}{Samples.}
 
 \item{z}{HPDI level}
-
-\item{extras}{Add ess and rhat}
 }
 \value{
 A vector of summaries.

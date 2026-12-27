@@ -2,16 +2,16 @@
 % Please edit documentation in R/merge_mcmc_parameters.R
 \name{merge_mcmc_parameters}
 \alias{merge_mcmc_parameters}
-\title{A function to update mcmc control parameters}
+\title{A function to update MCMC control parameters.}
 \usage{
 merge_mcmc_parameters(user_params = list())
 }
 \arguments{
-\item{user_params}{User-supplied updates}
+\item{user_params}{User-supplied updates.}
 }
 \value{
-a list of parameters
+A list of parameters.
 }
 \description{
-A function to update mcmc control parameters
+A function to update MCMC control parameters.
 }

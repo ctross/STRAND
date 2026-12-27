@@ -39,6 +39,13 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
 
     if(!n_partitions %in% c(3,4,5)){stop("n_partitions must be 3, 4, or 5")}
 
+    supported_models = c("SRM", "SRM+SBM", "SRM+SBM+ME", "LNM", "LNM+Flows", "Multiplex", "Longitudinal")
+    model_type = attr(input, "model_type")
+
+    if(is.null(model_type) || !model_type %in% supported_models){
+     stop("strand_VPCs() does not support model_type: ", deparse(model_type))
+    }
+
     ###################################################### Create samples 
     N_responses = input$data$N_responses
     layer_names = attr(input$data,"layer_names")
@@ -159,7 +166,7 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
     results_list_vpcs5 = list()
     results_list_vpcs5b = list()
 
-    ######### Calculate all variance componants
+    ######### Calculate all variance components
 
      for(q in 1:N_responses){
       ################################### Three-way  
@@ -222,96 +229,96 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
      results_list_5b_vpcs = list()
 
     ################### SRM model
-     results_vcs3 = matrix(NA, nrow=3, ncol=7)
-     results_vpcs3 = matrix(NA, nrow=3, ncol=7)
+     results_vcs3 = matrix(NA, nrow=3, ncol=10)
+     results_vpcs3 = matrix(NA, nrow=3, ncol=10)
 
-     results_vcs4 = matrix(NA, nrow=4, ncol=7)
-     results_vpcs4 = matrix(NA, nrow=4, ncol=7)
+     results_vcs4 = matrix(NA, nrow=4, ncol=10)
+     results_vpcs4 = matrix(NA, nrow=4, ncol=10)
 
-     results_vcs5 = matrix(NA, nrow=5, ncol=7)
-     results_vpcs5 = matrix(NA, nrow=5, ncol=7)
+     results_vcs5 = matrix(NA, nrow=5, ncol=10)
+     results_vpcs5 = matrix(NA, nrow=5, ncol=10)
 
-     results_vcs5b = matrix(NA, nrow=4, ncol=7)
-     results_vpcs5b = matrix(NA, nrow=4, ncol=7)
+     results_vcs5b = matrix(NA, nrow=4, ncol=10)
+     results_vpcs5b = matrix(NA, nrow=4, ncol=10)
 
     ######### Calculate all corr and block effects
     layer_names_long = c(paste0(layer_names, " (out)"), paste0(layer_names, " (in)"))
     layer_names_long2 = c(paste0(layer_names, " (i to j)"), paste0(layer_names, " (j to i)"))
-     results_srm_base = matrix(NA, nrow = (2*N_responses*(2*N_responses-1)), ncol=7)
+     results_srm_base = matrix(NA, nrow = (2*N_responses*(2*N_responses-1)), ncol=10)
      ticker = 0
 
      for(m in 1:((N_responses*2)-1)){
      for(n in (m+1):(N_responses*2)){
         ticker = ticker + 1 
-        results_srm_base[ticker,] = sum_stats(paste0("Generalized reciprocity - ", layer_names_long[m], " - ", layer_names_long[n]), samples$srm_model_samples$G_corr[,m,n], HPDI, extras=FALSE)
+        results_srm_base[ticker,] = sum_stats(paste0("Generalized reciprocity - ", layer_names_long[m], " - ", layer_names_long[n]), samples$srm_model_samples$G_corr[,m,n], HPDI)
         }}
 
      for(m in 1:((N_responses*2)-1)){
      for(n in (m+1):(N_responses*2)){
         ticker = ticker + 1 
-        results_srm_base[ticker,] = sum_stats(paste0("Dyadic reciprocity - ", layer_names_long2[m], " - ", layer_names_long2[n]), samples$srm_model_samples$D_corr[,m,n], HPDI, extras=FALSE)
+        results_srm_base[ticker,] = sum_stats(paste0("Dyadic reciprocity - ", layer_names_long2[m], " - ", layer_names_long2[n]), samples$srm_model_samples$D_corr[,m,n], HPDI)
         }}
 
     ######### Calculate all focal effects
      for(q in 1:N_responses){
-      results_vcs3[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs3[[q]][,1], HPDI, extras=FALSE)
-      results_vcs3[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs3[[q]][,2], HPDI, extras=FALSE)
-      results_vcs3[3,] = sum_stats(paste0("dyadic+error var - ", layer_names[q]), results_list_vcs3[[q]][,3], HPDI, extras=FALSE)
+      results_vcs3[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs3[[q]][,1], HPDI)
+      results_vcs3[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs3[[q]][,2], HPDI)
+      results_vcs3[3,] = sum_stats(paste0("dyadic+error var - ", layer_names[q]), results_list_vcs3[[q]][,3], HPDI)
 
-      results_vpcs3[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs3[[q]][,1], HPDI, extras=FALSE)
-      results_vpcs3[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs3[[q]][,2], HPDI, extras=FALSE)
-      results_vpcs3[3,] = sum_stats(paste0("dyadic+error var - ", layer_names[q]), results_list_vpcs3[[q]][,3], HPDI, extras=FALSE)
-
-
-      results_vcs4[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs4[[q]][,1], HPDI, extras=FALSE)
-      results_vcs4[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs4[[q]][,2], HPDI, extras=FALSE)
-      results_vcs4[3,] = sum_stats(paste0("dyadic var - ", layer_names[q]), results_list_vcs4[[q]][,3], HPDI, extras=FALSE)
-      results_vcs4[4,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vcs4[[q]][,4], HPDI, extras=FALSE)
-
-      results_vpcs4[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs4[[q]][,1], HPDI, extras=FALSE)
-      results_vpcs4[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs4[[q]][,2], HPDI, extras=FALSE)
-      results_vpcs4[3,] = sum_stats(paste0("dyadic var - ", layer_names[q]), results_list_vpcs4[[q]][,3], HPDI, extras=FALSE)
-      results_vpcs4[4,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vpcs4[[q]][,4], HPDI, extras=FALSE)
+      results_vpcs3[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs3[[q]][,1], HPDI)
+      results_vpcs3[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs3[[q]][,2], HPDI)
+      results_vpcs3[3,] = sum_stats(paste0("dyadic+error var - ", layer_names[q]), results_list_vpcs3[[q]][,3], HPDI)
 
 
-      results_vcs5[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs5[[q]][,1], HPDI, extras=FALSE)
-      results_vcs5[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs5[[q]][,2], HPDI, extras=FALSE)
-      results_vcs5[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vcs5[[q]][,3], HPDI, extras=FALSE)
-      results_vcs5[4,] = sum_stats(paste0("dyadic noise var - ", layer_names[q]), results_list_vcs5[[q]][,4], HPDI, extras=FALSE)
-      results_vcs5[5,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vcs5[[q]][,5], HPDI, extras=FALSE)
+      results_vcs4[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs4[[q]][,1], HPDI)
+      results_vcs4[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs4[[q]][,2], HPDI)
+      results_vcs4[3,] = sum_stats(paste0("dyadic var - ", layer_names[q]), results_list_vcs4[[q]][,3], HPDI)
+      results_vcs4[4,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vcs4[[q]][,4], HPDI)
 
-      results_vpcs5[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs5[[q]][,1], HPDI, extras=FALSE)
-      results_vpcs5[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs5[[q]][,2], HPDI, extras=FALSE)
-      results_vpcs5[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vpcs5[[q]][,3], HPDI, extras=FALSE)
-      results_vpcs5[4,] = sum_stats(paste0("dyadic noise var - ", layer_names[q]), results_list_vpcs5[[q]][,4], HPDI, extras=FALSE)
-      results_vpcs5[5,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vpcs5[[q]][,5], HPDI, extras=FALSE)
+      results_vpcs4[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs4[[q]][,1], HPDI)
+      results_vpcs4[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs4[[q]][,2], HPDI)
+      results_vpcs4[3,] = sum_stats(paste0("dyadic var - ", layer_names[q]), results_list_vpcs4[[q]][,3], HPDI)
+      results_vpcs4[4,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vpcs4[[q]][,4], HPDI)
 
 
-      results_vcs5b[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs5b[[q]][,1], HPDI, extras=FALSE)
-      results_vcs5b[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs5b[[q]][,2], HPDI, extras=FALSE)
-      results_vcs5b[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vcs5b[[q]][,3], HPDI, extras=FALSE)
-      results_vcs5b[4,] = sum_stats(paste0("error + dyadic noise var - ", layer_names[q]), results_list_vcs5b[[q]][,4], HPDI, extras=FALSE)
+      results_vcs5[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs5[[q]][,1], HPDI)
+      results_vcs5[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs5[[q]][,2], HPDI)
+      results_vcs5[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vcs5[[q]][,3], HPDI)
+      results_vcs5[4,] = sum_stats(paste0("dyadic noise var - ", layer_names[q]), results_list_vcs5[[q]][,4], HPDI)
+      results_vcs5[5,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vcs5[[q]][,5], HPDI)
 
-      results_vpcs5b[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs5b[[q]][,1], HPDI, extras=FALSE)
-      results_vpcs5b[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs5b[[q]][,2], HPDI, extras=FALSE)
-      results_vpcs5b[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vpcs5b[[q]][,3], HPDI, extras=FALSE)
-      results_vpcs5b[4,] = sum_stats(paste0("error + dyadic noise var - ", layer_names[q]), results_list_vpcs5b[[q]][,4], HPDI, extras=FALSE)
+      results_vpcs5[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs5[[q]][,1], HPDI)
+      results_vpcs5[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs5[[q]][,2], HPDI)
+      results_vpcs5[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vpcs5[[q]][,3], HPDI)
+      results_vpcs5[4,] = sum_stats(paste0("dyadic noise var - ", layer_names[q]), results_list_vpcs5[[q]][,4], HPDI)
+      results_vpcs5[5,] = sum_stats(paste0("error var - ", layer_names[q]), results_list_vpcs5[[q]][,5], HPDI)
+
+
+      results_vcs5b[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vcs5b[[q]][,1], HPDI)
+      results_vcs5b[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vcs5b[[q]][,2], HPDI)
+      results_vcs5b[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vcs5b[[q]][,3], HPDI)
+      results_vcs5b[4,] = sum_stats(paste0("error + dyadic noise var - ", layer_names[q]), results_list_vcs5b[[q]][,4], HPDI)
+
+      results_vpcs5b[1,] = sum_stats(paste0("focal var - ", layer_names[q]), results_list_vpcs5b[[q]][,1], HPDI)
+      results_vpcs5b[2,] = sum_stats(paste0("target var - ", layer_names[q]), results_list_vpcs5b[[q]][,2], HPDI)
+      results_vpcs5b[3,] = sum_stats(paste0("dyadic reciprocal var - ", layer_names[q]), results_list_vpcs5b[[q]][,3], HPDI)
+      results_vpcs5b[4,] = sum_stats(paste0("error + dyadic noise var - ", layer_names[q]), results_list_vpcs5b[[q]][,4], HPDI)
    
 
 
-      colnames(results_vcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_vcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
-      colnames(results_vcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_vcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
-      colnames(results_vcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")
+      colnames(results_vcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")
 
-      colnames(results_vcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")
+      colnames(results_vcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")
 
-      colnames(results_srm_base) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_srm_base) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      results_list_3_vcs[[q]] = results_vcs3
      results_list_4_vcs[[q]]  = results_vcs4

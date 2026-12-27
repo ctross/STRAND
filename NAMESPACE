@@ -126,7 +126,8 @@ importFrom(stats,
   rgamma,
   rnorm,
   rpois,
-  sd
+  sd,
+  terms
 )
 importFrom(utils,
   download.file,

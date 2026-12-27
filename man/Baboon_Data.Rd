@@ -5,8 +5,8 @@
 \alias{Baboon_Data}
 \title{Data on Baboon grooming relationships}
 \format{
-An object of class \code{"list"}. N individuals = 19. The list contains three matrices (of dimension 19x19) containing data on Grooming, Presenting, and Threatening behaviours, hand-coded from focal follows. 
-An Exposure matrix gives the count of times in which individual i could have been observed engaging in a given behaviour towards individual j. Finally, there are covariate data on Sex and Age.
+An object of class \code{"list"}. N individuals = 19. The list contains three matrices (of dimension 19 x 19) containing data on Grooming, Presenting, and Threatening behaviors, hand-coded from focal follows. 
+An Exposure matrix gives the count of times in which individual i could have been observed engaging in a given behavior towards individual j. Finally, there are covariate data on Sex and Age.
 }
 \source{
 \href{http://dx.doi.org/10.1098/rspa.2019.0737}{RSPA}

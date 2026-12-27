@@ -2,7 +2,7 @@
 % Please edit documentation in R/HPDI.R
 \name{HPDI}
 \alias{HPDI}
-\title{A function to get Highest Posterior Density Interval}
+\title{A function to get Highest Posterior Density Interval.}
 \usage{
 HPDI(samples, prob = 0.89)
 }
@@ -15,5 +15,5 @@ HPDI(samples, prob = 0.89)
 A vector of intervals.
 }
 \description{
-This is a simple helper function to get density intervals. See McElreaths Rethinking for details.
+This is a simple helper function to get density intervals. See Rethinking package by R. McElreath for details.
 }

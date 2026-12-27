@@ -201,7 +201,7 @@ fit_block_plus_social_relations_model = function(data,
     end_time = Sys.time()
     bob = list(data=data, fit=fit, return_predicted_network=return_predicted_network, 
                start_time = start_time, end_time = end_time, 
-               fit_duration = start_time-end_time)
+               fit_duration = end_time-start_time)
 
     attr(bob, "class") = "STRAND Model Object"
     attr(bob, "fit_type") = mode

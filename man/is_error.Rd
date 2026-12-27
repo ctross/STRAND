@@ -7,7 +7,7 @@
 is_error(expr, tell = FALSE, force = FALSE)
 }
 \arguments{
-\item{expr}{expression}
+\item{expr}{An expression.}
 
 \item{tell}{Logical: Should the error message be printed?}
 

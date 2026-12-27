@@ -2,12 +2,12 @@
 % Please edit documentation in R/process_block_parameters.R
 \name{process_block_parameters}
 \alias{process_block_parameters}
-\title{Calculate the contrast between two block estimates for each layer}
+\title{Calculate the contrast between two block estimates for each layer.}
 \usage{
 process_block_parameters(input, focal, base, HPDI = 0.9)
 }
 \arguments{
-\item{input}{A STRAND model object}
+\item{input}{A STRAND model object.}
 
 \item{focal}{The outcome of interest, will be of the form "X to Y", where X and Y are factor levels from the block model.}
 
@@ -19,5 +19,5 @@ process_block_parameters(input, focal, base, HPDI = 0.9)
 A matrix of output.
 }
 \description{
-This is a helper function to compute contrast between samples
+This is a helper function to compute contrast between samples.
 }

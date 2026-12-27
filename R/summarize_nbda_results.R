@@ -1,11 +1,11 @@
-#' Organize Stan output and provide summaries of model parameters
+#' Organize Stan or NumPyro output and provide summaries of model parameters
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters.
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters.
 #'
 #' @param input A STRAND model object, obtained by fitting an NBDA model.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{
@@ -220,8 +220,8 @@ summarize_nbda_results = function(input, include_samples=TRUE, HPDI=0.9){
      for(i in 1:6)
      colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
-     names(results_list) = c( "Individual learning propensity", "Social learning propensity: Focal", "Social learning propensity: Target", 
-                              "Social learning propensity: Dyadic", "Social learning propensity: Block", "CES function parameters")
+     names(results_list) = c("Individual learning propensity", "Social learning propensity: Focal", "Social learning propensity: Target", 
+                             "Social learning propensity: Dyadic", "Social learning propensity: Block", "CES function parameters")
           
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    

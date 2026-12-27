@@ -1,4 +1,4 @@
-#' A function to map data for clustering unit SRM with numpyro
+#' A function to map data for a clustering unit SRM with NumPyro.
 #'
 #' This is a simple helper function.
 #'
@@ -10,7 +10,7 @@
 #'
 
 cu_to_indiv_map = function(N_id, CU, pred_set){
-    Y = matrix(NA, N_id, ncol(pred_set))
+  Y = matrix(NA, N_id, ncol(pred_set))
 
     for(i in 1:N_id){
       for(q in 1:ncol(pred_set)){
@@ -18,6 +18,6 @@ cu_to_indiv_map = function(N_id, CU, pred_set){
       }
     }
 
-    return(Y)
-  }
+  return(Y)
+}
 

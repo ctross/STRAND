@@ -65,7 +65,6 @@ block_set_to_dyadic_block_set = function(x, priors = NULL){
     dat2 = dat2[order(dat2$V),]
 
     ########## Build binary tensor
-
      Y = array(0, c(N_id, N_id, N_pars))
 
      for(i in 1:N_id){
@@ -80,5 +79,4 @@ block_set_to_dyadic_block_set = function(x, priors = NULL){
         }
      
     return(list(Y=Y, Mu=c(dat2$Mu), Sigma=c(dat2$Sigma)))
-
     }

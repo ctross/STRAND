@@ -2,7 +2,7 @@
 % Please edit documentation in R/make_longitudinal_data_missings.R
 \name{make_longitudinal_data_missings}
 \alias{make_longitudinal_data_missings}
-\title{An internal function to make a longitudinal data object using the STRAND framework}
+\title{An internal function to make a longitudinal data object using the STRAND framework.}
 \usage{
 make_longitudinal_data_missings(
   long_data,
@@ -15,7 +15,7 @@ make_longitudinal_data_missings(
 \arguments{
 \item{long_data}{A list of data objects of class STRAND prepared using the make_strand_data() function. The data objects must include all covariates used in the formulas listed below.}
 
-\item{block_regression}{A formula for the block-level predictors. This should be specified as in lm(), e.g.: ~ Ethnicity + Sex. Dont use interactions, however.}
+\item{block_regression}{A formula for the block-level predictors. This should be specified as in lm(), e.g.: ~ Ethnicity + Sex. Do not use interactions, however.}
 
 \item{focal_regression}{A formula for the predictors of out-degree (i.e., focal effects, or the effects of individual covariates on outgoing ties). This should be specified as in lm(), e.g.: ~ Age * Education}
 
@@ -27,7 +27,7 @@ make_longitudinal_data_missings(
 A STRAND data object.
 }
 \description{
-An internal function to make a longitudinal data object using the STRAND framework
+An internal function to make a longitudinal data object using the STRAND framework.
 }
 \examples{
 \dontrun{

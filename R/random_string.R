@@ -1,4 +1,4 @@
-#' A function to make random ID codes
+#' A function to make random ID codes.
 #' 
 #' This is a small helper function to create random ID codes.
 #'

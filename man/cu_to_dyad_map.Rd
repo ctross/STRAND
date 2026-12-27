@@ -2,19 +2,19 @@
 % Please edit documentation in R/cu_to_dyad_map.R
 \name{cu_to_dyad_map}
 \alias{cu_to_dyad_map}
-\title{A function to map data for clustering unit SRM with numpyro}
+\title{A function to map data for a clustering unit SRM with NumPyro.}
 \usage{
 cu_to_dyad_map(N_id, CU, pred_set)
 }
 \arguments{
 \item{N_id}{N individuals.}
 
-\item{CU}{Cluster of individuals.}
+\item{CU}{Cluster ID of individuals.}
 
 \item{pred_set}{A predictor set.}
 }
 \value{
-A matrix of cluster unit data mapped to dyads
+A matrix of cluster unit data mapped to dyads.
 }
 \description{
 This is a simple helper function.

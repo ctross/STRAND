@@ -1,6 +1,6 @@
-#' A function to check the data type
+#' A function to check the data type.
 #'
-#' @param x value
+#' @param x value.
 #' @return is_numeric_not_binary(x)
 #' @export
 
@@ -14,4 +14,4 @@ is_numeric_not_binary = function(x){
               return(TRUE)  
             }
           }
-        }
+}

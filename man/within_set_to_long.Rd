@@ -2,17 +2,17 @@
 % Please edit documentation in R/within_set_to_long.R
 \name{within_set_to_long}
 \alias{within_set_to_long}
-\title{A function to map data for clustering unit SRM with numpyro}
+\title{A function to map data for clustering-unit SRM with NumPyro.}
 \usage{
 within_set_to_long(base_data, within_filter)
 }
 \arguments{
-\item{base_data}{Data on within cluster predictors}
+\item{base_data}{Data on within cluster predictors.}
 
-\item{within_filter}{A matrix to filter out between cluster data}
+\item{within_filter}{A matrix to filter out between-cluster data.}
 }
 \value{
-An of cluster unit data mapped to dyads
+An of cluster unit data mapped to dyads.
 }
 \description{
 This is a simple helper function.

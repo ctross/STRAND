@@ -1,18 +1,17 @@
-#' Organize Stan output and provide summaries of model parameters
+#' Organize Stan or NumPyro output and provide summaries of model parameters
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters.
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters.
 #'
 #' @param input A STRAND model object, obtained by fitting a combined stochastic block and social relations model with clustering units.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{
 #' res = summarize_multiplex_dimension_reduction_cu_results(input = fit)
 #' }
 #'
-
 
 summarize_multiplex_dimension_reduction_cu_results = function(input, include_samples=TRUE, HPDI=0.9){
     if(attributes(input)$class != "STRAND Model Object"){
@@ -115,8 +114,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
     alpha[,,1] = alpha_1
     alpha[,,2] = alpha_2
 
-
-    error_sigma = matrix(samps$error_sigma , ncol = 1)    
+    error_sigma = matrix(samps$error_sigma , ncol = dim(alpha_1)[2])   
 
     cu_sr_sigma = samps$cu_sr_sigma
     cu_sr_L = samps$cu_sr_L 
@@ -315,16 +313,18 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
       }
      results_list[[4]] = results_srm_dyadic
 
-    ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow=3 + dim(block_effects)[2], ncol=10)
+######### Calculate all block effects
+     results_srm_base = matrix(NA, nrow = 2 + input$data$N_responses + dim(block_effects)[2], ncol=10)
      results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
      results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
-
+      
+      for(q in 1:input$data$N_responses){
         if(outcome_mode == 4){
-        results_srm_base[3,] = sum_stats("error sd", c(samples$srm_model_samples$error_sd), HPDI)
+        results_srm_base[2+q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
         } else{
-        results_srm_base[3,] = c("error sd", rep(NA,9))     
+        results_srm_base[2+q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,9))     
         }
+      }
 
  
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
@@ -353,7 +353,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
       for(b1 in 1:input$data$N_groups_per_var[q]){
       for(b2 in 1:input$data$N_groups_per_var[q]){
        ticker = ticker + 1  
-      results_srm_base[ 3 + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
+      results_srm_base[ 2 + input$data$N_responses + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
                                                                          samples$srm_model_samples$block_parameters[[q]][,b1,b2], HPDI)
      }}
 
@@ -388,7 +388,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
      if(Q4_cu>0){
      coeff_names = colnames(input$data$cu_within_set)[-1]
         for(i in 1:Q4_cu){
-     results_srm_within_cu[1+i,] = sum_stats(paste0("Cluster-unit within effects coeffs (in-degree), ", coeff_names[i] ), samples$srm_model_samples$cu_within_effects[,i], HPDI)
+     results_srm_within_cu[1+i,] = sum_stats(paste0("Cluster-unit within effects coeffs, ", coeff_names[i] ), samples$srm_model_samples$cu_within_effects[,i], HPDI)
         }
       }
 

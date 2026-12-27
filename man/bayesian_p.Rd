@@ -2,16 +2,16 @@
 % Please edit documentation in R/bayesian_p.R
 \name{bayesian_p}
 \alias{bayesian_p}
-\title{A function to calculate prob of sign error, or Bayesian p value}
+\title{A function to calculate probability of sign difference relative to the median. This is sometimes called a Bayesian p value (in scare quotes).}
 \usage{
 bayesian_p(x)
 }
 \arguments{
-\item{x}{value}
+\item{x}{A vector of MCMC samples.}
 }
 \value{
 bayesian_p(x)
 }
 \description{
-A function to calculate prob of sign error, or Bayesian p value
+A function to calculate probability of sign difference relative to the median. This is sometimes called a Bayesian p value (in scare quotes).
 }

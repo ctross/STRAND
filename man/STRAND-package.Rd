@@ -4,7 +4,7 @@
 \name{STRAND-package}
 \alias{STRAND}
 \alias{STRAND-package}
-\title{STRAND: Social network analysis and simulation in R using Stan and Numpyro}
+\title{STRAND: Social network analysis and simulation in R using Stan and Numpyro.}
 \description{
 The STRAND package provides four categories of important functions:
 network simulation functions, network analysis functions, summary functions, and results visualization functions.

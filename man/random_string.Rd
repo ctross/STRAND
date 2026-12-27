@@ -2,7 +2,7 @@
 % Please edit documentation in R/random_string.R
 \name{random_string}
 \alias{random_string}
-\title{A function to make random ID codes}
+\title{A function to make random ID codes.}
 \usage{
 random_string(N = 1, length = 12)
 }

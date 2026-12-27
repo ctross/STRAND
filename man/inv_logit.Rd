@@ -2,7 +2,7 @@
 % Please edit documentation in R/inv_logit.R
 \name{inv_logit}
 \alias{inv_logit}
-\title{A function to take inverse logit}
+\title{A function to take the inverse logit of a value.}
 \usage{
 inv_logit(x)
 }
@@ -13,5 +13,5 @@ inv_logit(x)
 inverse_logit(x)
 }
 \description{
-See McElreaths Rethinking package for details
+See Rethinking package by R. McElreath for details.
 }

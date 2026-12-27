@@ -127,7 +127,7 @@ fit_block_plus_social_relations_model_cu = function(data,
      #dyad_dat = do.call(rbind.data.frame, dyad_dat)
      dyad_dat = do.call(data.frame, dyad_dat)
      colnames(dyad_dat) = dyad_names
-     dyad_model_matrix = model_matrix_strand(dyad_regression , dyad_dat, "dyad_regression")
+     dyad_model_matrix = model_matrix_strand(dyad_regression, dyad_dat, "dyad_regression")
 
      dyad_dat_out = array(NA, c(dyad_dims[1], dyad_dims[2], ncol(dyad_model_matrix)))
      for(i in 1:ncol(dyad_model_matrix)){
@@ -151,7 +151,7 @@ fit_block_plus_social_relations_model_cu = function(data,
 
      dyad_dat_cu = as.data.frame(do.call(cbind, dyad_dat_cu))
      colnames(dyad_dat_cu) = dyad_names_cu
-     dyad_model_matrix_cu = model.matrix( cu_between_regression , dyad_dat_cu )
+     dyad_model_matrix_cu = model_matrix_strand(cu_between_regression, dyad_dat_cu, "cu_between_regression")
 
      dyad_dat_out_cu = array(NA, c(dyad_dims_cu[1], dyad_dims_cu[2], ncol(dyad_model_matrix_cu)))
      for(i in 1:ncol(dyad_model_matrix_cu)){
@@ -167,7 +167,7 @@ fit_block_plus_social_relations_model_cu = function(data,
      ################################################################ Individual model matrix
      if(data$N_individual_predictors>0){
       data$focal_set = model_matrix_strand(focal_regression, data$individual_predictors, "focal_regression")
-      data$target_set = model_matrix_strand(target_regression , data$individual_predictors, "target_regression")
+      data$target_set = model_matrix_strand(target_regression, data$individual_predictors, "target_regression")
      } else{
       data$focal_set = matrix(1,nrow=data$N_id, ncol=1)
       data$target_set = matrix(1,nrow=data$N_id, ncol=1)
@@ -177,9 +177,9 @@ fit_block_plus_social_relations_model_cu = function(data,
 
     ################################################################ CU Individual model matrix
      if(data$N_individual_predictors_cu>0){
-      data$cu_focal_set = model.matrix( cu_focal_regression , data$individual_predictors_cu )
-      data$cu_target_set = model.matrix( cu_target_regression , data$individual_predictors_cu )
-      data$cu_within_set = model.matrix( cu_within_regression , data$individual_predictors_cu )
+      data$cu_focal_set = model_matrix_strand(cu_focal_regression, data$individual_predictors_cu, "cu_focal_regression")
+      data$cu_target_set = model_matrix_strand(cu_target_regression, data$individual_predictors_cu, "cu_target_regression")
+      data$cu_within_set = model_matrix_strand(cu_within_regression, data$individual_predictors_cu, "cu_within_regression")
      } else{
       data$cu_focal_set = matrix(1,nrow=data$N_cu, ncol=1)
       data$cu_target_set = matrix(1,nrow=data$N_cu, ncol=1)
@@ -271,7 +271,7 @@ fit_block_plus_social_relations_model_cu = function(data,
     end_time = Sys.time()
     bob = list(data=data, fit=fit, return_predicted_network=return_predicted_network, 
                start_time = start_time, end_time = end_time, 
-               fit_duration = start_time-end_time)
+               fit_duration = end_time-start_time)
 
     attr(bob, "class") = "STRAND Model Object"
     attr(bob, "fit_type") = mode

@@ -1,11 +1,11 @@
-#' Plot longitudinal random effects in time-lag form
+#' Plot longitudinal random effects in time-lag form.
 #'
 #' @param input A STRAND model object, obtained by fitting a longitudinal combined stochastic block and social relations model.
-#' @param type Plot dyadic reciprocity ("dyadic") or generalized reciprocity ("generalized")?. Can use "custom", if the user passes in an appropriate data frame.
+#' @param type Plot dyadic reciprocity ("dyadic") or generalized reciprocity ("generalized")?. Can also use "custom" if the user passes in an appropriate data.frame.
 #' @param mode For dyadic plots, should the dyadic correlation "cor" be plotted, or the dyadic covariance "cov", or the adjusted dyadic+error correlation "adj".
-#' @param parameter_set A labeled list of paramters to plot. E.g.: parameter_set = list(focal="Age", target="Age", focal="Sex", target="Sex",  dyadic = "Relatedness"). The 
-#' names must be focal, target, or dyadic, and the quoted text must be paramters given in the regression equations. E.g., focal_regression = ~ Age + Sex.
-#' @param results A results data.frame or matrix with colnames: c("Variable", "Layer", "Target" , "Base" , "Median", "L", "H", "Mean","SD","LayerNumeric") 
+#' @param parameter_set A labeled list of parameters to plot. E.g.: parameter_set = list(focal="Age", target="Age", focal="Sex", target="Sex",  dyadic = "Relatedness"). The 
+#' names must be focal, target, or dyadic, and the quoted text must be parameters given in the regression equations. E.g., focal_regression = ~ Age + Sex.
+#' @param results A results data.frame or matrix with colnames: c("Variable", "Layer", "Target", "Base", "Median", "L", "H", "Mean", "SD", "LayerNumeric"). 
 #' @param normalized Should effects be normalized? Only valid for type="coefficient".
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
 #' @param plot Should a plot be displayed?
@@ -14,7 +14,7 @@
 #' @param height Height of exported plot.
 #' @param width Width of exported plot.
 #' @param palette Override the default palette with a vector of color codes. "dyadic" need 3 colors, "generalized" needs 5 colors, and "coefficient" needs as many colors as supplied parameters.
-#' @return A figure or tabluar data to make a figure.
+#' @return A figure or tabular data to make a figure.
 #' @export
 #' @examples
 #' \dontrun{
@@ -48,5 +48,4 @@ longitudinal_plot = function(input, type="dyadic", mode="cor", parameter_set, re
  }
 
  return(res)
-
 }

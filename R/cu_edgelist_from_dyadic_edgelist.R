@@ -1,9 +1,9 @@
-#' A function to map data for clustering unit SRM with numpyro
+#' A function to map data for a clustering unit SRM with NumPyro.
 #'
 #' This is a simple helper function.
 #'
 #' @param E Individual index array.
-#' @param CU Cluster of individuals.
+#' @param CU Cluster ID of individuals.
 #' @return A matrix of cluster unit data mapped to array form.
 #' @export
 #'

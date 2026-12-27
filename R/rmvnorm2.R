@@ -1,6 +1,6 @@
-#' A function to simulate MV Normal data
+#' A function to simulate multivariate normal data.
 #'
-#' See McElreaths Rethinking package for details
+#' See Rethinking package by R. McElreath for details.
 #'
 #' @param n Number of samples.
 #' @param Mu Mean vector.

@@ -114,7 +114,7 @@ transformed data{
     
     for(q in 1: N_group_vars){
      block_param_size += N_groups_per_var[q]*N_groups_per_var[q];                      //# Count up number of parameters in each K by K block matrix and add to total
-     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cummulative sum of block indices, by adding new sum to old sum
+     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cumulative sum of block indices, by adding new sum to old sum
      }
 
  //# First fill with scrap

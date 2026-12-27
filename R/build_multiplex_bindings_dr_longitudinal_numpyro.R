@@ -1,4 +1,4 @@
-#' A function to add accesssory data to a STRAND data object for use in longitudinal analysis
+#' A function to add accessory data to a STRAND data object for use in longitudinal analysis
 #'
 #' This is an internal function.
 #'
@@ -20,7 +20,6 @@ build_multiplex_bindings_dr_longitudinal_numpyro = function(data, verbose = FALS
   bindings_mat_A = diag(NA, K)
   bindings_mat_A[upper.tri(bindings_mat_A)] = fill_set
   bindings_mat_A[lower.tri(bindings_mat_A)] = 0
-
 
   # Build dr bindings 1
   out_list = in_list = NULL
@@ -57,5 +56,5 @@ build_multiplex_bindings_dr_longitudinal_numpyro = function(data, verbose = FALS
   
   data$numpyro_dr_long_bindings_out = out_all
   data$numpyro_dr_long_bindings_in = in_all
-   return(data)
+  return(data)
 }

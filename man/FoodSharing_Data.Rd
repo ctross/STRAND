@@ -3,7 +3,7 @@
 \docType{data}
 \name{FoodSharing_Data}
 \alias{FoodSharing_Data}
-\title{Food and Money sharing data from a rural Colombian population}
+\title{Food and Money sharing data from a rural Colombian population.}
 \format{
 An object of class \code{"list"}.
 }

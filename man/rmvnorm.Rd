@@ -2,7 +2,7 @@
 % Please edit documentation in R/rmvnorm.R
 \name{rmvnorm}
 \alias{rmvnorm}
-\title{A function to simulate MV norm data}
+\title{A function to simulate multivariate normal data.}
 \usage{
 rmvnorm(
   n,
@@ -30,5 +30,5 @@ rmvnorm(
 MV normal samples
 }
 \description{
-See mvtnorm package for details
+See mvtnorm package for details.
 }

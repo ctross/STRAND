@@ -1,4 +1,4 @@
-#' A function to take inverse logit shifted
+#' A function to take a shifted inverse logit transform.
 #'
 #' Map x from (0, inf) to (0, 1)
 #'

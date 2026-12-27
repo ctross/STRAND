@@ -1,8 +1,8 @@
-#' A function to compute relevant data on missings for Stan imputation
+#' A function to compute relevant data on missings for Stan imputation.
 #'
 #' Simpler helper function.
 #'
-#' @param data A data object from make_strand_data after its proccessed by a model function call.
+#' @param data A data object from make_strand_data after its processed by a model function call.
 #' @return process_missings(data)
 #' @export
 
@@ -21,7 +21,7 @@ process_missings = function(data){
 
             if(N_missing_focal_set>0){
             warning("Missing data detected in the focal predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
       }
@@ -39,7 +39,7 @@ process_missings = function(data){
 
             if(N_missing_target_set>0){
             warning("Missing data detected in the target predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -57,7 +57,7 @@ process_missings = function(data){
 
             if(N_missing_dyad_set>0){
             warnings("Missing data detected in the dyadic predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -75,7 +75,7 @@ process_missings = function(data){
 
             if(N_missing_sampling_set>0){
             warning("Missing data detected in the sampling predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }            
@@ -93,7 +93,7 @@ process_missings = function(data){
 
             if(N_missing_censoring_set>0){
             warning("Missing data detected in the censoring predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -111,7 +111,7 @@ process_missings = function(data){
 
             if(N_missing_fpr_set>0){
             warning("Missing data detected in the fpr predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -129,7 +129,7 @@ process_missings = function(data){
 
             if(N_missing_rtt_set>0){
             warning("Missing data detected in the rtt predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -147,7 +147,7 @@ process_missings = function(data){
 
             if(N_missing_theta_set>0){
             warning("Missing data detected in the theta predictors. If missings are sparse, and randomly distributed, this model should constitute a rigorous treatment of the missing data.
-            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continous prior support over the range of observed data (min to max).
+            Missing data will be imputed using a Bayesian model. Missing data parameters will have flat, continuous prior support over the range of observed data (min to max).
             If any of these assumptions are problematic, please consider writing your own bespoke model with a generative model of the observation process.") 
             }
         }
@@ -228,7 +228,7 @@ process_missings = function(data){
 
         data$detected[locations_missing_detected] = -99  
         data$detected_exposure[locations_missing_detected_exposure] = -99        
-        data$detected_mask[locations_missing_sampled_mask] = -99     
+        data$detected_mask[locations_missing_detected_mask] = -99     
 
         data$detected_mask[locations_missing_detected] = 1    
         data$detected_mask[locations_missing_detected_exposure] = 1  

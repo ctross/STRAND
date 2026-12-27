@@ -1,16 +1,15 @@
-#' A function to summarize samples
+#' A function to summarize samples.
 #'
 #' This is a simple helper function to summarize samples. 
 #'
 #' @param y A string.
 #' @param x Samples.
 #' @param z HPDI level
-#' @param extras Add ess and rhat
 #' @return A vector of summaries.
 #' @export
 #'
 
-sum_stats = function(y, x, z, extras=TRUE){
+sum_stats = function(y, x, z){
       bob = rep(NA, 10)
       dig = 3
       bob[1] = y

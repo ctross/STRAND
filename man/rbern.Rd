@@ -15,5 +15,5 @@ rbern(n, prob = 0.5)
 Binary samples
 }
 \description{
-See McElreaths Rethinking package for details
+See Rethinking package by R. McElreath for details.
 }

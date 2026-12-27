@@ -2,14 +2,14 @@
 % Please edit documentation in R/cu_edgelist_from_dyadic_edgelist.R
 \name{cu_edgelist_from_dyadic_edgelist}
 \alias{cu_edgelist_from_dyadic_edgelist}
-\title{A function to map data for clustering unit SRM with numpyro}
+\title{A function to map data for a clustering unit SRM with NumPyro.}
 \usage{
 cu_edgelist_from_dyadic_edgelist(E, CU)
 }
 \arguments{
 \item{E}{Individual index array.}
 
-\item{CU}{Cluster of individuals.}
+\item{CU}{Cluster ID of individuals.}
 }
 \value{
 A matrix of cluster unit data mapped to array form.

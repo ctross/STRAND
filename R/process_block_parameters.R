@@ -1,8 +1,8 @@
-#' Calculate the contrast between two block estimates for each layer
+#' Calculate the contrast between two block estimates for each layer.
 #' 
-#' This is a helper function to compute contrast between samples
+#' This is a helper function to compute contrast between samples.
 #'
-#' @param input A STRAND model object 
+#' @param input A STRAND model object.
 #' @param focal The outcome of interest, will be of the form "X to Y", where X and Y are factor levels from the block model.
 #' @param base The base case, will be of the form "X to Y", where X and Y are factor levels from the block model.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
@@ -16,9 +16,9 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
     }
 
     ###################################################### Check input 
-     if(attr(input, "fit_type")=="numpyro"){
+    if(attr(input, "fit_type")=="numpyro"){
         numpyro = TRUE
-    }else{
+      }else{
         numpyro = FALSE
             if(attributes(input)$fit_type != "mcmc"){
             if(attributes(input)$fit_type == "vb"){
@@ -58,7 +58,7 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
        layer_names = layer_names[1]
     }
 
-    if(attr(input, "model_type") %in% c("SBM", "SRM+SBM","SRM+SBM+ME","LNM","LNM+Flows")){
+    if(attr(input, "model_type") %in% c("SBM", "SRM+SBM","SRM+SBM+ME","LNM","LNM+Flows","SRM+SBM+CU", "Multiplex_Dimension_Reduction", "Multiplex_Dimension_Reduction+CU")){
        dims = dim(block_effects_raw)
        dims = c(dims[1],1,dims[2])
        block_effects = array(NA, dims)
@@ -70,7 +70,7 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
       block_effects = block_effects_raw
     }
 
-    if(!attr(input, "model_type") %in% c("Longitudinal","Multiplex","SBM", "SRM+SBM","SRM+SBM+ME","LNM","LNM+Flows")){
+    if(!attr(input, "model_type") %in% c("Longitudinal","Multiplex","SBM", "SRM+SBM","SRM+SBM+ME","LNM","LNM+Flows","SRM+SBM+CU", "Multiplex_Dimension_Reduction", "Multiplex_Dimension_Reduction+CU")){
        stop("process_block_parameters() requires a fitted object of class: STRAND Model Object.")
     }
 
@@ -105,7 +105,7 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
 
     ###################################################### Create summary stats 
      sum_stats_2 = function(y1, y2, y3, y4, y5, x, z){
-      bob = rep(NA, 11)
+      bob = rep(NA, 14)
        dig = 3
       bob[1] = y1
       bob[2] = y2
@@ -118,6 +118,9 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
       bob[9] = round(sd(x),dig)
       bob[10] = y5
       bob[11] = round(bayesian_p(x),dig)
+      bob[12] = round(posterior::rhat(x), dig)
+      bob[13] = round(posterior::ess_bulk(x), 1)
+      bob[14] = round(posterior::ess_tail(x), 1)
 
       return(bob)
       }
@@ -170,7 +173,7 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
      }}
 
   ################ Process
-  results_srm_out = matrix(NA, nrow=N_responses, ncol=11)
+  results_srm_out = matrix(NA, nrow=N_responses, ncol=14)
 
      for(l in 1:N_responses){
        base_wave = results_srm_base[,which(names_of_layers == layer_names[l])]
@@ -190,7 +193,7 @@ process_block_parameters = function(input, focal, base, HPDI=0.9){
 
      }   
     
-    colnames(results_srm_out) = c("Variable", "Layer", "Category" , "Base" , "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","LayerNumeric","P") 
+    colnames(results_srm_out) = c("Variable", "Layer", "Category" , "Base" , "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean", "SD", "LayerNumeric", "P", "rhat", "ess_bulk", "ess_tail") 
 
 
    ############# Finally, return

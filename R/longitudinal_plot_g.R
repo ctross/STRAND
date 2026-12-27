@@ -1,4 +1,4 @@
-#' Plot multiplex random effects - generalized reciprocity
+#' Plot multiplex random effects - generalized reciprocity.
 #'
 #' @param input A STRAND model object, obtained by fitting a multiplex combined stochastic block and social relations model.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
@@ -8,7 +8,7 @@
 #' @param height Height of exported plot.
 #' @param width Width of exported plot.
 #' @param palette Override the default palette with a 3-vector of color codes.
-#' @return A figure or tabluar data to make a figure.
+#' @return A figure or tabular data to make a figure.
 #' @export
 #' @examples
 #' \dontrun{
@@ -119,7 +119,7 @@ longitudinal_plot_g = function(input, HPDI=0.9, plot = TRUE, export_as_table = F
 
   df_sub = rbind(df_sub1, df_sub2, df_sub3, df_sub4, df_sub0)
 
-p = ggplot2::ggplot(df_sub, ggplot2::aes(x=Time, y=as.numeric(rs_m), ymin=as.numeric(l), ymax=as.numeric(h), group=Type, color=Type))+ 
+ p = ggplot2::ggplot(df_sub, ggplot2::aes(x=Time, y=as.numeric(rs_m), ymin=as.numeric(l), ymax=as.numeric(h), group=Type, color=Type))+ 
      ggplot2::geom_linerange(size=1, position = ggplot2::position_dodge(width = 0.3))+
      ggplot2::geom_point(size=2, position = ggplot2::position_dodge(width = 0.3))+
      ggplot2::geom_hline(ggplot2::aes(yintercept=0),color="black",linetype="dashed")+
@@ -129,7 +129,6 @@ p = ggplot2::ggplot(df_sub, ggplot2::aes(x=Time, y=as.numeric(rs_m), ymin=as.num
       axis.text = ggplot2::element_text(size=12),
       axis.title = ggplot2::element_text(size=14, face="bold"))+
      ggplot2::theme(strip.text.y = ggplot2::element_text(angle = 360)) + 
-    # ggplot2::coord_flip() + 
      ggplot2::theme(panel.spacing = grid::unit(1, "lines")) + ggplot2::scale_color_manual(values = palette) + 
      ggplot2::theme(legend.position="bottom") + ggplot2::theme(legend.title = ggplot2::element_blank())
 

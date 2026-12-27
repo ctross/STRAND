@@ -3,12 +3,12 @@
 \docType{data}
 \name{RICH_Data}
 \alias{RICH_Data}
-\title{Data on RICH games from Colombia}
+\title{Data on RICH games from Colombia.}
 \format{
-An object of class \code{"list"}. N individuals = 93. The list contains three outcome matrices (of dimension 93 x 93) containing data on giving, taking, and reducing behaviours.
+An object of class \code{"list"}. N individuals = 93. The list contains three outcome matrices (of dimension 93 x 93) containing data on giving, taking, and reducing behaviors.
 }
 \source{
-\href{http://dx.doi.org/}{Working paper}
+\href{https://www.eva.mpg.de/ecology/fieldwork/afrocolombians}{EVA}
 }
 \usage{
 data(RICH_Data)
@@ -20,7 +20,8 @@ Data on network-structured economic games with additional covariate data. These 
 data(RICH_Data)
 }
 \references{
-Ross and Pisor, 2024.
-Perceived inequality and variability in the expression of parochial altruism
+Ross, CT., and Pisor, A.
+2024. Perceived inequality and variability in the expression of parochial altruism.
+Evolutionary Human Sciences.
 }
 \keyword{datasets}

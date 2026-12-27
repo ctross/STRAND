@@ -1,4 +1,6 @@
 #' A function to load some data when the package opens.
+#' 
+#' Much of this code was taken from the cmdstanr loading protocol.
 #'
 #' @param libname Library name.
 #' @param pkgname Package name.
@@ -78,12 +80,3 @@ tryCatch({
   })
 
 }
-
-
-
-
-
-
-
-
-

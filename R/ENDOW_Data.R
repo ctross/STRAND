@@ -1,6 +1,6 @@
-#' Friendship and sharing network data from a rural Colombian population
+#' Friendship and sharing network data from a rural Colombian population.
 #'
-#' Data on friendship nominations, sharing ties, relatedness, age, sex, wealth, and ethnicity. Wave 2 from an ENDOW site. 
+#' Data on friendship nominations, sharing ties, relatedness, age, sex, wealth, and ethnicity. Wave 2 data from an ENDOW site. 
 #'
 #' @docType data
 #'

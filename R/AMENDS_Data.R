@@ -1,4 +1,4 @@
-#' Friendship and sharing network data from a rural Colombian population
+#' Multi-wave friendship and sharing network data from a rural Colombian population
 #'
 #' Data on friendship nominations, sharing ties, relatedness, age, sex, wealth, and ethnicity. 
 #'

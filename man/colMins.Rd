@@ -2,14 +2,14 @@
 % Please edit documentation in R/colMins.R
 \name{colMins}
 \alias{colMins}
-\title{A function to compute the min by col}
+\title{A function to compute the min by column}
 \usage{
 colMins(x, margin = 2)
 }
 \arguments{
 \item{x}{Input array.}
 
-\item{margin}{Margin.}
+\item{margin}{Margin over which to compute the min.}
 }
 \value{
 colMins(x, margin)

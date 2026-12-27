@@ -2,7 +2,7 @@
 % Please edit documentation in R/jax_summary.R
 \name{jax_summary}
 \alias{jax_summary}
-\title{A function to compute summary stats from a JAX object}
+\title{A function to compute summary stats from a JAX object.}
 \usage{
 jax_summary(X, n_iter, n_chains)
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/build_multiplex_bindings_dr_numpyro.R
 \name{build_multiplex_bindings_dr_numpyro}
 \alias{build_multiplex_bindings_dr_numpyro}
-\title{A function to add accesssory data to a STRAND data object for use in multiplex analysis}
+\title{A function to add accessory data to a STRAND data object for use in multiplex analysis}
 \usage{
 build_multiplex_bindings_dr_numpyro(data, verbose = FALSE)
 }

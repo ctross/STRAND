@@ -1,4 +1,4 @@
-#' A function to add accesssory data to a STRAND data object for use in longitudinal analysis
+#' A function to add accessory data to a STRAND data object for use in longitudinal analysis
 #'
 #' This is an internal function.
 #'
@@ -41,7 +41,7 @@ build_multiplex_bindings_dr_longitudinal = function(data, verbose = FALSE){
   dr_id = bindings_mat[dr_indices]
 
   # Compute other info 
-  data$N_dr_bindings_l = choose(2*data$N_responses,2) # Not sure about this one
+  data$N_dr_bindings_l = choose(2*data$N_responses,2) 
   data$N_dr_params_l = 2*data$N_responses - 1
   data$N_dr_indices_l = nrow(dr_indices)
   data$dr_indices_l = dr_indices

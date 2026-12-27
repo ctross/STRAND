@@ -2,7 +2,7 @@
 % Please edit documentation in R/cu_to_indiv_map.R
 \name{cu_to_indiv_map}
 \alias{cu_to_indiv_map}
-\title{A function to map data for clustering unit SRM with numpyro}
+\title{A function to map data for a clustering unit SRM with NumPyro.}
 \usage{
 cu_to_indiv_map(N_id, CU, pred_set)
 }

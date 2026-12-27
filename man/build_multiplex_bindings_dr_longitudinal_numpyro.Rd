@@ -3,7 +3,7 @@
 %   R/build_multiplex_bindings_dr_longitudinal_numpyro.R
 \name{build_multiplex_bindings_dr_longitudinal_numpyro}
 \alias{build_multiplex_bindings_dr_longitudinal_numpyro}
-\title{A function to add accesssory data to a STRAND data object for use in longitudinal analysis}
+\title{A function to add accessory data to a STRAND data object for use in longitudinal analysis}
 \usage{
 build_multiplex_bindings_dr_longitudinal_numpyro(data, verbose = FALSE)
 }

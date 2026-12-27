@@ -1,10 +1,10 @@
-#' A function to map data for clustering unit SRM with numpyro
+#' A function to map data for clustering-unit SRM with NumPyro.
 #'
 #' This is a simple helper function.
 #'
-#' @param base_data Data on within cluster predictors
-#' @param within_filter A matrix to filter out between cluster data
-#' @return An of cluster unit data mapped to dyads
+#' @param base_data Data on within cluster predictors.
+#' @param within_filter A matrix to filter out between-cluster data.
+#' @return An of cluster unit data mapped to dyads.
 #' @export
 #'
 

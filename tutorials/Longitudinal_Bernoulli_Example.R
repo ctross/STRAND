@@ -163,7 +163,7 @@ fit_1 = fit_longitudinal_model(long_data=dat_long,
                                   priors=NULL
                                   )
 
-res_1 = summarize_longitudinal_bsrm_results(fit_1)
+res_1 = summarize_strand_results(fit_1)
 
 palLH = plvs_vltra("mystic_mausoleum", elements=c(7,5))
 palM = plvs_vltra("skinny_dipping", elements=c(4))

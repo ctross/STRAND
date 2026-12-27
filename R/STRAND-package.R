@@ -1,4 +1,4 @@
-#' STRAND: Social network analysis and simulation in R using Stan and Numpyro
+#' STRAND: Social network analysis and simulation in R using Stan and Numpyro.
 #'
 #' The STRAND package provides four categories of important functions:
 #' network simulation functions, network analysis functions, summary functions, and results visualization functions.

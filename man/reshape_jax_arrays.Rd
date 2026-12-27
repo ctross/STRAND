@@ -2,7 +2,7 @@
 % Please edit documentation in R/reshape_jax_arrays.R
 \name{reshape_jax_arrays}
 \alias{reshape_jax_arrays}
-\title{A function to reshape a JAX samples object}
+\title{A function to reshape a JAX samples object.}
 \usage{
 reshape_jax_arrays(samps, n_iter, n_chains)
 }

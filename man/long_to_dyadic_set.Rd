@@ -7,7 +7,7 @@
 long_to_dyadic_set(X, N_id)
 }
 \arguments{
-\item{X}{A set of S samples from an array of S x Ndyad x 2.}
+\item{X}{A set of S samples from an array of S x N_dyad x 2.}
 
 \item{N_id}{Rows in the dyad list.}
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/standardize.R
 \name{standardize_strand}
 \alias{standardize_strand}
-\title{A function to standardize data}
+\title{A function to standardize data.}
 \usage{
 standardize_strand(input, center = TRUE, type = "sd")
 }
@@ -17,7 +17,7 @@ standardize_strand(input, center = TRUE, type = "sd")
 A vector of standardize data.
 }
 \description{
-This is a simple helper function to standardize data. We recommmend to standardize covariates as it makes parameter interpretation easier.
+This is a simple helper function to standardize data. We recommend to standardize covariates as it makes parameter interpretation easier.
 }
 \examples{
 \dontrun{

@@ -32,37 +32,37 @@ make_strand_data(
 )
 }
 \arguments{
-\item{outcome}{A named list of primary network data (e.g., self reports). Each entry in the list must be an adjacency matrix. This will be a list of length 1 for single-sampled networks
-and a list of length 2 for double-sampled networks. For douple-sampled networks, data is presumed to be organized such that outcome[[1]][i,j] represents i's reports of transfers from i to j, and outcome[[2]][i,j]
+\item{outcome}{A named list of primary network data (e.g., self-reports). Each entry in the list must be an adjacency matrix. This will be a list of length 1 for single-sampled networks
+and a list of length 2 for double-sampled networks. For double-sampled networks, data are presumed to be organized such that outcome[[1]][i,j] represents i's reports of transfers from i to j, and outcome[[2]][i,j]
 represents i's reports of transfers from j to i. Data should be binary, 0 or 1, unless an alternative outcome_mode is provided. If outcome_mode="poisson", then data can be integer values.
 If an exposure variable is provided, outcome can take integer values and outcome_mode="binomial" can be set. For multiplex models, the list can be longer than 2, but all layers must be single sampled, and you must set multiplex = TRUE.}
 
-\item{self_report}{A named list of primary network data (e.g., self reports). This is a deprecated alias for outcome above.}
+\item{self_report}{A named list of primary network data (e.g., self-reports). This is a deprecated alias for "outcome" above.}
 
 \item{outcome_mode}{Can be either "bernoulli", "binomial", "poisson", or "gaussian" based on the kind of network data being modeled.}
 
 \item{link_mode}{Can be either "logit", "probit", "log", or "identity"; "log" must be used with "poisson" outcomes; "identity" must be used with "gaussian" outcomes; "logit" is default for Bernoulli and Binomial outcomes; "probit" is basically the same as "logit", but the model fits slower.}
 
-\item{ground_truth}{A list of secondary network data about equivalent latent relationships (i.e., from focal observations). Each entry in the list must be an adjacency matrix. 
-Data is presumed to be organized such that ground_truth[[t]][i,j] represents observed transfers from i to j at time-point t.}
+\item{ground_truth}{A list of secondary network data about equivalent latent relationships (i.e., from focal-follow observations). Each entry in the list must be an adjacency matrix. 
+Data are presumed to be organized such that ground_truth[[t]][i,j] represents observed transfers from i to j at time-point t.}
 
-\item{block_covariates}{A data.frame of group IDs (e.g., ethnicity, class, religion, etc.) corresponding to the individuals in the 'self_report' network(s). Each variable should be provided as a factor.}
+\item{block_covariates}{A data.frame of group IDs (e.g., ethnicity, class, religion, etc.) corresponding to the individuals in the 'outcome' network(s). Each variable should be provided as a factor.}
 
 \item{individual_covariates}{An N_id by N_parameters dataframe of all individual-level covariates that are to be included in the model.}
 
-\item{dyadic_covariates}{A named list of N_id by N_id by N_dyadic_parameters matrices.}
+\item{dyadic_covariates}{A named list of N_id by N_id matrices.}
 
-\item{cu_ID}{A string giving the colname of the clustering unit ID variable in individual_covariates. Clustering unit SRM models require such a variable to be included. The rownames of cu_individual_covariates and cu_dyadic_covariates must match these IDs.}
+\item{cu_ID}{A string giving the column name of the clustering-unit ID variable in individual_covariates. Clustering-unit SRM models require such a variable to be included. The rownames of cu_individual_covariates and cu_dyadic_covariates must match these IDs.}
 
-\item{cu_individual_covariates}{An N_cu by N_cu_parameters dataframe of all individual-level (that is, non-dyadic) clustering unit covariates that are to be included in the model.}
+\item{cu_individual_covariates}{An N_cu by N_cu_parameters dataframe of all individual-level (that is, non-dyadic) clustering-unit covariates that are to be included in the model.}
 
-\item{cu_dyadic_covariates}{A named list of N_cu by N_cu by N_cu_dyadic_parameters matrices.}
+\item{cu_dyadic_covariates}{A named list of N_cu by N_cu matrices.}
 
-\item{exposure}{A named list of matrices matched to the self_report matrices. If self_report is a count data set with binomial outcomes, then this variable holds the sample size information.}
+\item{exposure}{A named list of matrices matched to the outcome matrices. If outcome is a count data set with binomial outcomes, then this variable holds the sample size information.}
 
 \item{m_e_data}{A list of integer vectors: list(sampled=sampled, sampled_exposure=sampled_exposure, sampled_mask=sampled_mask, detected=detected, detected_exposure=detected_exposure, detected_mask=detected_mask), to be used in measurement error models.}
 
-\item{mask}{A list of matrices matched to the self_report matrices. If mask[i,j,m]==0, then ties between i and j in layer m are detectable. If mask[i,j,m]==1, then i to j ties in layer m are censored (e.g., if i and j were monkeys kept in different enclosures).}
+\item{mask}{A list of matrices matched to the outcome matrices. If mask[i,j,m]==0, then ties between i and j in layer m are detectable (i.e., not masked). If mask[i,j,m]==1, then i to j ties in layer m are masked or censored (e.g., if i and j were monkeys kept in different enclosures).}
 
 \item{diffusion_outcome}{An N-vector of outcome data for a trait diffusing over a network.}
 
@@ -78,7 +78,7 @@ Data is presumed to be organized such that ground_truth[[t]][i,j] represents obs
 
 \item{imputation}{If TRUE, then checks for NAs in data are omitted, and supported models will impute the missings.}
 
-\item{check_data_organization}{If TRUE, then checks that all colnames and rownames match. This will catch missorted data.}
+\item{check_data_organization}{If TRUE, then checks that all colnames and rownames match. This will catch mis-sorted data.}
 
 \item{check_standardization}{If TRUE, then checks that all individual and dyadic variables are standardized to have SDs in the range of standardization_threshold. Standardization is important in STRAND so that priors have equal strength across all predictors.}
 

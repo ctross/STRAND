@@ -2,12 +2,12 @@
 % Please edit documentation in R/make_priors.R
 \name{make_priors}
 \alias{make_priors}
-\title{A function to create priors for STRAND models}
+\title{A function to create priors for STRAND models.}
 \usage{
 make_priors(priors_to_change = NULL, include_rownames = FALSE)
 }
 \arguments{
-\item{priors_to_change}{A named vector of priors to change. To get parameter names, run: make_priors(include_rownames=TRUE). Values must be 2-vectors. If the prior has only one parameter, inlcude 0 as the second element.}
+\item{priors_to_change}{A named vector of priors to change. To get parameter names, run: make_priors(include_rownames=TRUE). Values must be 2-vectors. If the prior has only one parameter, include 0 as the second element.}
 
 \item{include_rownames}{Should rownames be printed?}
 }

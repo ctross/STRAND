@@ -3,7 +3,7 @@
 \docType{data}
 \name{ENDOW_Data}
 \alias{ENDOW_Data}
-\title{Friendship and sharing network data from a rural Colombian population}
+\title{Friendship and sharing network data from a rural Colombian population.}
 \format{
 An object of class \code{"list"}.
 }
@@ -14,7 +14,7 @@ An object of class \code{"list"}.
 data(ENDOW_Data)
 }
 \description{
-Data on friendship nominations, sharing ties, relatedness, age, sex, wealth, and ethnicity. Wave 2 from an ENDOW site.
+Data on friendship nominations, sharing ties, relatedness, age, sex, wealth, and ethnicity. Wave 2 data from an ENDOW site.
 }
 \examples{
 data(ENDOW_Data)

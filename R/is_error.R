@@ -3,7 +3,7 @@
 #' Taken from berryFunctions by Berry Boessenkool.
 #' See https://github.com/brry/berryFunctions for details.
 #'
-#' @param expr expression
+#' @param expr An expression.
 #' @param tell Logical: Should the error message be printed?
 #' @param force Logical: Should an error be returned if the expression is not an error? 
 #' @return Boolean for error being thrown.

@@ -1,4 +1,4 @@
-#' A function to add accesssory data to a STRAND data object for use in multiplex analysis
+#' A function to add accessory data to a STRAND data object for use in multiplex analysis
 #'
 #' This is an internal function.
 #'

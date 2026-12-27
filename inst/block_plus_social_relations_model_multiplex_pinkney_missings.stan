@@ -1,21 +1,21 @@
-// Correlation matrix methods contributed to STRAND by Sean Pinkney
+// This correlation matrix method contributed to STRAND by Sean Pinkney
 // Copyright 2025 Sean Pinkney <sean.pinkney@gmail.com>
 // Subject to the BSD 3-Clause License 
 
 functions {
-  vector lb_ub_lp(vector y, real lb, real ub) {
-    target += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
+  vector lb_ub_jacobian(vector y, real lb, real ub) {
+    jacobian += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
     
     return lb + (ub - lb) * inv_logit(y);
   }
   
-  real lb_ub_lp(real y, real lb, real ub) {
-    target += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
+  real lb_ub_jacobian(real y, real lb, real ub) {
+    jacobian += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
     
     return lb + (ub - lb) * inv_logit(y);
   }
   
-  matrix cholesky_corr_constrain_lp(int K, vector raw, int N_blocks,
+  matrix cholesky_corr_constrain_jacobian(int K, vector raw, int N_blocks,
                                     array[,] int res_index,
                                     array[] int res_id, vector lb, vector ub) {
     matrix[K, K] L = rep_matrix(0, K, K);
@@ -26,7 +26,7 @@ functions {
     int res_row = 1;
     
     L[1, 1] = 1;
-    L[2, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+    L[2, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
     L[2, 2] = sqrt(1 - L[2, 1] ^ 2);
     cnt += 1;
     
@@ -39,7 +39,7 @@ functions {
     for (i in 3 : K) {
       if (res_index[res_row, 1] == i && res_index[res_row, 2] == 1) {
         if (res_id_cnt[res_id[res_row]] == 1) {
-          L[i, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+          L[i, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
           x_cache[res_id[res_row]] = L[i, 1];
           res_id_cnt[res_id[res_row]] += 1;
           cnt += 1;
@@ -48,7 +48,7 @@ functions {
         }
         res_row += 1;
       } else {
-        L[i, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+        L[i, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
         cnt += 1;
       }
       
@@ -62,17 +62,17 @@ functions {
         
         if (res_index[res_row, 1] == i && res_index[res_row, 2] == j) {
           if (res_id_cnt[res_id[res_row]] == 1) {
-            L[i, j] = lb_ub_lp(raw[cnt], low, up);
+            L[i, j] = lb_ub_jacobian(raw[cnt], low, up);
             x_cache[res_id[res_row]] = L[i, j] * L[j, j] + b1;
             res_id_cnt[res_id[res_row]] += 1;
             cnt += 1;
           } else {
             L[i, j] = (x_cache[res_id[res_row]] - b1) / L[j, j];
-            target += -log(L[j, j]);
+            jacobian += -log(L[j, j]);
           }
           res_row = res_row == N_res ? N_res : res_row + 1;
         } else {
-          L[i, j] = lb_ub_lp(raw[cnt], low, up);
+          L[i, j] = lb_ub_jacobian(raw[cnt], low, up);
           cnt += 1;
         }
         l_ij_old = log_diff_exp(l_ij_old, 2 * log(abs(L[i, j])));
@@ -140,7 +140,7 @@ transformed data{
    vector[N_off_diag] lb;
    vector[N_off_diag] ub;
 
-  //# Refactor to the first predictor slot, becuase it is unity
+  //# Refactor to the first predictor slot, because it is unity
     matrix[N_id, N_params[1]-1] focal_predictors;           //# Same as focal_set without first column
     matrix[N_id, N_params[2]-1] target_predictors;          //# Same as target_set without first column
     array[N_id, N_id, N_params[3]-1] real dyad_predictors;  //# Same as dyad_set without first shelf
@@ -247,7 +247,7 @@ parameters{
 }
 
 transformed parameters{
-    matrix[2*N_responses, 2*N_responses] dr_L = cholesky_corr_constrain_lp(2*N_responses, dr_par_set, N_dr_bindings, dr_indices, dr_id, lb, ub);                                                      
+    matrix[2*N_responses, 2*N_responses] dr_L = cholesky_corr_constrain_jacobian(2*N_responses, dr_par_set, N_dr_bindings, dr_indices, dr_id, lb, ub);                                                      
 }
 
 model{

@@ -238,7 +238,7 @@ fit_multiplex_model_dimension_reduction = function(data,
     end_time = Sys.time()
     bob = list(data=data, fit=fit, return_predicted_network = NA,
                start_time = start_time, end_time = end_time, 
-               fit_duration = start_time-end_time)
+               fit_duration = end_time-start_time)
     attr(bob, "class") = "STRAND Model Object"
     attr(bob, "fit_type") = mode
     attr(bob, "model_type") = "Multiplex_Dimension_Reduction"

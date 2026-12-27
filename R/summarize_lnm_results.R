@@ -1,11 +1,11 @@
-#' Organize Stan output and provide summaries of model parameters
+#' Organize Stan or NumPyro output and provide summaries of model parameters
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters.
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters.
 #'
 #' @param input A STRAND model object, obtained by fitting a latent network model.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{

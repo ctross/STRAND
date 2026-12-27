@@ -1,6 +1,6 @@
 #' A function to mean center data
 #'
-#' This is a simple helper function to mean center data. We recommmend to mean center covariates as it makes parameter interpretation easier.
+#' This is a simple helper function to mean center data. We recommend to mean center covariates as it makes parameter interpretation easier.
 #'
 #' @param input A vector of data to center.
 #' @return A vector of centered data.
