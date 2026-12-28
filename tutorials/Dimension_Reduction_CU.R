@@ -108,7 +108,8 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
                           cu_sr_rho = cu_sr_rho,
                           cu_dr_sigma = cu_dr_sigma, 
                           cu_dr_rho = cu_dr_rho,
-                          mode="bernoulli"
+                          outcome_mode="bernoulli",
+                          link_mode = "logit"
                                 )        
 
 image(G$network)

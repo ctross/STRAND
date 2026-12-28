@@ -584,7 +584,7 @@ make_strand_data = function(outcome=NULL, self_report=NULL, outcome_mode=NULL, l
    if(multiplex==TRUE & double_sampled==TRUE){stop("multiplex and double_sampled cannot both be TRUE. Please pick multiplex=TRUE for multiplex models and double_sampled=TRUE for latent network models. These two options make different assumption about how the second layer of ties are organized. Refer to the documentation.")}
    if(double_sampled==TRUE & N_responses==1){stop("double_sampled data must have more than one outcome layer.")}
    if(double_sampled==TRUE & N_responses>2){stop("double_sampled data must have exactly two outcome layers.")}
-   if(double_sampled==TRUE){message("double_sampled is set to TRUE: the first outcome layer is i's report of i sending to j, the second outcome layer must be i's report of i receiving ties from j.")}
+   if(double_sampled==TRUE){message("Gut check: double_sampled is set to TRUE: the first outcome layer must be i's report of i sending ties to j, and the second outcome layer must be i's report of i receiving ties from j.")}
 
          if(multiplex==FALSE){
           if(longitudinal==TRUE){

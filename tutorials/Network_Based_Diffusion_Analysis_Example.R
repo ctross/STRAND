@@ -10,7 +10,6 @@
  library(STRAND)
  library(stringr)
  library(ggplot2)
- library(psych)
  library(Matrix)
  library(igraph)
 

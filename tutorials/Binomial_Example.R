@@ -33,8 +33,7 @@ model_dat = make_strand_data(outcome = nets,
                              dyadic_covariates = dyad,
                              outcome_mode = "binomial",
                              link_mode = "logit",
-                             exposure = exposure,
-                             multiplex = TRUE
+                             exposure = exposure
                              )
 
 # model
@@ -45,7 +44,7 @@ fit =  fit_block_plus_social_relations_model(data=model_dat,
                               dyad_regression = ~  Presenting + Threatening,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, refresh = 1,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -163,10 +162,10 @@ p4
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit$fit$summary()
+fit$fit$summary("dyad_effects")
 fit$fit$summary("focal_effects")
 fit$fit$summary("target_effects")
 fit$fit$summary("block_effects")

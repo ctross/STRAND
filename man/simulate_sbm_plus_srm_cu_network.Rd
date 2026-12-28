@@ -24,7 +24,9 @@ simulate_sbm_plus_srm_cu_network(
   cu_dr_mu = 0,
   cu_dr_sigma = 1,
   cu_dr_rho = 0.7,
-  mode = "bernoulli",
+  error_sigma = 0.3,
+  outcome_mode = "bernoulli",
+  link_mode = "logit",
   individual_predictors = NULL,
   dyadic_predictors = NULL,
   individual_effects = NULL,
@@ -72,7 +74,11 @@ simulate_sbm_plus_srm_cu_network(
 
 \item{cu_dr_rho}{Correlation of dyad effects (i.e., dyadic reciprocity).}
 
-\item{mode}{Outcome mode: can be "bernoulli", "poisson", or "binomial".}
+\item{error_sigma}{Standard deviation for measurement error in Gaussian models.}
+
+\item{outcome_mode}{Outcome mode: can be "bernoulli", "poisson", "binomial", or "gaussian".}
+
+\item{link_mode}{Link mode: can be "logit", "probit", "log", or "identity". For poisson, you must use log. For Gaussian you must use identity.}
 
 \item{individual_predictors}{An N_id by N_individual_parameters matrix of covariates.}
 

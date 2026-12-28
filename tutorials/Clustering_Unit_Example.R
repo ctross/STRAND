@@ -1,16 +1,22 @@
+##############################################################################################
+#
+#   SRM with clustering-unit structure
+#
+##############################################################################################
+
  library(STRAND)
  library(igraph)
  library(ggplot2)
- library(xtable)
  library(GGally)
 
+########################################################## Simulate data
  set.seed(1)
  V = 2            # One blocking variable
  G = 3            # Three categories in this variable
- N_id = 170       # Number of people
- N_cu = 15        # Number of households
+ N_id = 60        # Number of people
+ N_cu = 7         # Number of households
 
- B1 = matrix(-13, nrow=1, ncol=1)
+ B1 = matrix(-10, nrow=1, ncol=1)
  B2 = matrix(0, nrow=G, ncol=G)
  diag(B2) = c(1.5, 1, 2)
 
@@ -73,7 +79,7 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
   sr_rho = -0.75
   dr_sigma = 2.2
   dr_rho = 0.7
-  cu_sr_sigma = c(1.3, 1.5, 3.7)
+  cu_sr_sigma = c(1.3, 1.5, 1.7)
   cu_sr_mu = c(0, 0, 4.1)                                                      
   cu_sr_rho = matrix(c(1.00,  0.59,  0.34, 0.59,  1.00, -0.55, 0.34, -0.55,  1.00), nrow = 3, byrow = TRUE)
   cu_dr_sigma = 3.3
@@ -103,7 +109,8 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
                           cu_sr_rho = cu_sr_rho,
                           cu_dr_sigma = cu_dr_sigma, 
                           cu_dr_rho = cu_dr_rho,
-                          mode="bernoulli"
+                          outcome_mode="bernoulli",
+                          link_mode = "logit"
                                 )
 
  Net = graph_from_adjacency_matrix(A$network, mode = c("directed"))
@@ -113,7 +120,7 @@ Distance = WealthDifference = matrix(NA, nrow=N_cu, ncol=N_cu)
  bob
 
 
-
+########################################################## Organize data for fitting
 block_covariates = data.frame(Clan=factor(Clan))
 individual_covariates = data.frame(IndID=paste0("Ind_", c(1:N_id)), ClusterID=paste0("Group_", CU), Emeralds = dd$Emeralds, Gold = dd$Gold, Freckles = dd$Freckles)
 dyadic_covariates = list(IncomeDifference = IncomeDifference, KindnessDifference = KindnessDifference)
@@ -145,6 +152,7 @@ for(s in 1:2){
                         link_mode="logit"
                         )
 
+########################################################## Fit the model via Stan and NumPyro
 fit_stan = fit_block_plus_social_relations_model_cu(data=dat,
                                                block_regression = ~ Clan,
                                                focal_regression = ~ Emeralds + Gold + Freckles,
@@ -156,8 +164,8 @@ fit_stan = fit_block_plus_social_relations_model_cu(data=dat,
                                                cu_between_regression = ~ Distance + WealthDifference,
                                                mode="mcmc",
                                                mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                          iter_warmup = 1000, iter_sampling = 1000,
-                                                                          max_treedepth = NULL, adapt_delta = 0.98)
+                                                                          iter_warmup = 500, iter_sampling = 500,
+                                                                          max_treedepth = 12, adapt_delta = 0.98)
 )
 
 
@@ -174,14 +182,14 @@ fit_np = fit_block_plus_social_relations_model_cu(data=dat,
                                                cu_between_regression = ~ Distance + WealthDifference,
                                                mode="numpyro",
                                                mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1, seed=7,
-                                                                          iter_warmup = 1000, iter_sampling = 1000,
-                                                                          max_treedepth = NULL, adapt_delta = 0.98)
+                                                                          iter_warmup = 500, iter_sampling = 500,
+                                                                          max_treedepth = 12, adapt_delta = 0.98)
 )
 
 
 res_np = summarize_strand_results(fit_np)
 
-
+########################################################## Visualize fits against generative parameters
 make_plot = function(X){
   df = X$summary
 

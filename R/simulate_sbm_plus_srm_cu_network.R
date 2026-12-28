@@ -21,7 +21,9 @@
 #' @param cu_sr_mu Mean A vector for sender and receivier random effects. In most cases, this should be c(0,0,0).
 #' @param cu_sr_sigma A standard deviation vector for sender, receivier, and within cu random effects. The first element controls cu-level variation in out-degree, the second in in-degree, and finally in within cu.
 #' @param cu_sr_rho Correlation of sender-receiver-within cu effects (i.e., generalized reciprocity).
-#' @param mode Outcome mode: can be "bernoulli", "poisson", or "binomial".
+#' @param error_sigma Standard deviation for measurement error in Gaussian models.
+#' @param outcome_mode Outcome mode: can be "bernoulli", "poisson", "binomial", or "gaussian".
+#' @param link_mode Link mode: can be "logit", "probit", "log", or "identity". For poisson, you must use log. For Gaussian you must use identity.
 #' @param individual_predictors An N_id by N_individual_parameters matrix of covariates.
 #' @param dyadic_predictors An N_id by N_id by N_dyadic_parameters array of covariates.
 #' @param individual_effects A 2 by N_individual_parameters matrix of slopes. The first row gives effects of focal characteristics (on out-degree).  The second row gives effects of target characteristics (on in-degree).
@@ -54,7 +56,9 @@ simulate_sbm_plus_srm_cu_network = function( N_id = 99,                         
                                              cu_dr_mu = 0,                                                                             # 
                                              cu_dr_sigma = 1,                                                                          # Variance of dyad effects 
                                              cu_dr_rho = 0.7,                                                                          # Correlation of i to j dyad effect and j to i dyad effect
-                                             mode="bernoulli",                                                                         # outcome mode
+                                             error_sigma = 0.3,                                                                        # Error variance in Gaussian model
+                                             outcome_mode="bernoulli",                                                                 # outcome mode
+                                             link_mode = "logit",                                                                      # link mode
                                              individual_predictors = NULL,                                                             # A matrix of covariates
                                              dyadic_predictors = NULL,                                                                 # An array of covariates
                                              individual_effects = NULL,                                                                # Effects of predictors on sender (row 1), receiver (row 2), and within cu (row3)
@@ -188,7 +192,8 @@ for ( i in 1:(N_id-1) ){
  dr[j,i] = dr_scrap[2] + sum(B_j_i)
 
 # Simulate outcomes
-if(mode=="bernoulli"){
+if(outcome_mode=="bernoulli"){
+ if(link_mode=="logit"){
  p[i,j] = inv_logit( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
  y_true[i,j] = rbern( 1 , p[i,j] )
 
@@ -196,21 +201,53 @@ if(mode=="bernoulli"){
  y_true[j,i] = rbern( 1 , p[j,i] )
  }
 
- if(mode=="poisson"){
- p[i,j] = exp( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
- y_true[i,j] = rpois( 1 , p[i,j] )
+ if(link_mode=="probit"){
+ p[i,j] = pnorm( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
+ y_true[i,j] = rbern( 1 , p[i,j] )
 
- p[j,i] = exp( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
- y_true[j,i] = rpois( 1 , p[j,i] )
+ p[j,i] = pnorm( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
+ y_true[j,i] = rbern( 1 , p[j,i] )
+ }
  }
 
- if(mode=="binomial"){
+if(outcome_mode=="binomial"){
+  if(link_mode=="logit"){
  p[i,j] = inv_logit( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
  y_true[i,j] = rbinom( 1 , size=samps[i,j], prob=p[i,j] )
 
  p[j,i] = inv_logit( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
  y_true[j,i] = rbinom( 1 , size=samps[j,i], prob=p[j,i] )
  }
+
+ if(link_mode=="probit"){
+ p[i,j] = pnorm( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
+ y_true[i,j] = rbinom( 1 , size=samps[i,j], prob=p[i,j] )
+
+ p[j,i] = pnorm( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
+ y_true[j,i] = rbinom( 1 , size=samps[j,i], prob=p[j,i] )
+ }
+ }
+
+ if(outcome_mode=="poisson"){
+  if(link_mode=="log"){
+ p[i,j] = exp( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
+ y_true[i,j] = rpois( 1 , p[i,j] )
+
+ p[j,i] = exp( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
+ y_true[j,i] = rpois( 1 , p[j,i] )
+ }
+ }
+
+ if(outcome_mode=="gaussian"){
+  if(link_mode=="identity"){
+ p[i,j] = ( sr[i,1] + sr[j,2] + dr[i,j] + cu_sr[CU[i],1] + cu_sr[CU[j],2] + cu_dr[CU[i],CU[j]])
+ y_true[i,j] = rnorm( 1 , p[i,j], error_sigma )
+
+ p[j,i] = ( sr[j,1] + sr[i,2] + dr[j,i] + cu_sr[CU[j],1] + cu_sr[CU[i],2] + cu_dr[CU[j],CU[i]])
+ y_true[j,i] = rnorm( 1 , p[i,j], error_sigma )
+ }
+ }
+
   }
     }
 

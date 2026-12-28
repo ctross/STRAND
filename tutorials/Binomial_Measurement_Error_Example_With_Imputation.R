@@ -10,7 +10,7 @@ library(ggplot2)
 library(igraph)
 
 # Create data
-set.seed(420)
+set.seed(419)
 
 V = 1            # One blocking variable
 G = 3            # Three categories in this variable

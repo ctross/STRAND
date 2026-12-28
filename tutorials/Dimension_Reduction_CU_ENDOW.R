@@ -97,7 +97,8 @@ df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "L
             "SD", "Slope","Slope", "Slope","Slope","Slope", "Slope","Slope",
             "SD", "Slope","Slope", "Slope","Slope","Slope", "Slope","Slope",
             "SD", "Slope", "Slope", "Slope", "Slope", 
-            "Other", "Other", "SD",
+            "Other", "Other", 
+            "SD","SD","SD","SD",
             "Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset",
             "SD","Slope", "Slope", "Slope",
             "SD","Slope", "Slope", "Slope",
@@ -110,7 +111,8 @@ df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading"
                 "Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level", 
-                "Individual-level", "Individual-level", "Individual-level",
+                "Individual-level", "Individual-level", 
+                "Loading", "Loading", "Loading", "Loading",
                 "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Cluster-level","Cluster-level", "Cluster-level","Cluster-level",
@@ -124,7 +126,8 @@ df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading
                  "SD", "Sender","Sender", "Sender","Sender","Sender", "Sender","Sender",
                  "SD", "Receiver","Receiver", "Receiver","Receiver", "Receiver","Receiver", "Receiver",
                  "SD", "Dyadic", "Dyadic","Dyadic","Dyadic",
-                 "Rho", "Rho", "SD",
+                 "Rho", "Rho", 
+                 "SD","SD","SD","SD",
                  "Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block",
                  "SD", "Sender", "Sender","Sender",
                  "SD", "Receiver","Receiver", "Receiver",
@@ -147,7 +150,7 @@ df_np$Engine = "NumPyro"
 
 
 testfit = ggplot(df_np, aes(x=Variable,y=Median,ymin=L,ymax=H, group=Engine, color=Engine))+ 
-     geom_linerange(size=1.25, position = position_dodge(width = 0.5))+
+     geom_linerange(inewidth`=1.25, position = position_dodge(width = 0.5))+
      geom_point(size=2, position = position_dodge(width = 0.5))+
      geom_hline(aes(yintercept=0),color="black",linetype="dashed")+coord_flip() + facet_grid(Category+Category2 ~ . , scales ="free", space="free") +
      labs(x="Variable", y="Value") + theme(strip.text.x = element_text(size=12,face="bold"), 

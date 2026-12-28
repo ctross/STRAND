@@ -157,10 +157,10 @@ strand_VPCs(fit, n_partitions = 5)
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit$fit$summary()
+fit$fit$summary("dyad_effects")
 fit$fit$summary("focal_effects")
 fit$fit$summary("target_effects")
 fit$fit$summary("block_effects")

@@ -39,7 +39,7 @@ fit = fit_block_plus_social_relations_model(data=model_dat,
                                             dyad_regression = ~ NoOpportunity * Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                        iter_warmup = 1000, iter_sampling = 1000,
+                                                                        iter_warmup = 500, iter_sampling = 500,
                                                                         max_treedepth = 11, adapt_delta = 0.95)
                                            )
 res = summarize_strand_results(fit)
@@ -52,7 +52,7 @@ fit2 = fit_block_plus_social_relations_model(data=model_dat,
                                             dyad_regression = ~ NoOpportunity * Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                        iter_warmup = 1000, iter_sampling = 1000,
+                                                                        iter_warmup = 500, iter_sampling = 500,
                                                                         max_treedepth = 11, adapt_delta = 0.95),
                                             priors=make_priors(
                                              priors_to_change=list(

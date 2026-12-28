@@ -4,7 +4,7 @@
 #
 #   Some have argued that binary SRM models require probit links. Here we show
 #   that the choice of link function is irrelevant to anything other than
-#   the scale of estimates and the run-time of the models.  
+#   the arbitrary scale of estimates and the run-time of the models.  
 #
 #########################################################################################
 
@@ -53,7 +53,7 @@ fit_logit = fit_block_plus_social_relations_model(data=dat_logit,
                                             dyad_regression = ~ Distance + Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                          iter_warmup = 700, iter_sampling = 700,
+                                                                          iter_warmup = 500, iter_sampling = 500,
                                                                           max_treedepth = 12, adapt_delta = 0.98)
 )
 
@@ -92,7 +92,7 @@ dat_probit = make_strand_data(outcome = outcome,
 # Model. Probit models are more prone to errors of the form:
 #   Rejecting initial value:
 #   Log probability evaluates to log(0), i.e. negative infinity.
-#   Stan can’t start sampling from this initial value.
+#   Stan cant start sampling from this initial value.
 #   So we need to set init<2 in order to have it run.
 
 fit_probit = fit_block_plus_social_relations_model(data=dat_probit,
@@ -102,7 +102,7 @@ fit_probit = fit_block_plus_social_relations_model(data=dat_probit,
                                             dyad_regression = ~ Distance + Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                          iter_warmup = 700, iter_sampling = 700,
+                                                                          iter_warmup = 500, iter_sampling = 500,
                                                                           max_treedepth = 12, adapt_delta = 0.98, init = 0.5)
 )
 
@@ -225,10 +225,10 @@ p
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_logit$fit$summary()
+fit_logit$fit$summary("dyad_effects")
 fit_logit$fit$summary("focal_effects")
 fit_logit$fit$summary("target_effects")
 fit_logit$fit$summary("block_effects")
@@ -240,7 +240,7 @@ bayesplot::mcmc_trace(fit_logit$fit$draws(), pars = c("focal_effects[1]","target
 
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_probit$fit$summary()
+fit_probit$fit$summary("dyad_effects")
 fit_probit$fit$summary("focal_effects")
 fit_probit$fit$summary("target_effects")
 fit_probit$fit$summary("block_effects")

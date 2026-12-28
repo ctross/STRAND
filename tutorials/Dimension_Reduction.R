@@ -1,7 +1,6 @@
 #############################################################################################################
+#
 # Multiplex dimension reduction: Binomial Analyses - Simulated data with interaction 
-# 
-# The idea for this model comes from an anonymous RSOS reviewer. 
 #
 #############################################################################################################
 
@@ -163,15 +162,15 @@ fit_np = fit_multiplex_model_dimension_reduction(
  mode="numpyro",
  return_predicted_network = TRUE,
  expected_ties = 150,
- penalty = 2.5,
+ penalty = 1.5,
  prior_loadings = c(1,1,1,1,-1), 
  stop_reflection_invariance = TRUE,
  mcmc_parameters = list(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000,
+   iter_warmup = 500, 
+   iter_sampling = 500,
    init=0, 
    max_treedepth = 12, 
    adapt_delta = 0.98)
@@ -190,7 +189,7 @@ fit_stan = fit_multiplex_model_dimension_reduction(
  mode="mcmc",
  return_predicted_network = TRUE,
  expected_ties = 150,
- penalty = 2.5,
+ penalty = 1.5,
  prior_loadings = c(1,1,1,1,-1),
  stop_reflection_invariance = TRUE,
  mcmc_parameters = list(
