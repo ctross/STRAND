@@ -280,11 +280,12 @@ make_plot = function(X){
 
 colnames(df) = c("Variable",  "Median",  "L",  "H",    "Mean",    "SD", "P", "rhat", "ess_bulk", "ess_tail")
 
-df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Type = c("Loading", "Loading", "Loading", "Loading", 
+            "Loading", "Loading", "Loading", "Loading",
+            "Loading", "Loading", "Loading", "Loading",
             "SD", "Slope","Slope", "Slope",
             "SD", "Slope","Slope", "Slope",
             "SD", "Slope", "Slope", "Other", "Other", 
-            "SD", "SD", "SD", "SD",
             "Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset",
             "SD","Slope", "Slope",
             "SD", "Slope","Slope", 
@@ -294,11 +295,12 @@ df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "L
             "Other","Other","Other","Other")
 
 
-df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Category = c("Loading", "Loading", "Loading", "Loading", 
+                "Loading", "Loading", "Loading", "Loading",
+                "Loading", "Loading", "Loading", "Loading",
                 "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level", 
-                "Loading","Loading","Loading","Loading",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Cluster-level","Cluster-level", "Cluster-level",
                 "Cluster-level", "Cluster-level","Cluster-level", 
@@ -306,10 +308,12 @@ df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading"
                 "Cluster-level","Cluster-level", "Cluster-level",
                 "Cluster-level","Cluster-level","Cluster-level","Cluster-level","Cluster-level")
 
-df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Category2 = c("Loading", "Loading", "Loading", "Loading", 
+                 "Loading", "Loading", "Loading", "Loading",
+                 "Loading", "Loading", "Loading", "Loading",
                  "SD", "Sender","Sender", "Sender",
                  "SD", "Receiver","Receiver", "Receiver",
-                 "SD", "Dyadic", "Dyadic", "Rho", "Rho", "Loading", "Loading", "Loading", "Loading",
+                 "SD", "Dyadic", "Dyadic", "Rho", "Rho", 
                  "Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block",
                  "SD", "Sender", "Sender",
                  "SD", "Receiver","Receiver", 
@@ -320,9 +324,9 @@ df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading
 
 Offset = 5.4   # The data had no intercept parameter, but the model does, so we have to shift these data points
 
-df$True = c(alpha[,1], alpha[,2], sr_sigma[1], individual_effects[1,],
+df$True = c(alpha[,1], alpha[,2], NA, NA, NA, NA, sr_sigma[1], individual_effects[1,],
             sr_sigma[2], individual_effects[2,],
-            dr_sigma, dyadic_effects, sr_rho, dr_rho, NA, NA, NA, NA,
+            dr_sigma, dyadic_effects, sr_rho, dr_rho, 
             Offset-Offset, B2[1,]-Offset, B2[2,]-Offset, B2[3,]-Offset,
             cu_sr_sigma[1], cu_individual_effects[1,],
             cu_sr_sigma[2], cu_individual_effects[2,], 
