@@ -93,12 +93,11 @@ make_plot = function(X){
 
 colnames(df) = c("Variable",  "Median",  "L",  "H",    "Mean",    "SD", "P", "rhat", "ess_bulk", "ess_tail")
 
-df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading","Loading", "Loading", "Loading", "Loading",
             "SD", "Slope","Slope", "Slope","Slope","Slope", "Slope","Slope",
             "SD", "Slope","Slope", "Slope","Slope","Slope", "Slope","Slope",
             "SD", "Slope", "Slope", "Slope", "Slope", 
             "Other", "Other", 
-            "SD","SD","SD","SD",
             "Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset", "Offset", "Offset","Offset", "Offset",
             "SD","Slope", "Slope", "Slope",
             "SD","Slope", "Slope", "Slope",
@@ -107,12 +106,11 @@ df$Type = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "L
             "Other",
             "Other","Other","Other","Other")
 
-df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading","Loading", "Loading", "Loading", "Loading",
                 "Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level", "Individual-level", "Individual-level", "Individual-level", "Individual-level", 
                 "Individual-level", "Individual-level", 
-                "Loading", "Loading", "Loading", "Loading",
                 "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Individual-level","Individual-level", "Individual-level", "Individual-level", "Individual-level","Individual-level", "Individual-level",
                 "Cluster-level","Cluster-level", "Cluster-level","Cluster-level",
@@ -122,12 +120,11 @@ df$Category = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading"
                 "Cluster-level",
                 "Cluster-level","Cluster-level","Cluster-level","Cluster-level")
 
-df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
+df$Category2 = c("Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading", "Loading",
                  "SD", "Sender","Sender", "Sender","Sender","Sender", "Sender","Sender",
                  "SD", "Receiver","Receiver", "Receiver","Receiver", "Receiver","Receiver", "Receiver",
                  "SD", "Dyadic", "Dyadic","Dyadic","Dyadic",
                  "Rho", "Rho", 
-                 "SD","SD","SD","SD",
                  "Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block", "Block", "Block","Block", "Block",
                  "SD", "Sender", "Sender","Sender",
                  "SD", "Receiver","Receiver", "Receiver",
@@ -150,14 +147,12 @@ df_np$Engine = "NumPyro"
 
 
 testfit = ggplot(df_np, aes(x=Variable,y=Median,ymin=L,ymax=H, group=Engine, color=Engine))+ 
-     geom_linerange(inewidth`=1.25, position = position_dodge(width = 0.5))+
+     geom_linerange(linewidth=1.25, position = position_dodge(width = 0.5))+
      geom_point(size=2, position = position_dodge(width = 0.5))+
      geom_hline(aes(yintercept=0),color="black",linetype="dashed")+coord_flip() + facet_grid(Category+Category2 ~ . , scales ="free", space="free") +
      labs(x="Variable", y="Value") + theme(strip.text.x = element_text(size=12,face="bold"), 
      strip.text.y = element_text(size=12,face="bold"),axis.text=element_text(size=12),axis.title=element_text(size=14,
      face="bold"))+theme(strip.text.y = element_text(angle = 360)) +  theme(panel.spacing = unit(1, "lines")) +
-      scale_color_manual(
-      values = c("#E28B3E","#5DA2A0","#DF6866","#195A41")
-     ) + theme(legend.position="none") + theme(legend.text=element_text(size=12)) 
+      scale_color_manual(values = c("#E28B3E","#5DA2A0","#DF6866","#195A41")) + theme(legend.position="none") + theme(legend.text=element_text(size=12)) 
 testfit
 
