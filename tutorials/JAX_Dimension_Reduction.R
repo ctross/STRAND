@@ -368,7 +368,7 @@ plot(c(apply(res_stan$samples$predicted_network_sample, 2:3, mean)), c(apply(res
 
 # JAX
  samples = fit_numpyro$fit$get_samples()
- jax_summary(samples$dyad_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$focal_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$target_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$block_effects, n_iter=1000, n_chains=1)
+ jax_summary(samples$dyad_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$focal_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$target_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$block_effects, n_iter=500, n_chains=1)

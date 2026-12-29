@@ -2,11 +2,11 @@
 ###################################### Load packages
  library(stringr)
  library(ggplot2)
- library(psych)
  library(Matrix)
  library(igraph)
  library(STRAND)
- library(PlvsVltra)
+ # install_github('ctross/PlvsVltra')
+ library(PlvsVltra) # for colors
 
 ###################################### Make simulated longitudinal data
  set.seed(666)

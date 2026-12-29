@@ -10,7 +10,6 @@ library(PlvsVltra) # For colors
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
 data(Baboon_Data)
@@ -58,8 +57,8 @@ fit3 = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 11, 
    adapt_delta = 0.98)
 )
@@ -206,10 +205,9 @@ p
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit3$fit$summary()
 fit3$fit$summary("focal_effects")
 fit3$fit$summary("target_effects")
 fit3$fit$summary("block_effects")

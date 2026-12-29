@@ -17,7 +17,7 @@ library(igraph)
 
 #############################################################################################################
 ####### Case 1: Here we have a case when different groups of animals are kept in different cages
-# Between-cage ties are impossible, and can be treated as strucutural zeros and masked out of the regression
+# Between-cage ties are impossible, and can be treated as structural zeros and masked out of the regression
 
 # Load package data
 data(Callithrix_Data)
@@ -45,7 +45,7 @@ fit_cm_1 =  fit_block_plus_social_relations_model(data=model_dat_cm,
                               return_predicted_network =TRUE,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -109,7 +109,7 @@ fit_cm_2 =  fit_block_plus_social_relations_model(data=model_dat_cm_2,
                               return_predicted_network =TRUE,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 

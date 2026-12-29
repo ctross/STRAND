@@ -209,5 +209,5 @@ process_block_parameters(fit_1, "Embera to Afrocolombian", "Afrocolombian to Emb
 )
 
 pal = plvs_vltra("mystic_mausoleum", elements=c(1,3,7))
-longitudinal_plot(fit_1, type="custom", results=block_pars, plot = TRUE, save_plot = "Block_params.pdf", height=6, width=6, palette=pal)
+longitudinal_plot(fit_1, type="custom", results=block_pars, plot = TRUE, height=6, width=6, palette=pal)
 

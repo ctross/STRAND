@@ -6,7 +6,6 @@
  library(STRAND)
  library(igraph)
  library(ggplot2)
- library(xtable)
  library(GGally)
 
  set.seed(1)
@@ -221,8 +220,8 @@ fit_np = fit_multiplex_model_dimension_reduction_cu(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000,
+   iter_warmup = 500, 
+   iter_sampling = 500,
    init=0, 
    max_treedepth = 12, 
    adapt_delta = 0.98)
@@ -252,8 +251,8 @@ fit_stan = fit_multiplex_model_dimension_reduction_cu(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000,
+   iter_warmup = 500, 
+   iter_sampling = 500,
    init=0, 
    max_treedepth = 12, 
    adapt_delta = 0.98)
@@ -360,6 +359,6 @@ testfit = ggplot(df, aes(x=Variable,y=Median,ymin=L,ymax=H, group=Engine, color=
      face="bold"))+theme(strip.text.y = element_text(angle = 360)) +  theme(panel.spacing = unit(1, "lines")) +
       scale_color_manual(
       values = c("#E28B3E","#5DA2A0","#DF6866","#195A41")
-     ) + theme(legend.position="none") + theme(legend.text=element_text(size=12)) 
+     ) +  theme(legend.text=element_text(size=12)) 
 testfit
 

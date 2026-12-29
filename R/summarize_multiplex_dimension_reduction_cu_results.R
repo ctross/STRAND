@@ -114,7 +114,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
     alpha[,,1] = alpha_1
     alpha[,,2] = alpha_2
 
-    error_sigma = matrix(samps$error_sigma , ncol = dim(alpha_1)[2])   
+    error_sigma = matrix(samps$error_sigma , ncol = dim(alpha_1)[1])   
 
     cu_sr_sigma = samps$cu_sr_sigma
     cu_sr_L = samps$cu_sr_L 
@@ -268,7 +268,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
      results_srm_between_cu = matrix(NA, nrow=(1+Q3_cu) , ncol=10)
      results_srm_within_cu = matrix(NA, nrow=(1+Q4_cu) , ncol=10)
 
-     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*2) , ncol=10)
+     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*3) , ncol=10)
 
     ######### Calculate all loadings
     for(m in 1:input$data$N_responses){
@@ -278,6 +278,14 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
     for(m in 1:input$data$N_responses){
      results_srm_loadings[m + input$data$N_responses,] = sum_stats(paste0("loading strength, ", attr(input$data,"layer_names")[m] ), samples$srm_model_samples$loadings[,m,2], HPDI)
     }
+
+    for(q in 1:input$data$N_responses){
+        if(outcome_mode == 4){
+        results_srm_loadings[2*input$data$N_responses + q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
+        } else{
+        results_srm_loadings[2*input$data$N_responses + q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,9))     
+        }
+      }
 
      results_list[[1]] = results_srm_loadings
 
@@ -314,19 +322,10 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
      results_list[[4]] = results_srm_dyadic
 
 ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow = 2 + input$data$N_responses + dim(block_effects)[2], ncol=10)
+     results_srm_base = matrix(NA, nrow = 2 + dim(block_effects)[2], ncol=10)
      results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
      results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
-      
-      for(q in 1:input$data$N_responses){
-        if(outcome_mode == 4){
-        results_srm_base[2+q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
-        } else{
-        results_srm_base[2+q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,9))     
-        }
-      }
-
- 
+       
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
      if(is.null(colnames(group_ids_character_df))){
@@ -353,7 +352,7 @@ summarize_multiplex_dimension_reduction_cu_results = function(input, include_sam
       for(b1 in 1:input$data$N_groups_per_var[q]){
       for(b2 in 1:input$data$N_groups_per_var[q]){
        ticker = ticker + 1  
-      results_srm_base[ 2 + input$data$N_responses + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
+      results_srm_base[ 2 + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
                                                                          samples$srm_model_samples$block_parameters[[q]][,b1,b2], HPDI)
      }}
 

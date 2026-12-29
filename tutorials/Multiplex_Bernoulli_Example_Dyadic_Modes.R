@@ -11,7 +11,6 @@
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
  data(RICH_Data)
@@ -75,8 +74,8 @@ fit_Fast = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.98,
    init=0)
@@ -93,13 +92,13 @@ fit_Lasso = fit_multiplex_model(
  target_regression = ~ Age + Wealth + FoodInsecure + Depressed,
  dyad_regression = ~ Relatedness + Friends + Marriage,
  mode="mcmc",
- bandage_penalty = 0.02,         # This is the old method for gluing parameters together
+ bandage_penalty = 0.05,         # This is the old method for gluing parameters together
  mcmc_parameters = list(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.98,
    init=0)

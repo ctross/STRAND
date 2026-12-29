@@ -48,6 +48,8 @@ fit = fit_latent_network_model(data=dat,
                                 fpr_regression = ~ Age + Wealth + Depressed,
                                 rtt_regression = ~ Age + Wealth + Depressed,
                                 theta_regression = ~ 1,
+                                stop_reflection_invariance = TRUE,
+                                penalty = 1.5,
                                 mode="mcmc",
                                 return_predicted_network = FALSE,
                                 mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
@@ -161,10 +163,10 @@ p4
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit$fit$summary()
+fit$fit$summary("dyad_effects")
 fit$fit$summary("focal_effects")
 fit$fit$summary("target_effects")
 fit$fit$summary("block_effects")

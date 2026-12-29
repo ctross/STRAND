@@ -11,7 +11,6 @@
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
  data(RICH_Data)
@@ -348,10 +347,9 @@ p
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_1$fit$summary()
 fit_1$fit$summary("block_effects")
 
 ################# Traceplots
@@ -362,10 +360,10 @@ bayesplot::mcmc_trace(fit_1$fit$draws(), pars = c("block_effects[1,1]","block_ef
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_2$fit$summary()
+fit_2$fit$summary("dyad_effects")
 fit_2$fit$summary("focal_effects")
 fit_2$fit$summary("target_effects")
 fit_2$fit$summary("block_effects")

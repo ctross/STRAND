@@ -4,7 +4,7 @@
 #
 #   Some have argued that Multiplex SRM models require probit links. Here we show
 #   that the choice of link function is irrelevant to anything other than
-#   the scale of estimates and the run-time of the models.  
+#   the arbitrary scale of estimates and the run-time of the models.  
 #
 #####################################################################################
 
@@ -15,7 +15,6 @@
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
  data(RICH_Data)
@@ -83,8 +82,8 @@ fit_1 = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.96)
 )
@@ -101,8 +100,8 @@ fit_2 = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.96)
 )

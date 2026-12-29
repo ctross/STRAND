@@ -1,6 +1,6 @@
 ################################################################################################################
 #
-# How does a latent network probit SRM compare to a standard probit SRM ?
+# How does a latent network probit SRM compare to a standard probit SRM?
 #
 ################################################################################################################
 
@@ -27,8 +27,8 @@
 set.seed(1)
  N_id = 70
  B = -2.5
- sr_sigma = c(0.6, 0.9)    # Sender and reciever effect SDs in the true network 
- sr_rho = 0.6              # Sender and reciever correlation in the true network
+ sr_sigma = c(0.6, 0.9)    # Sender and receiver effect SDs in the true network 
+ sr_rho = 0.6              # Sender and receiver correlation in the true network
  dr_sigma = 1              # Dyadic effect SD in the true network 
  dr_rho = 0.8              # Dyadic correlation in the true network 
 
@@ -79,13 +79,13 @@ image(y_binary_0)
 ######################################################## True variance partitions in the no noise model
 # Note: we use the Koster and Leckie definition of VPCs here (but the dyadic VPC should really be: dr_rho^2 * dr_sigma^2,
 # since only a fraction dr_rho^2 of the variance is "explained" by dyadic effects. The other (1-dr_rho^2) can be 
-# incorpoarted into the noise term. But we will leave this for another tutorial.)
+# incorporated into the noise term. But we will leave this for another tutorial.)
 
 vcs = c(sr_sigma, dr_sigma, 0)^2
 vpcs = vcs/(vcs[1] + vcs[2] + vcs[3] + vcs[4])
 d_e = sum(vcs[3:4]/(vcs[1] + vcs[2] + vcs[3] + vcs[4]))
 
-True_Measures_Alt_0 = c(sr_rho,                                            # Sender and reciever correlation in the true network
+True_Measures_Alt_0 = c(sr_rho,                                            # Sender and receiver correlation in the true network
                         dr_rho,                                            # Dyadic correlation in the true network 
                         vpcs,                                              # Actual VPCs
                         d_e,                                               # Sum of dyadic and error VCPs
@@ -97,7 +97,7 @@ vcs = c(sr_sigma, dr_sigma, sd_noise)^2
 vpcs = vcs/(vcs[1] + vcs[2] + vcs[3] + vcs[4])
 d_e = sum(vcs[3:4]/(vcs[1] + vcs[2] + vcs[3] + vcs[4]))
 
-True_Measures_Alt_e = c(sr_rho,                                            # Sender and reciever correlation in the true network
+True_Measures_Alt_e = c(sr_rho,                                            # Sender and receiver correlation in the true network
                         dr_rho,                                            # Dyadic correlation in the true network 
                         vpcs,                                              # Actual VPCs
                         d_e,                                               # Sum of dyadic and error VCPs
@@ -359,8 +359,8 @@ fit4 = fit_block_plus_social_relations_model(
     mode="mcmc",
     mcmc_parameters = list(
       chains = 1,
-      iter_warmup = 1500 ,
-      iter_sampling = 1500 ,
+      iter_warmup = 500 ,
+      iter_sampling = 500 ,
       max_treedepth = 12 ,
       refresh = 1,
       adapt_delta = 0.96)
@@ -459,7 +459,6 @@ p1 = ggplot(Measures_Alt,aes(x=Variable,y=M,ymin=L,ymax=H,color=Package))+
     legend.text=element_text(size=17))  + coord_flip() + theme(panel.spacing = unit(1, "lines")) +
      scale_color_manual(values=c("True Value"="black", "AMEN"="darkred", "STRAND_StrongPrior"=pal[7], "STRAND_WeakPrior"=pal[5]
                  )) +
-          scale_linetype_manual(values=c("None"="solid", "ME"="dashed")) +
     theme(legend.text=element_text(size=17)) 
 
  p1

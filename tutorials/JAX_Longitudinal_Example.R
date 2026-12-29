@@ -5,7 +5,6 @@
 ###############################################################################################
  library(stringr)
  library(ggplot2)
- library(psych)
  library(Matrix)
  library(igraph)
  library(STRAND)
@@ -334,8 +333,8 @@ fit_numpyro = fit_longitudinal_model(long_data=long_dat,
                                coefficient_mode="varying",
                                random_effects_mode="fixed",
                                mode="numpyro",
-                               mcmc_parameters = list(seed = 67, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 1000,
-                                iter_sampling = 1000, max_treedepth = 11, adapt_delta = 0.95, cores=4, chain_method="vectorized"),
+                               mcmc_parameters = list(seed = 67, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
+                                iter_sampling = 500, max_treedepth = 11, adapt_delta = 0.95, cores=4, chain_method="vectorized"),
                                priors=NULL
                                )
 
@@ -350,8 +349,8 @@ fit_stan = fit_longitudinal_model(long_data=long_dat,
                                coefficient_mode="varying",
                                random_effects_mode="fixed",
                                mode="mcmc",
-                               mcmc_parameters = list(seed = 11, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 1000,
-                                iter_sampling = 1000, max_treedepth = 11, adapt_delta = 0.95),
+                               mcmc_parameters = list(seed = 11, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
+                                iter_sampling = 500, max_treedepth = 11, adapt_delta = 0.95),
                                priors=NULL
                                )
 
@@ -581,7 +580,7 @@ p2
 ######################################################### Visualize results
 make_blocks = function(df,B,t,Par,par){
   pat = df[which(df$Block==Par & df$Wave == t),]
-  colnames(pat) = c("Variable", "Median", "L", "H", "Mean", "SD", "Block", "Wave", "Wave2")
+  colnames(pat) = c("Variable", "Median", "L", "H", "Mean", "SD", "P",  "rhat", "ess_bulk", "ess_tail", "Block", "Wave", "Wave2")
   pat$Variable = gsub(paste0("offset, Time ", t, " - "), "", pat$Variable)
 
   X = mean(as.numeric(pat$Mean))
@@ -724,10 +723,10 @@ multiplex_plot(fit_stan, type="generalized", HPDI=0.9, plot = TRUE)
 
 # JAX
  samples = fit_numpyro$fit$get_samples()
- jax_summary(samples$dyad_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$focal_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$target_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$block_effects, n_iter=1000, n_chains=1)
+ jax_summary(samples$dyad_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$focal_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$target_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$block_effects, n_iter=500, n_chains=1)
 
 
 
