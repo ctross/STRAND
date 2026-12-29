@@ -71,12 +71,12 @@ cor1 = strand_VPCs(fit, n_partitions = 5, merge_noise_terms = TRUE, include_reci
 cor2 = strand_VPCs(fit, n_partitions = 5, merge_noise_terms = TRUE, include_reciprocity = TRUE, mode="adj")
 
 df1 = data.frame(cor1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Unadjusted"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(cor2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Adjusted"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -113,19 +113,19 @@ vpc2 = strand_VPCs(fit, n_partitions = 3)
 vpc3 = strand_VPCs(fit, n_partitions = 5, merge_noise_terms = TRUE)
 
 df1 = data.frame(do.call(rbind, vpc1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "4-way VPC"
 df1$Submodel = rep(c("Grooming"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
 
 df2 = data.frame(do.call(rbind, vpc2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "3-way VPC"
 df2$Submodel = rep(c("Grooming"),each=3)
 df2$Variable2 = rep(c("Focal","Target","Dyadic + Error"),1)
 
 df3 = data.frame(do.call(rbind, vpc3[[2]]))
-colnames(df3) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df3) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df3$Site = "4-way VPC (alternative)"
 df3$Submodel = rep(c("Grooming"),each=4)
 df3$Variable2 = rep(c("Focal","Target","Dyadic Signal","Dyadic Noise + Error"),1)

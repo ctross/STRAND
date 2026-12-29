@@ -263,7 +263,7 @@ df_plt$Outcome2 = c(
 
 df_plt$Variable2 = df_plt$Variable
 
-colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "rhat", "ess_bluk", "ess_tail", "TrueValues","Outcome2", "Variable2")
+colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail", "TrueValues","Outcome2", "Variable2")
 
 df_plt$Median = as.numeric(df_plt$Median)
 df_plt$LI = as.numeric(df_plt$LI)

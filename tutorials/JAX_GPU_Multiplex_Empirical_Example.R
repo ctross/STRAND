@@ -179,13 +179,13 @@ VPCs_1 = strand_VPCs(fit_numpyro, n_partitions = 5)
 VPCs_2 = strand_VPCs(fit_stan, n_partitions = 5)
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "NumPyro"
 df1$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
 
 df2 = data.frame(do.call(rbind, VPCs_2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Stan"
 df2$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)

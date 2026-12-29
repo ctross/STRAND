@@ -266,12 +266,12 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 5, merge_noise_terms = TRUE, 
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 5, merge_noise_terms = TRUE, include_reciprocity = TRUE, mode="cor")
 
 df1 = data.frame(vis_cm_mask[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(vis_spp_mask[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -306,12 +306,12 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 4, include_reciprocity = TRUE
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 4, include_reciprocity = TRUE, mode="adj")
 
 df1 = data.frame(vis_cm_mask[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(vis_spp_mask[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -347,13 +347,13 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 5, merge_noise_terms = TRUE)
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 5, merge_noise_terms = TRUE)
 
 df1 = data.frame(do.call(rbind, vis_cm_mask[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Aggressed"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
 
 df2 = data.frame(do.call(rbind, vis_spp_mask[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Aggressed"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
@@ -390,13 +390,13 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 3)
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 3)
 
 df1 = data.frame(do.call(rbind, vis_cm_mask[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Aggressed"),each=3)
 df1$Variable2 = rep(c("Focal","Target","Dyadic+Error"),1)
 
 df2 = data.frame(do.call(rbind, vis_spp_mask[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Aggressed"),each=3)
 df2$Variable2 = rep(c("Focal","Target","Dyadic+Error"),1)

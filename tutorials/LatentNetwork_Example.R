@@ -81,12 +81,12 @@ cor1 = strand_VPCs(fit, n_partitions = 5, include_reciprocity = TRUE, mode="cor"
 cor2 = strand_VPCs(fit, n_partitions = 5, include_reciprocity = TRUE, mode="adj")
 
 df1 = data.frame(cor1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Unadjusted"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(cor2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Adjusted"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -122,13 +122,13 @@ vpc1 = strand_VPCs(fit, n_partitions = 5)
 vpc2 = strand_VPCs(fit, n_partitions = 3)
 
 df1 = data.frame(do.call(rbind, vpc1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "4-way VPC"
 df1$Submodel = rep(c("Transfers"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),1)
 
 df2 = data.frame(do.call(rbind, vpc2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "3-way VPC"
 df2$Submodel = rep(c("Transfers"),each=3)
 df2$Variable2 = rep(c("Focal","Target","Dyadic+Error"),1)

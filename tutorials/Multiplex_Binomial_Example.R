@@ -119,7 +119,7 @@ p
 VPCs_1 = strand_VPCs(fit3, n_partitions = 5)
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base model"
 df1$Submodel = rep(c("Groom","Present","Threat"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
@@ -156,7 +156,7 @@ p
 VPCs_1 = strand_VPCs(fit3, n_partitions = 5, include_reciprocity = TRUE)
 
 df1 = data.frame(VPCs_1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base Cor"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
@@ -172,7 +172,7 @@ df1$Model = df1$Site
 VPCs_2 = strand_VPCs(fit3, n_partitions = 5, include_reciprocity = TRUE, mode="adj")
 
 df2 = data.frame(VPCs_2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Adjusted Cor"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
