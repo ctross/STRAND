@@ -1,6 +1,6 @@
 #' A function to generate rlkjcorr matrix
 #'
-#' See McElreaths Rethinking package for details
+#' See Rethinking package by R. McElreath for details.
 #'
 #' @param n number of samples
 #' @param K dimension
@@ -24,7 +24,7 @@ rlkjcorr = function(n, K, eta = 1){
             alpha = alpha - 0.5
             y = rbeta(1, m / 2, alpha)
             
-            # Draw uniformally on a hypersphere
+            # Draw uniformly on a hypersphere
             z = rnorm(m, 0, 1)
             z = z / sqrt(crossprod(z)[1])
             

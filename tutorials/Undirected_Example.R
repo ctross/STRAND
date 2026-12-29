@@ -84,8 +84,8 @@ image(G$tie_strength)     # Tie strength is now essentially undirected up to a s
 image(G$network)          # And so is the outcome network, up to some randomness caused by rbinom for weaker ties
 
 # As a hack to make fully "Undirected", we can write:
-G$network2 = G$network + t(G$network)  # Fully symmeterize
-G$samps2 = G$samps + t(G$samps)        # Fully symmeterize
+G$network2 = G$network + t(G$network)  # Fully symmetrize
+G$samps2 = G$samps + t(G$samps)        # Fully symmetrize
 image(G$network2)  
 image(G$samps2)  
 image(G$network2/G$samps2)  

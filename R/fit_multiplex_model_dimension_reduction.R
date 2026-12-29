@@ -12,7 +12,9 @@
 #' @param target_regression A formula for the predictors of in-degree (i.e., target effects, or the effects of individual covariates on incoming ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param dyad_regression A formula for the predictors of dyadic relationships. This should be specified as in lm(), e.g.: ~ Kinship + Friendship
 #' @param expected_ties In your latent network, of N_id by N_id nodes, about how many strong ties do you expect? This parameter helps stop reflection invariance. Default is to construct it automatically assuming sparsity: expected_ties = (0.15*N)^2.
-#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, penalty). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.
+#' @param stop_reflection_invariance If TRUE we add a penalty to the target: target += normal_lpdf(sum(p) | S, S^(1/penalty)). This prevents the backwards loading of p as 1-p, by forcing p to be sparse. The cost is a slower runtime.
+#' @param penalty Controls the strength of shrinkage of sum(p) towards S. The default of 2 means that the sd of the regularizing priors is of size sqrt(S). Higher numbers force tighter coupling of sum(p) to S, by decreasing the sd.
+#' @param prior_loadings must be a vector of 1s or -1s. These values determine the direction of loadings onto the latent network. The first element must be 1. After that, -1s mean that the given layer loads opposite of layer 1. 
 #' @param return_predicted_network Should predicted tie probabilities be returned? Requires large memory overhead, but can be used to check model fit.
 #' @param mode A string giving the mode that stan should use to fit the model. "mcmc" via Stan is default and recommended, "numpyro" is substantially faster if you have a Python pipeline. For numpyro models,  mcmc_parameters will have float_type="x64" 
 #' set as default. This helps the HMC run more smoothly, at the cost of speed. For some models, float_type="x32" runs much faster without introducing problems.  Other options are "optim", to
@@ -45,7 +47,9 @@ fit_multiplex_model_dimension_reduction = function(data,
                                target_regression,
                                dyad_regression,
                                expected_ties = NULL,
-                               stop_reflection_invariance = TRUE,
+                               penalty = 1,
+                               prior_loadings = NULL,
+                               stop_reflection_invariance = FALSE,
                                return_predicted_network = FALSE,
                                mode="mcmc",
                                mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, 
@@ -60,7 +64,7 @@ fit_multiplex_model_dimension_reduction = function(data,
         stop("fit_multiplex_model_dimension_reduction() requires a data object of class: STRAND Data Object. Please use make_strand_data() to build your data list.")
     }
 
-    if(!("Multiplex" %in% attributes(data)$supported_models)){
+    if(!("Multiplex_Dimension_Reduction" %in% attributes(data)$supported_models)){
         stop("The supplied data are not appropriate for a multiplex block plus social relations model. Please ensure that a list of >1 networks is provided as the output layer.")
     }
 
@@ -83,6 +87,18 @@ fit_multiplex_model_dimension_reduction = function(data,
     if(attributes(data)$directed == "undirected" & (focal_regression != target_regression) ){
         warning("You have an undirected outcome, but focal_regression and target_regression are not equal. 
         In undirected models, these should be the same. Rethink your model.")
+    }
+    
+    if(is.null(prior_loadings)){
+     stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers.")
+    } 
+
+    if(prior_loadings[1] != 1){
+     stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers. The first cell must be 1.")
+    } 
+
+    if(data$N_responses != length(prior_loadings)){
+        stop("prior_loadings must be a vector of 1s and -1s indicating conceptually how the network layers should load relative to each other. It must match the number of network layers.")
     }
     
     ############################################################################# Prepare data and parse formulas
@@ -148,11 +164,7 @@ fit_multiplex_model_dimension_reduction = function(data,
     ############### Priors
     data$export_network = ifelse(return_predicted_network==TRUE, 1, 0)
 
-    if(is.null(expected_ties)){
-     data$expected_ties = (0.15*data$N_id)^2 
-     } else{
-     data$expected_ties = expected_ties
-     }
+    data$penalty_raw = penalty
 
     if(is.null(priors)){
       data$priors =  make_priors()
@@ -161,10 +173,18 @@ fit_multiplex_model_dimension_reduction = function(data,
       }
 
     if(stop_reflection_invariance==TRUE){
+     if(is.null(expected_ties)){
+     stop("If stop_reflection_invariance is TRUE, you must give a prior estimate of expected_ties.")
+     } 
+
      data$stop_reflection_invariance = 1
+     data$expected_ties = expected_ties
     } else{
-     data$stop_reflection_invariance = 0    
+     data$stop_reflection_invariance = 0 
+     data$expected_ties = 1 # scrap   
     }
+
+    data$prior_loadings = prior_loadings
 
     ############################################################################# Fit model
     mcmc_parameters = merge_mcmc_parameters(mcmc_parameters)
@@ -218,7 +238,7 @@ fit_multiplex_model_dimension_reduction = function(data,
     end_time = Sys.time()
     bob = list(data=data, fit=fit, return_predicted_network = NA,
                start_time = start_time, end_time = end_time, 
-               fit_duration = start_time-end_time)
+               fit_duration = end_time-start_time)
     attr(bob, "class") = "STRAND Model Object"
     attr(bob, "fit_type") = mode
     attr(bob, "model_type") = "Multiplex_Dimension_Reduction"

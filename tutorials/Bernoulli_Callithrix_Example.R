@@ -1,8 +1,8 @@
-##############################################################################################
+####################################################################################################################
 #
-#   Understanding the predicted network
+#   Understanding the predicted network 
 #
-##############################################################################################
+####################################################################################################################
  
 # When users fit a block_plus_social_relations_model, or similar models, they can export a 
 # predicted network of ties weights. These tie weight are returned, even for dyads that are
@@ -13,10 +13,11 @@
 # Load libraries
 library(STRAND)
 library(ggplot2)
+library(igraph)
 
 #############################################################################################################
 ####### Case 1: Here we have a case when different groups of animals are kept in different cages
-# Between-cage ties are impossible, and can be treated as strucutural zeros and masked out of the regression
+# Between-cage ties are impossible, and can be treated as structural zeros and masked out of the regression
 
 # Load package data
 data(Callithrix_Data)
@@ -44,7 +45,7 @@ fit_cm_1 =  fit_block_plus_social_relations_model(data=model_dat_cm,
                               return_predicted_network =TRUE,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -91,7 +92,7 @@ fit_spp_1 =  fit_block_plus_social_relations_model(data=model_dat_spp,
                               dyad_regression = ~  RankDiff,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -126,7 +127,7 @@ fit_cm_2 =  fit_block_plus_social_relations_model(data=model_dat_cm,
                               dyad_regression = ~  RankDiff * NoOpportunity,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -158,7 +159,7 @@ fit_spp_2 =  fit_block_plus_social_relations_model(data=model_dat_spp,
                               dyad_regression = ~  RankDiff * NoOpportunity,
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 100,
-                                                          iter_warmup = 1000, iter_sampling = 1000,
+                                                          iter_warmup = 500, iter_sampling = 500,
                                                           max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -265,12 +266,12 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 5, merge_noise_terms = TRUE, 
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 5, merge_noise_terms = TRUE, include_reciprocity = TRUE, mode="cor")
 
 df1 = data.frame(vis_cm_mask[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(vis_spp_mask[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -305,12 +306,12 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 4, include_reciprocity = TRUE
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 4, include_reciprocity = TRUE, mode="adj")
 
 df1 = data.frame(vis_cm_mask[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(vis_spp_mask[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -346,13 +347,13 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 5, merge_noise_terms = TRUE)
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 5, merge_noise_terms = TRUE)
 
 df1 = data.frame(do.call(rbind, vis_cm_mask[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Aggressed"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
 
 df2 = data.frame(do.call(rbind, vis_spp_mask[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Aggressed"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
@@ -389,13 +390,13 @@ vis_cm_mask = strand_VPCs(fit_cm_1, n_partitions = 3)
 vis_spp_mask = strand_VPCs(fit_spp_1, n_partitions = 3)
 
 df1 = data.frame(do.call(rbind, vis_cm_mask[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "C-"
 df1$Submodel = rep(c("Aggressed"),each=3)
 df1$Variable2 = rep(c("Focal","Target","Dyadic+Error"),1)
 
 df2 = data.frame(do.call(rbind, vis_spp_mask[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "S++"
 df2$Submodel = rep(c("Aggressed"),each=3)
 df2$Variable2 = rep(c("Focal","Target","Dyadic+Error"),1)
@@ -432,7 +433,7 @@ p6
 ##############################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
 fit_spp_1$fit$summary()

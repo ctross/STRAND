@@ -1,14 +1,14 @@
 #' A function to compute the CES function
 #'
-#' See Constant elasticity of substitution from Wikipedia
+#' See Constant Elasticity of Substitution from Wikipedia.
 #'
 #' @param K Value of input 1.
 #' @param L Value of input 2.
 #' @param alpha Share parameter of input 1.
 #' @param sigma Elasticity of substitution.
 #' @param eta Returns to scale.
-#' @param nudge If TRUE, then nudge sigma such that sigma=1 is interpetable.
-#' @return CES(K,L)
+#' @param nudge If TRUE, then nudge sigma such that sigma=1 is interpretable.
+#' @return CES(K, L, alpha, sigma, eta)
 #' @export
 
 CES = function(K, L, alpha, sigma, eta, nudge=TRUE){

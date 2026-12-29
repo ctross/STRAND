@@ -1,7 +1,7 @@
-#' A function to update mcmc control parameters
+#' A function to update MCMC control parameters.
 #'
-#' @param user_params User-supplied updates
-#' @return a list of parameters
+#' @param user_params User-supplied updates.
+#' @return A list of parameters.
 #' @export
 
 merge_mcmc_parameters = function(user_params = list()){

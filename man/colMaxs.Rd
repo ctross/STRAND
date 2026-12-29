@@ -2,14 +2,14 @@
 % Please edit documentation in R/colMaxs.R
 \name{colMaxs}
 \alias{colMaxs}
-\title{A function to compute the max by col}
+\title{A function to compute the max by column}
 \usage{
 colMaxs(x, margin = 2)
 }
 \arguments{
 \item{x}{Input array.}
 
-\item{margin}{Margin.}
+\item{margin}{Margin over which to compute the max.}
 }
 \value{
 colMaxs(x, margin)

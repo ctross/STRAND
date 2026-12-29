@@ -151,17 +151,17 @@ cor2 = strand_VPCs(fit2, n_partitions = 5, include_reciprocity = TRUE, mode="cor
 cor0 = strand_VPCs(fit0, n_partitions = 5, include_reciprocity = TRUE, mode="cor")
 
 df1 = data.frame(cor1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "New-Imputation"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(cor2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "New-No-Imputation"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df0 = data.frame(cor0[[3]])
-colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df0$Site = "Old-No-Imputation"
 df0$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -197,19 +197,19 @@ vpc2 = strand_VPCs(fit2, n_partitions = 5)
 vpc0 = strand_VPCs(fit0, n_partitions = 5) 
 
 df1 = data.frame(do.call(rbind, vpc1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "New-Imputation"
 df1$Submodel = rep(c("Friendship"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),1)
 
 df2 = data.frame(do.call(rbind, vpc2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "New-No-Imputation"
 df2$Submodel = rep(c("Friendship"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),1)
 
 df0 = data.frame(do.call(rbind, vpc0[[2]]))
-colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df0$Site = "Old-No-Imputation"
 df0$Submodel = rep(c("Friendship"),each=4)
 df0$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),1)

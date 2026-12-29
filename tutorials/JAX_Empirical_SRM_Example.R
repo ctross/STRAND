@@ -51,7 +51,7 @@ fit_numpyro = fit_block_plus_social_relations_model(data=dat,
                                             dyad_regression = ~ Distance + Relatedness,
                                             mode="numpyro",
                                             mcmc_parameters = list(chains = 1, seed = 1, refresh = 1,
-                                                                   iter_warmup = 1000, iter_sampling = 1000,
+                                                                   iter_warmup = 500, iter_sampling = 500,
                                                                    max_treedepth = 12, adapt_delta = 0.95,
                                                                    cores=4, chain_method = "vectorized"))
 
@@ -66,7 +66,7 @@ fit_stan = fit_block_plus_social_relations_model(data=dat,
                                             dyad_regression = ~ Distance + Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, refresh = 1,
-                                                                   iter_warmup = 1000, iter_sampling = 1000,
+                                                                   iter_warmup = 500, iter_sampling = 500,
                                                                    max_treedepth = 12, adapt_delta = 0.95))
 
 
@@ -107,13 +107,14 @@ vis_stan = strand_caterpillar_plot(res_stan, submodels=c("Focal effects: Out-deg
 # Check all the relevant parameters
 
 # Stan
+ fit_stan$fit$summary("dyad_effects")
  fit_stan$fit$summary("focal_effects")
  fit_stan$fit$summary("target_effects")
  fit_stan$fit$summary("block_effects")
 
 # NumPyro
  samples = fit_numpyro$fit$get_samples()
- jax_summary(samples$dyad_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$focal_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$target_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$block_effects, n_iter=1000, n_chains=1)
+ jax_summary(samples$dyad_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$focal_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$target_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$block_effects, n_iter=500, n_chains=1)

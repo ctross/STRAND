@@ -2,7 +2,7 @@
 % Please edit documentation in R/strand_caterpillar_plot.R
 \name{strand_caterpillar_plot}
 \alias{strand_caterpillar_plot}
-\title{A function to create a STRAND data object}
+\title{A function to create a STRAND caterpillar or forest plot.}
 \usage{
 strand_caterpillar_plot(
   results,
@@ -21,11 +21,11 @@ strand_caterpillar_plot(
 
 \item{normalized}{Should effects be normalized? Do not use for correlations and variance terms.}
 
-\item{only_slopes}{If TRUE then technical parameters are omited, and only slopes and intercepts are plotted.}
+\item{only_slopes}{If TRUE then technical parameters are omitted, and only slopes and intercepts are plotted.}
 
-\item{only_technicals}{If TRUE then technical parameters are plotted, and slopes and intercepts are omited}
+\item{only_technicals}{If TRUE then technical parameters are plotted, and slopes and intercepts are omitted.}
 
-\item{site}{A string to indicate group or feildsite.}
+\item{site}{A string to indicate group or field-site.}
 
 \item{export_as_table}{If TRUE, the data are not plotted, and a data.frame is returned. This is useful for making complex ggplot objects with multiple groups/sites.}
 }
@@ -33,8 +33,7 @@ strand_caterpillar_plot(
 A plot or dataframe
 }
 \description{
-This function organizes network data and covariates into a form that can be used by STRAND for model fitting. All 
-STRAND model fitting functions require their data to be supplied in the format exported here.
+This function make a very simple forest plot. This is for initial checks, not publication-ready beautiful data visualization.
 }
 \examples{
 \dontrun{

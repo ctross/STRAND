@@ -1,8 +1,8 @@
-#' A function to create priors for STRAND models
+#' A function to create priors for STRAND models.
 #' 
 #' This function allows users to change the numerical values of priors (but not their distributions). Users should only change these values if they have read and understood the source code. 
 #'
-#' @param priors_to_change A named vector of priors to change. To get parameter names, run: make_priors(include_rownames=TRUE). Values must be 2-vectors. If the prior has only one parameter, inlcude 0 as the second element.
+#' @param priors_to_change A named vector of priors to change. To get parameter names, run: make_priors(include_rownames=TRUE). Values must be 2-vectors. If the prior has only one parameter, include 0 as the second element.
 #' @param include_rownames Should rownames be printed?
 #' @return A STRAND priors matrix.
 #' @export
@@ -76,7 +76,7 @@ make_priors = function(priors_to_change=NULL, include_rownames=FALSE){
   priors[17,1] = 2.5
   priors[18,1] = 2.5
 
-  priors[19,1] = 1.5
+  priors[19,1] = 2
 
   priors[20,1] = 3
   priors[20,2] = 1

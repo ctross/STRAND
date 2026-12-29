@@ -1,6 +1,6 @@
 functions{
     //# probability of observed variables relevant to ij dyad
-    real prob_sgij( int[] sij, int[] sji, int[] gij, int tie, vector fpri, vector fprj, vector rtti, vector rttj, real theta, vector decay_curve, vector flow_rate) {
+    real prob_sgij(array[] int sij, array[] int sji, array[] int gij, int tie, vector fpri, vector fprj, vector rtti, vector rttj, real theta, vector decay_curve, vector flow_rate){
        vector[2] y; 
        vector[size(gij)] z;          
        
@@ -88,6 +88,7 @@ data{
     matrix[23, 2] priors;                      //# Priors in a matrix, see details in the make_priors() function
     int export_network;                        //# Controls export of predictions
     int stop_reflection_invariance;            //# Boolean to turn on penalty
+    real penalty_raw;                          //# penalty term on sparsity
 }
 
 transformed data{
@@ -104,7 +105,7 @@ transformed data{
 
 //# Store some key indexes
     array[max_N_groups, N_group_vars] int N_per_group;      //# Number of people in each block-type for each group variable
-    array[[N_group_vars+1]] int block_indexes;              //# The indexes of each block parameter when stored as a vector instead of ragged array
+    array[N_group_vars+1] int block_indexes;                //# The indexes of each block parameter when stored as a vector instead of ragged array
     int block_param_size;                                   //# Total number of block-level parameters
 
  //# Get size of parameters for block model
@@ -113,7 +114,7 @@ transformed data{
     
     for(q in 1: N_group_vars){
      block_param_size += N_groups_per_var[q]*N_groups_per_var[q];                      //# Count up number of parameters in each K by K block matrix and add to total
-     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cummulative sum of block indices, by adding new sum to old sum
+     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cumulative sum of block indices, by adding new sum to old sum
      }
 
  //# First fill with scrap
@@ -136,7 +137,7 @@ transformed data{
    S += (outcomes[i,j,1] + outcomes[j,i,2])/2.0;
  }}
 
-  penalty = S^(1/priors[19,1]);
+  penalty = S^(1/penalty_raw);
 
 //# Make pruned data
   

@@ -2,7 +2,7 @@
 % Please edit documentation in R/inv_logit_shifted.R
 \name{inv_logit_shifted}
 \alias{inv_logit_shifted}
-\title{A function to take inverse logit shifted}
+\title{A function to take a shifted inverse logit transform.}
 \usage{
 inv_logit_shifted(x)
 }

@@ -1,4 +1,4 @@
-#' A function to reshape a JAX samples object
+#' A function to reshape a JAX samples object.
 #' 
 #' This is a small helper function for JAX ESS and Rhat checking.
 #'

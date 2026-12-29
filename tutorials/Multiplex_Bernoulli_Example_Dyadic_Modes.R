@@ -11,7 +11,6 @@
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
  data(RICH_Data)
@@ -75,8 +74,8 @@ fit_Fast = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.98,
    init=0)
@@ -93,13 +92,13 @@ fit_Lasso = fit_multiplex_model(
  target_regression = ~ Age + Wealth + FoodInsecure + Depressed,
  dyad_regression = ~ Relatedness + Friends + Marriage,
  mode="mcmc",
- bandage_penalty = 0.02,         # This is the old method for gluing parameters together
+ bandage_penalty = 0.05,         # This is the old method for gluing parameters together
  mcmc_parameters = list(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 12, 
    adapt_delta = 0.98,
    init=0)
@@ -176,13 +175,13 @@ VPCs_1 = strand_VPCs(fit_Lasso, n_partitions = 5)
 VPCs_2 = strand_VPCs(fit_Fast, n_partitions = 5)
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base model"
 df1$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
 
 df2 = data.frame(do.call(rbind, VPCs_2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Full model"
 df2$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
@@ -220,12 +219,12 @@ VPCs_1 = strand_VPCs(fit_Lasso, n_partitions = 5, include_reciprocity = TRUE)
 VPCs_2 = strand_VPCs(fit_Fast, n_partitions = 5, include_reciprocity = TRUE)
 
 df1 = data.frame(VPCs_1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "L2_Norm"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
 df2 = data.frame(VPCs_2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Pinkney"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
@@ -261,12 +260,12 @@ VPCs_1 = strand_VPCs(fit_Lasso, n_partitions = 5, include_reciprocity = TRUE, mo
 VPCs_2 = strand_VPCs(fit_Fast, n_partitions = 5, include_reciprocity = TRUE, mode="adj")
 
 df1 = data.frame(VPCs_1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "L2_Norm"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
 df2 = data.frame(VPCs_2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Pinkney"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=15)
 

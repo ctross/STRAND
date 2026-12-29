@@ -2,7 +2,7 @@
 % Please edit documentation in R/longitudinal_plot_c.R
 \name{longitudinal_plot_c}
 \alias{longitudinal_plot_c}
-\title{Plot longitudinal random effects - dyadic reciprocity}
+\title{Plot longitudinal random effects - coefficients.}
 \usage{
 longitudinal_plot_c(
   input,
@@ -21,9 +21,9 @@ longitudinal_plot_c(
 \arguments{
 \item{input}{A STRAND model object, obtained by fitting a longitudinal combined stochastic block and social relations model.}
 
-\item{parameters}{Name of the parameter as included in the function call. E.g., ~ Age + Sex... Then: parameters=c("Age", "Age", "Sex", "Sex")}
+\item{parameters}{Name of the parameter as included in the function call. E.g., ~ Age + Sex... Then: parameters=c("Age", "Age", "Sex", "Sex").}
 
-\item{type}{For each parameter, indicate its type: "focal", "target", or "dyadic". And, from the above: type = =c("focal", "target", "focal", "target")}
+\item{type}{For each parameter, indicate its type: "focal", "target", or "dyadic". And, from the above: type = =c("focal", "target", "focal", "target").}
 
 \item{normalized}{Should effects be normalized?}
 
@@ -42,10 +42,10 @@ longitudinal_plot_c(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot longitudinal random effects - dyadic reciprocity
+Plot longitudinal random effects - coefficients.
 }
 \examples{
 \dontrun{

@@ -1,4 +1,4 @@
-#' A function to add accesssory data to a STRAND data object for use in multiplex analysis
+#' A function to add accessory data to a STRAND data object for use in multiplex analysis
 #'
 #' This is an internal function.
 #'
@@ -35,10 +35,8 @@ build_multiplex_bindings_dr_numpyro = function(data, verbose = FALSE){
   bind_set_4[,1] = bind_set[,1] 
   bind_set_4[,2] = bind_set[,2] + K
 
-
   out_all = rbind(bind_set_1, bind_set_3)
   in_all = rbind(bind_set_2, bind_set_4)
-
 
   if(verbose == TRUE){
    print(out_all)
@@ -47,6 +45,6 @@ build_multiplex_bindings_dr_numpyro = function(data, verbose = FALSE){
   
   data$numpyro_dr_bindings_out = out_all
   data$numpyro_dr_bindings_in = in_all
-   return(data)
+  return(data)
 }
 

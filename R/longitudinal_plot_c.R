@@ -1,8 +1,8 @@
-#' Plot longitudinal random effects - dyadic reciprocity
+#' Plot longitudinal random effects - coefficients.
 #'
 #' @param input A STRAND model object, obtained by fitting a longitudinal combined stochastic block and social relations model.
-#' @param parameters Name of the parameter as included in the function call. E.g., ~ Age + Sex... Then: parameters=c("Age", "Age", "Sex", "Sex")
-#' @param type For each parameter, indicate its type: "focal", "target", or "dyadic". And, from the above: type = =c("focal", "target", "focal", "target")
+#' @param parameters Name of the parameter as included in the function call. E.g., ~ Age + Sex... Then: parameters=c("Age", "Age", "Sex", "Sex").
+#' @param type For each parameter, indicate its type: "focal", "target", or "dyadic". And, from the above: type = =c("focal", "target", "focal", "target").
 #' @param normalized Should effects be normalized?
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
 #' @param plot Should a plot be displayed?
@@ -11,7 +11,7 @@
 #' @param height Height of exported plot.
 #' @param width Width of exported plot.
 #' @param palette Override the default palette with a 3-vector of color codes.
-#' @return A figure or tabluar data to make a figure.
+#' @return A figure or tabular data to make a figure.
 #' @export
 #' @examples
 #' \dontrun{
@@ -78,8 +78,7 @@ longitudinal_plot_c = function(input, parameters, type, normalized = FALSE, HPDI
 
    df2 = df 
 
-   colnames(df2) = c("Variable", "Median", "l", "h", "Mean", "SD", "P", "short_names", "time_point", "time_point_int", "extra_short_names", "type")
-
+   colnames(df2) = c("Variable", "Median", "l", "h", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail", "short_names", "time_point", "time_point_int", "extra_short_names", "type")
 
    df2$Diff = as.numeric(df2$h)-as.numeric(df2$l)   
 
@@ -89,8 +88,7 @@ longitudinal_plot_c = function(input, parameters, type, normalized = FALSE, HPDI
      df2$h =  as.numeric(df2$h)/df2$Diff
      }
 
-
-p = ggplot2::ggplot(df2, ggplot2::aes(x=time_point_int, y=as.numeric(Median), ymin=as.numeric(l), ymax=as.numeric(h), group=extra_short_names, color=extra_short_names))+ 
+ p = ggplot2::ggplot(df2, ggplot2::aes(x=time_point_int, y=as.numeric(Median), ymin=as.numeric(l), ymax=as.numeric(h), group=extra_short_names, color=extra_short_names))+ 
      ggplot2::geom_linerange(size=1, position = ggplot2::position_dodge(width = 0.3)) + ggplot2::facet_grid(cols = ggplot2::vars(type)) +
      ggplot2::geom_point(size=2, position = ggplot2::position_dodge(width = 0.3))+
      ggplot2::geom_hline(ggplot2::aes(yintercept=0),color="black",linetype="dashed")+
@@ -100,7 +98,6 @@ p = ggplot2::ggplot(df2, ggplot2::aes(x=time_point_int, y=as.numeric(Median), ym
       axis.text = ggplot2::element_text(size=12),
       axis.title = ggplot2::element_text(size=14, face="bold"))+
      ggplot2::theme(strip.text.y = ggplot2::element_text(angle = 360)) + 
-    # ggplot2::coord_flip() + 
      ggplot2::theme(panel.spacing = grid::unit(1, "lines")) + ggplot2::scale_color_manual(values = palette) + 
      ggplot2::theme(legend.position="bottom") + ggplot2::theme(legend.title = ggplot2::element_blank())
 
@@ -118,6 +115,4 @@ p = ggplot2::ggplot(df2, ggplot2::aes(x=time_point_int, y=as.numeric(Median), ym
  }
 
 }
-
-
 

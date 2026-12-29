@@ -1,4 +1,4 @@
-#' A function to map NumPyro samples to STRAND format
+#' A function to map NumPyro samples to STRAND format.
 #'
 #' This is an internal function, written by Sebastian Sosa.
 #'

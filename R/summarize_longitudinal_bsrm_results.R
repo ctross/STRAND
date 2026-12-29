@@ -1,12 +1,12 @@
-#' Organize Stan output and provide summaries of model parameters for longitudinal models
+#' Organize Stan or NumPyro output and provide summaries of model parameters for longitudinal models
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters
 #'
 #' @param input A STRAND model object obtained by fitting a longitudinal combined stochastic block and social relations model.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
 #' @param quiet If TRUE, then results aren't printed.
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{
@@ -79,10 +79,10 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
     samps = convert_posterior(input$fit$get_samples())
 
     if(input$data$coefficient_mode==2){
-        if(length(dim(samps$block_effects))==2) dim(samps$block_effects) = c(dim(samps$block_effects),1)
-        if(length(dim(samps$dyad_effects))==2) dim(samps$dyad_effects) = c(dim(samps$dyad_effects),1)
-        if(length(dim(samps$focal_effects))==2) dim(samps$focal_effects) = c(dim(samps$focal_effects),1)
-        if(length(dim(samps$target_effects))==2) dim(samps$target_effects) = c(dim(samps$target_effects),1)
+        if(length(dim(samps$block_effects))==2) dim(samps$block_effects) = c(nrow(samps$block_effects), 1, ncol(samps$block_effects)) 
+        if(length(dim(samps$dyad_effects))==2) dim(samps$dyad_effects) = c(nrow(samps$dyad_effects), 1, ncol(samps$dyad_effects)) 
+        if(length(dim(samps$focal_effects))==2) dim(samps$focal_effects) = c(nrow(samps$focal_effects), 1, ncol(samps$focal_effects)) 
+        if(length(dim(samps$target_effects))==2) dim(samps$target_effects) = c(nrow(samps$target_effects), 1, ncol(samps$target_effects)) 
 
         N_timesteps = input$data$N_responses
         samps$block_effects = samps$block_effects[, rep(1, N_timesteps), ,drop=FALSE]
@@ -193,9 +193,9 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
      Q2 = dim(input$data$target_set)[2]-1
      Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(N_responses + Q1*N_responses), ncol=7)
-     results_srm_target = matrix(NA, nrow=(N_responses + Q2*N_responses), ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(N_responses + Q3*N_responses), ncol=7)
+     results_srm_focal = matrix(NA, nrow=(N_responses + Q1*N_responses), ncol=10)
+     results_srm_target = matrix(NA, nrow=(N_responses + Q2*N_responses), ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(N_responses + Q3*N_responses), ncol=10)
 
     ######### Calculate all focal effects
      for(q in 1:N_responses){
@@ -245,7 +245,7 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
     ######### Calculate all corr and block effects
     layer_names_long = c(paste0(layer_names, " (out)"), paste0(layer_names, " (in)"))
     layer_names_long2 = c(paste0(layer_names, " (i to j)"), paste0(layer_names, " (j to i)"))
-     results_srm_base = matrix(NA, nrow = (N_responses + (2*N_responses*(2*N_responses-1)) + N_responses*dim(block_effects)[3]), ncol=7)
+     results_srm_base = matrix(NA, nrow = (N_responses + (2*N_responses*(2*N_responses-1)) + N_responses*dim(block_effects)[3]), ncol=10)
      ticker = 0
      
     for(q in 1:N_responses){
@@ -253,7 +253,7 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
      if(outcome_mode == 4){
         results_srm_base[ticker,] = sum_stats(paste0("error sd - ", layer_names[q]), samples$srm_model_samples$error_sd[,q], HPDI)
         } else{
-        results_srm_base[ticker,] = c(paste0("error sd - ", layer_names[q]), rep(NA,6))     
+        results_srm_base[ticker,] = c(paste0("error sd - ", layer_names[q]), rep(NA,9))     
         }
      }
      
@@ -310,14 +310,14 @@ summarize_longitudinal_bsrm_results = function(input, include_samples=TRUE, HPDI
 
    ############# Finally, merge all effects into a list
      for(i in 1:4)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c( "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
           
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")  
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")  
 
    res_final = list(summary=df, summary_list=results_list)
 

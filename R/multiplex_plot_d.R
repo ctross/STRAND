@@ -1,4 +1,4 @@
-#' Plot multiplex random effects - dyadic reciprocity
+#' Plot multiplex random effects - dyadic reciprocity.
 #'
 #' @param input A STRAND model object, obtained by fitting a multiplex combined stochastic block and social relations model.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
@@ -9,7 +9,7 @@
 #' @param height Height of exported plot.
 #' @param width Width of exported plot.
 #' @param palette Override the default palette with a 3-vector of color codes.
-#' @return A figure or tabluar data to make a figure.
+#' @return A figure or tabular data to make a figure.
 #' @export
 #' @examples
 #' \dontrun{

@@ -1,11 +1,11 @@
-#' Organize Stan output and provide summaries of model parameters
+#' Organize Stan or NumPyro output and provide summaries of model parameters
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters.
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters.
 #'
 #' @param input A STRAND model object, obtained by fitting a combined stochastic block and social relations model.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{
@@ -135,11 +135,11 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
      Q4 = dim(input$data$sampling_set)[2]-1
      Q5 = dim(input$data$censoring_set)[2]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_sampling = matrix(NA, nrow=(2+Q4) , ncol=7)
-     results_srm_censoring = matrix(NA, nrow=(2+Q5) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_sampling = matrix(NA, nrow=(2+Q4) , ncol=10)
+     results_srm_censoring = matrix(NA, nrow=(2+Q5) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
     ######### Calculate all focal effects
      results_srm_focal[1,] = sum_stats("focal effects sd", samples$srm_model_samples$focal_target_sd[,1], HPDI)
@@ -198,9 +198,9 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
      results_list[[3]] = results_srm_dyadic
 
     ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+     results_srm_base = matrix(NA, nrow=2 + dim(block_effects)[2], ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
  
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
@@ -237,14 +237,14 @@ summarize_bsrm_results_with_measurement_bias = function(input, include_samples=T
 
    ############# Finally, merge all effects into a list
      for(i in 1:6)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c( "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates", "Sampling estimates", "Censoring estimates")
           
    results_out = rbind( results_srm_focal, results_srm_target,results_srm_dyadic, results_srm_base, results_srm_sampling, results_srm_censoring)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")  
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P", "rhat", "ess_bulk","ess_tail")  
 
    res_final = list(summary=df, summary_list=results_list)
 

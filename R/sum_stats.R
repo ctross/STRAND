@@ -1,4 +1,4 @@
-#' A function to summarize samples
+#' A function to summarize samples.
 #'
 #' This is a simple helper function to summarize samples. 
 #'
@@ -10,7 +10,7 @@
 #'
 
 sum_stats = function(y, x, z){
-      bob = rep(NA, 7)
+      bob = rep(NA, 10)
       dig = 3
       bob[1] = y
       bob[2] = round(median(x),dig)
@@ -19,6 +19,9 @@ sum_stats = function(y, x, z){
       bob[5] = round(mean(x),dig)
       bob[6] = round(sd(x),dig)
       bob[7] = round(bayesian_p(x),dig)
+      bob[8] = round(posterior::rhat(x), dig)
+      bob[9] = round(posterior::ess_bulk(x), 1)
+      bob[10] = round(posterior::ess_tail(x), 1)
 
       return(bob)
       }

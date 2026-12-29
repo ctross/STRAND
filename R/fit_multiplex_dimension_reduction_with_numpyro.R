@@ -119,6 +119,8 @@ fit_multiplex_dimension_reduction_with_numpyro = function(
   A_T = np$array(A_T)
   A_D = np$array(A_D)
 
+  prior_loadings = np$array(data$prior_loadings)
+
   priors_np = np$array(data$priors, dtype = np$float32)
 
   prior_12_1 = as.numeric(priors_np[12L,1L])
@@ -145,7 +147,7 @@ fit_multiplex_dimension_reduction_with_numpyro = function(
   prior_23_2 = as.numeric(priors_np[23L,2L])
 
   S = np$array(as.numeric(data$expected_ties))
-  penalty = np$array(as.numeric(S^(1/prior_19_1)))
+  penalty = np$array(as.numeric(S^(1/as.numeric(data$penalty_raw))))
 
   outcome_mode = as.integer(data$outcome_mode)
   export_network = as.integer(data$export_network)
@@ -188,7 +190,7 @@ fit_multiplex_dimension_reduction_with_numpyro = function(
            jnp$array(long_focal_set_np), jnp$array(long_target_set_np), 
            jnp$array(long_dyad_set_np), jnp$array(long_block_set_np),  
            N_dyads, N_id, N_var_focal, N_var_target, N_var_dyad, N_var_block, N_layers,
-           jnp$array(A_F), jnp$array(A_T), jnp$array(A_D))
+           jnp$array(A_F), jnp$array(A_T), jnp$array(A_D), jnp$array(prior_loadings))
 
   return(mcmc)
 }

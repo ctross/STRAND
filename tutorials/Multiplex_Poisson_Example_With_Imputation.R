@@ -10,7 +10,6 @@ set.seed(50)
 
 library(stringr)
 library(ggplot2)
-library(psych)
 library(STRAND)
 
 # Make data
@@ -52,12 +51,12 @@ chol(dr_Rho)                                    # Check if positive definite
 
 # Covariate effects
 sr_1 = matrix(NA, nrow=2, ncol=3)               # Layer 1 
-sr_1[1,] = c(-0.5, 1.0, -0.7)                    # Effect of Mass, Age, and Strength on out-degree
-sr_1[2,] = c(0.7, -1.1, -1)                      # Effect of Mass, Age, and Strength on in-degree
+sr_1[1,] = c(-0.5, 1.0, -0.7)                   # Effect of Mass, Age, and Strength on out-degree
+sr_1[2,] = c(0.7, -1.1, -1)                     # Effect of Mass, Age, and Strength on in-degree
 
 sr_2 = matrix(NA, nrow=2, ncol=3)               # Layer 2
 sr_2[1,] = c(-0.1, -1.0, 0.7)                   # Effect of Mass, Age, and Strength on out-degree
-sr_2[2,] = c(-0.7, -0.6, -0.01)                  # Effect of Mass, Age, and Strength on in-degree
+sr_2[2,] = c(-0.7, -0.6, -0.01)                 # Effect of Mass, Age, and Strength on in-degree
 
 sr_3 = matrix(NA, nrow=2, ncol=3)               # Layer 3
 sr_3[1,] = c(0.1, 0.3, -0.5)                    # Effect of Mass, Age, and Strength on out-degree

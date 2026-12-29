@@ -105,10 +105,6 @@ A = simulate_srm_network(N_id = N_id,
                          link_mode="identity"
                          )
 
-Net = graph_from_adjacency_matrix(A$network, mode = c("directed"))
-par(mfrow=c(1,2))
-plot(Net, edge.arrow.size = 0.1, edge.curved = 0.3, vertex.label=NA, vertex.size = 5)
-image(A$network)
 
 ######################################################## True variance partitions
 # We use the Koster and Leckie definition of VPCs here
@@ -328,7 +324,7 @@ p2 = ggplot(Measures_Alt,aes(x=Variable,y=M,ymin=L,ymax=H,color=Method))+
 # Note that STRAND estimates both dyadic reciprocity in the true network (Dyadic Recip. in plot p2 above) and dyadic reciprocity in the reports/measurements (Meas. Dyadic Recip.). In AMEN, and similar
 # models, users are taught that the strength of dyadic reciprocity in measurements directly reflects the level of dyadic reciprocity social ties. This, however, is only true if measurement error is zero,
 # otherwise measurement error leads to a directional bias in estimation of dyadic reciprocity. STRAND corrects for the bias, which is why we return two different versions of dyadic reciprocity (one uncorrected, 
-# and one bias-corrrected). 
+# and one bias-corrected). 
 
 # True dyadic reciprocity was set at 0.8 in the generative model, but amen (and the STRAND model with priors that force it to behave like amen) estimate measurement-level dyadic reciprocity to be about 0.4. Why?
 # Measurement error introduces correlation-zero noise into the dyadic observations, masking the true level of reciprocity in the real latent network. STRAND integrates over all causal paths of producing

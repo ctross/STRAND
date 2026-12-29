@@ -1,6 +1,6 @@
-#' A function to simulate MV norm data
+#' A function to simulate multivariate normal data.
 #'
-#' See mvtnorm package for details
+#' See mvtnorm package for details.
 #'
 #' @param n number of samples
 #' @param mean mean vector
@@ -44,5 +44,5 @@ rmvnorm = function (n, mean = rep(0, nrow(sigma)), sigma = diag(length(mean)),
         R
     retval = sweep(retval, 2, mean, "+")
     colnames(retval) = names(mean)
-    retval
+    return(retval)
 }

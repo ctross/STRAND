@@ -47,7 +47,7 @@ data{
     array[N_id] int detected_exposure;               //# Exposure for detectability
     array[N_id] int detected_mask;                   //# Mask for detectability
 
-  //# Accessory paramters 
+  //# Accessory parameters 
     matrix[23, 2] priors;                       //# Priors in a matrix, see details in the make_priors() function
     int export_network;                         //# Controls export of predictions
     int outcome_mode;                           //# Are outcomes binomial? Must be for this model!
@@ -55,10 +55,10 @@ data{
 }
 
 transformed data{
-  //# Transform decteability data
+  //# Transform detectability data
     array[N_id] int undetected;                               //# Outcome for detectability
 
-  //# Refactor to the first predictor slot, becuase it is unity
+  //# Refactor to the first predictor slot, because it is unity
     matrix[N_id, N_params[1]-1] focal_predictors;           //# Same as focal_set without first column
     matrix[N_id, N_params[2]-1] target_predictors;          //# Same as target_set without first column
     matrix[N_id, N_params[4]-1] sampling_predictors;        //# Same as sampling_set without first column
@@ -80,7 +80,7 @@ transformed data{
     
     for(q in 1: N_group_vars){
      block_param_size += N_groups_per_var[q]*N_groups_per_var[q];                      //# Count up number of parameters in each K by K block matrix and add to total
-     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cummulative sum of block indices, by adding new sum to old sum
+     block_indexes[1+q] = N_groups_per_var[q]*N_groups_per_var[q] + block_indexes[q];  //# Create cumulative sum of block indices, by adding new sum to old sum
      }
 
   //# First fill with scrap

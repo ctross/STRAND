@@ -2,7 +2,7 @@
 % Please edit documentation in R/multiplex_plot_d.R
 \name{multiplex_plot_d}
 \alias{multiplex_plot_d}
-\title{Plot multiplex random effects - dyadic reciprocity}
+\title{Plot multiplex random effects - dyadic reciprocity.}
 \usage{
 multiplex_plot_d(
   input,
@@ -36,10 +36,10 @@ multiplex_plot_d(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot multiplex random effects - dyadic reciprocity
+Plot multiplex random effects - dyadic reciprocity.
 }
 \examples{
 \dontrun{

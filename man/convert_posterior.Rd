@@ -2,7 +2,7 @@
 % Please edit documentation in R/convert_posterior.R
 \name{convert_posterior}
 \alias{convert_posterior}
-\title{A function to map NumPyro samples to STRAND format}
+\title{A function to map NumPyro samples to STRAND format.}
 \usage{
 convert_posterior(posteriors)
 }

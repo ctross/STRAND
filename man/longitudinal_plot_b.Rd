@@ -2,7 +2,7 @@
 % Please edit documentation in R/longitudinal_plot_b.R
 \name{longitudinal_plot_b}
 \alias{longitudinal_plot_b}
-\title{Plot longitudinal random effects - dyadic reciprocity}
+\title{Plot longitudinal random effects - custom.}
 \usage{
 longitudinal_plot_b(
   input,
@@ -17,7 +17,7 @@ longitudinal_plot_b(
 \arguments{
 \item{input}{A STRAND model object, obtained by fitting a longitudinal combined stochastic block and social relations model.}
 
-\item{results}{A results data.frame or matrix with colnames: c("Variable", "Layer", "Target" , "Base" , "Median", "L", "H", "Mean","SD","LayerNumeric", "P")}
+\item{results}{A results data.frame or matrix with colnames: c("Variable", "Layer", "Target", "Base", "Median", "L", "H", "Mean", "SD", "LayerNumeric", "P", "rhat", "ess_bulk", "ess_tail").}
 
 \item{plot}{Should a plot be displayed?}
 
@@ -30,8 +30,8 @@ longitudinal_plot_b(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot longitudinal random effects - dyadic reciprocity
+Plot longitudinal random effects - custom.
 }

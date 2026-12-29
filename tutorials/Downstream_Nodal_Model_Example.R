@@ -31,7 +31,8 @@ G = simulate_sbm_plus_srm_network(N_id = N_id, B=list(B=B), V=V,
                          groups=data.frame(clique=factor(clique)),
                          sr_sigma = c(2.4, 1.8), sr_rho = -0.75,
                          dr_sigma = 1.9, dr_rho = 0.8,
-                         outcome_mode="bernoulli"
+                         outcome_mode="bernoulli",
+                         link_mode="logit"
                                )
 
 Net = G$network

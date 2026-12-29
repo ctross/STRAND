@@ -17,11 +17,11 @@ CES(K, L, alpha, sigma, eta, nudge = TRUE)
 
 \item{eta}{Returns to scale.}
 
-\item{nudge}{If TRUE, then nudge sigma such that sigma=1 is interpetable.}
+\item{nudge}{If TRUE, then nudge sigma such that sigma=1 is interpretable.}
 }
 \value{
-CES(K,L)
+CES(K, L, alpha, sigma, eta)
 }
 \description{
-See Constant elasticity of substitution from Wikipedia
+See Constant Elasticity of Substitution from Wikipedia.
 }

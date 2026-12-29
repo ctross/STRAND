@@ -45,7 +45,7 @@ fit0 = fit_block_plus_social_relations_model(data=model_dat_0,
                                             dyad_regression = ~ NoOpportunity * Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                        iter_warmup = 1000, iter_sampling = 1000,
+                                                                        iter_warmup = 500, iter_sampling = 500,
                                                                         max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -86,7 +86,7 @@ fit = fit_block_plus_social_relations_model(data=model_dat,
                                             dyad_regression = ~ Relatedness,
                                             mode="mcmc",
                                             mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                                        iter_warmup = 1000, iter_sampling = 1000,
+                                                                        iter_warmup = 500, iter_sampling = 500,
                                                                         max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -112,10 +112,10 @@ process_block_parameters(input=fit, focal="Male to Male", base="Male to Female",
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit$fit$summary()
+fit$fit$summary("dyad_effects")
 fit$fit$summary("block_effects")
 
 ################# Traceplots

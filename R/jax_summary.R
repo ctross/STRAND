@@ -1,4 +1,4 @@
-#' A function to compute summary stats from a JAX object
+#' A function to compute summary stats from a JAX object.
 #' 
 #' This is a small helper function for JAX ESS and Rhat checking.
 #'

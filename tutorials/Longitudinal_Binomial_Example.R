@@ -3,10 +3,9 @@
 #   Longitudinal Network Analyses - Binomial models  
 #
 #####################################################################################################
-
+ library(STRAND)
  library(stringr)
  library(ggplot2)
- library(psych)
 
 # install_github('ctross/PlvsVltra')
  library(PlvsVltra) # For colors
@@ -62,11 +61,11 @@ fit_2a = fit_longitudinal_model(
  bandage_penalty = -1,
   mode="mcmc",
  mcmc_parameters = list(seed = 1, chains = 1, init=0,
-    parallel_chains = 1, refresh = 1, iter_warmup = 1000,
-    iter_sampling = 1000, max_treedepth = 12)
+    parallel_chains = 1, refresh = 1, iter_warmup = 500,
+    iter_sampling = 500, max_treedepth = 12)
   )
 
-res_2a = summarize_longitudinal_bsrm_results(fit_2a)
+res_2a = summarize_strand_results(fit_2a)
 
 ############################################## 
 # Visualize results
@@ -99,12 +98,12 @@ fit_2b = fit_longitudinal_model(
  bandage_penalty = -1,
   mode="mcmc",
  mcmc_parameters = list(seed = 1, chains = 1, init=0,
-    parallel_chains = 1, refresh = 1, iter_warmup = 100,
-    iter_sampling = 1000, max_treedepth = 12),
+    parallel_chains = 1, refresh = 1, iter_warmup = 500,
+    iter_sampling = 500, max_treedepth = 12),
  priors=NULL
   )
 
-res_2b = summarize_longitudinal_bsrm_results(fit_2b)
+res_2b = summarize_strand_results(fit_2b)
 
 ############################################## 
 # Visualize results
@@ -176,7 +175,6 @@ p = ggplot(full_set2, aes(x=LayerNumeric, y=as.numeric(Median), ymin=as.numeric(
       axis.text = element_text(size=12),
       axis.title = element_text(size=14, face="bold"))+
      theme(strip.text.y = element_text(angle = 360)) + 
-    # coord_flip() + 
      theme(panel.spacing = grid::unit(1, "lines")) + scale_color_manual(values = pal) + 
      theme(legend.position="bottom") + theme(legend.title = element_blank()) + scale_x_continuous(breaks=1:14,expand = c(0, 0.95))
 

@@ -11,7 +11,6 @@
  library(STRAND)
  library(ggplot2)
  library(stringr)
- library(psych)
 
  # The next three lines only need to be run once per machine, to build the JAX toolchain in a virtual environment
  # cpu_settings = list(jax_device_type = "cpu",
@@ -252,7 +251,7 @@
                            dyad_regression = ~ Kinship + Dominance,
                            mode="numpyro",
                            mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1, seed=42,
-                                                 iter_warmup = 1000, iter_sampling = 1000, init = 0.25,
+                                                 iter_warmup = 500, iter_sampling = 500, init = 0.25,
                                                  max_treedepth = 12, adapt_delta = 0.95,
                                                  cores=4, chain_method = "vectorized"))
 
@@ -266,7 +265,7 @@
                            dyad_regression = ~ Kinship + Dominance,
                            mode="mcmc",
                            mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1, seed=67,
-                                                 iter_warmup = 1000, iter_sampling = 1000,
+                                                 iter_warmup = 500, iter_sampling = 500,
                                                  max_treedepth = 12, adapt_delta = 0.95))
 
  res_stan = summarize_strand_results(fit_stan)
@@ -372,7 +371,7 @@ df_plt$Outcome2 = c(
 
 df_plt$Variable2 = df_plt$Variable
 
-colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "TrueValues","Outcome2", "Variable2")
+colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail","TrueValues","Outcome2", "Variable2")
 
 df_plt$Median = as.numeric(df_plt$Median)
 df_plt$LI = as.numeric(df_plt$LI)
@@ -640,7 +639,7 @@ df_plt$Outcome2 = c(
 
 df_plt$Variable2 = df_plt$Variable
 
-colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "TrueValues","Outcome2", "Variable2")
+colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail", "TrueValues","Outcome2", "Variable2")
 
 df_plt$Median = as.numeric(df_plt$Median)
 df_plt$LI = as.numeric(df_plt$LI)
@@ -933,10 +932,10 @@ p2
 
 # JAX
  samples = fit_numpyro$fit$get_samples()
- jax_summary(samples$dyad_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$focal_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$target_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$block_effects, n_iter=1000, n_chains=1)
+ jax_summary(samples$dyad_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$focal_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$target_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$block_effects, n_iter=500, n_chains=1)
 
 
 

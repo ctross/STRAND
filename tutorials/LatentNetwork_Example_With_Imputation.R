@@ -42,6 +42,7 @@ dat = make_strand_data(outcome = outcome,
                        dyadic_covariates = dyad,
                        outcome_mode = "bernoulli",
                        link_mode = "logit",
+                       double_sampled = TRUE,
                        imputation = TRUE) 
 
 ###################################################################
@@ -60,6 +61,7 @@ dat_nas = make_strand_data(outcome = outcome,
                        dyadic_covariates = dyad,
                        outcome_mode = "bernoulli",
                        link_mode = "logit",
+                       double_sampled = TRUE,
                        imputation = TRUE)
 
 # Run model
@@ -71,6 +73,8 @@ fit1 = fit_latent_network_model_missings(data=dat_nas,
                                 fpr_regression = ~ Age + Wealth + Depressed,
                                 rtt_regression = ~ Age + Wealth + Depressed,
                                 theta_regression = ~ 1,
+                                stop_reflection_invariance = TRUE,
+                                penalty = 1.5,
                                 mode="mcmc",
                                 return_predicted_network = FALSE,
                                 mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
@@ -86,6 +90,8 @@ fit2 = fit_latent_network_model_missings(data=dat,
                                 fpr_regression = ~ Age + Wealth + Depressed,
                                 rtt_regression = ~ Age + Wealth + Depressed,
                                 theta_regression = ~ 1,
+                                stop_reflection_invariance = TRUE,
+                                penalty = 1.5,
                                 mode="mcmc",
                                 return_predicted_network = FALSE,
                                 mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
@@ -100,6 +106,8 @@ fit0 = fit_latent_network_model(data=dat,
                                 fpr_regression = ~ Age + Wealth + Depressed,
                                 rtt_regression = ~ Age + Wealth + Depressed,
                                 theta_regression = ~ 1,
+                                stop_reflection_invariance = TRUE,
+                                penalty = 1.5,
                                 mode="mcmc",
                                 return_predicted_network = FALSE,
                                 mcmc_parameters = list(seed = 1, chains = 1, parallel_chains = 1, refresh = 1, iter_warmup = 500,
@@ -159,17 +167,17 @@ cor2 = strand_VPCs(fit2, n_partitions = 4, include_reciprocity = TRUE, mode="cor
 cor0 = strand_VPCs(fit0, n_partitions = 4, include_reciprocity = TRUE, mode="cor")
 
 df1 = data.frame(cor1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "New-Imputation"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df2 = data.frame(cor2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "New-No-Imputation"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
 df0 = data.frame(cor0[[3]])
-colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df0$Site = "Old-No-Imputation"
 df0$Submodel = rep(c("Generalized","Dyadic"),each=1)
 
@@ -206,19 +214,19 @@ vpc2 = strand_VPCs(fit2, n_partitions = 4)
 vpc0 = strand_VPCs(fit0, n_partitions = 4) 
 
 df1 = data.frame(do.call(rbind, vpc1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "New-Imputation"
 df1$Submodel = rep(c("Friendship"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
 
 df2 = data.frame(do.call(rbind, vpc2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "New-No-Imputation"
 df2$Submodel = rep(c("Friendship"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)
 
 df0 = data.frame(do.call(rbind, vpc0[[2]]))
-colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df0) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df0$Site = "Old-No-Imputation"
 df0$Submodel = rep(c("Friendship"),each=4)
 df0$Variable2 = rep(c("Focal","Target","Dyadic","Error"),1)

@@ -10,7 +10,6 @@ library(PlvsVltra) # For colors
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
 data(Baboon_Data)
@@ -58,8 +57,8 @@ fit3 = fit_multiplex_model(
    chains = 1, 
    parallel_chains = 1, 
    refresh = 1, 
-   iter_warmup = 1000, 
-   iter_sampling = 1000, 
+   iter_warmup = 500, 
+   iter_sampling = 500, 
    max_treedepth = 11, 
    adapt_delta = 0.98)
 )
@@ -120,7 +119,7 @@ p
 VPCs_1 = strand_VPCs(fit3, n_partitions = 5)
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base model"
 df1$Submodel = rep(c("Groom","Present","Threat"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
@@ -157,7 +156,7 @@ p
 VPCs_1 = strand_VPCs(fit3, n_partitions = 5, include_reciprocity = TRUE)
 
 df1 = data.frame(VPCs_1[[3]])
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base Cor"
 df1$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
@@ -173,7 +172,7 @@ df1$Model = df1$Site
 VPCs_2 = strand_VPCs(fit3, n_partitions = 5, include_reciprocity = TRUE, mode="adj")
 
 df2 = data.frame(VPCs_2[[3]])
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Adjusted Cor"
 df2$Submodel = rep(c("Generalized","Dyadic"),each=15)
 
@@ -206,10 +205,9 @@ p
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit3$fit$summary()
 fit3$fit$summary("focal_effects")
 fit3$fit$summary("target_effects")
 fit3$fit$summary("block_effects")

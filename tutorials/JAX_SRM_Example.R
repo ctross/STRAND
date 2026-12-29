@@ -124,8 +124,8 @@
     mcmc_parameters = list(
       seed = 1,  
       chains = 1,
-      iter_warmup = 1000 ,
-      iter_sampling = 1000 ,
+      iter_warmup = 500 ,
+      iter_sampling = 500 ,
       max_treedepth = 12 ,
       refresh = 1,
       adapt_delta = 0.95,
@@ -149,8 +149,8 @@
     mcmc_parameters = list(
       seed = 1,  
       chains = 1,
-      iter_warmup = 1000 ,
-      iter_sampling = 1000 ,
+      iter_warmup = 500 ,
+      iter_sampling = 500 ,
       max_treedepth = 12 ,
       refresh = 1,
       adapt_delta = 0.95,
@@ -172,8 +172,8 @@
     mode="mcmc",
     mcmc_parameters = list(
       chains = 1,
-      iter_warmup = 1000 ,
-      iter_sampling = 1000 ,
+      iter_warmup = 500 ,
+      iter_sampling = 500 ,
       max_treedepth = 12 ,
       refresh = 1,
       adapt_delta = 0.96)
@@ -277,10 +277,10 @@
 
 # JAX
  samples = fit_numpyro$fit$get_samples()
- jax_summary(samples$dyad_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$focal_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$target_effects, n_iter=1000, n_chains=1)
- jax_summary(samples$block_effects, n_iter=1000, n_chains=1)
+ jax_summary(samples$dyad_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$focal_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$target_effects, n_iter=500, n_chains=1)
+ jax_summary(samples$block_effects, n_iter=500, n_chains=1)
 
 
 

@@ -11,7 +11,6 @@
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 # Load data
  data(RICH_Data)
@@ -173,13 +172,13 @@ VPCs_1 = strand_VPCs(fit_1, n_partitions = 5)
 VPCs_2 = strand_VPCs(fit_2, n_partitions = 5)
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base model"
 df1$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df1$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
 
 df2 = data.frame(do.call(rbind, VPCs_2[[2]]))
-colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df2) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df2$Site = "Full model"
 df2$Submodel = rep(c("Give","Take","Reduce"),each=4)
 df2$Variable2 = rep(c("Focal","Target","Dyadic signal","Dyadic noise + Error"),3)
@@ -303,7 +302,7 @@ VPCs_1 = strand_VPCs(fit_1, n_partitions = 3) # Amen merges the error and dyadic
 
 
 df1 = data.frame(do.call(rbind, VPCs_1[[2]]))
-colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD")
+colnames(df1) = c("Variable", "Median", "L", "H", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail")
 df1$Site = "Base model"
 df1$Submodel = rep(c("Give","Take","Reduce"),each=3)
 df1$Variable2 = rep(c("Focal","Target","Dyadic+Error"),3)
@@ -348,10 +347,9 @@ p
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_1$fit$summary()
 fit_1$fit$summary("block_effects")
 
 ################# Traceplots
@@ -362,10 +360,10 @@ bayesplot::mcmc_trace(fit_1$fit$draws(), pars = c("block_effects[1,1]","block_ef
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit_2$fit$summary()
+fit_2$fit$summary("dyad_effects")
 fit_2$fit$summary("focal_effects")
 fit_2$fit$summary("target_effects")
 fit_2$fit$summary("block_effects")

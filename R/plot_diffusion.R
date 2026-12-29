@@ -1,4 +1,4 @@
-#' A function to simulate a network-based diffusion proccess using the STRAND framework
+#' A function to simulate a network-based diffusion process using the STRAND framework.
 #' 
 #' This function allows users to simulate data using a NBDA model. The user must supply a list of STRAND data objects, a set of parameters,
 #' and a series of formulas following standard lm() style syntax. 

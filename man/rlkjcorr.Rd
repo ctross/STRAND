@@ -17,5 +17,5 @@ rlkjcorr(n, K, eta = 1)
 Rho
 }
 \description{
-See McElreaths Rethinking package for details
+See Rethinking package by R. McElreath for details.
 }

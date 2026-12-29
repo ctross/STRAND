@@ -11,7 +11,7 @@ library(ggplot2)
 library(igraph)
 
 # Make data
-N_id = 90
+N_id = 50
 
 # Covariates
 Kinship = standardize_strand(rlkjcorr( 1 , N_id , eta=1.5 ))

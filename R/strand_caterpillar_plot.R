@@ -1,14 +1,13 @@
-#' A function to create a STRAND data object
+#' A function to create a STRAND caterpillar or forest plot.
 #'
-#' This function organizes network data and covariates into a form that can be used by STRAND for model fitting. All 
-#' STRAND model fitting functions require their data to be supplied in the format exported here.
+#' This function make a very simple forest plot. This is for initial checks, not publication-ready beautiful data visualization.
 #'
 #' @param results The results object from summarize_strand_results.
 #' @param submodels Which submodels to plot? Supported: "False positive rate", "Recall of true ties", "Theta: question-order effects", "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates"
 #' @param normalized Should effects be normalized? Do not use for correlations and variance terms.
-#' @param only_slopes If TRUE then technical parameters are omited, and only slopes and intercepts are plotted.
-#' @param only_technicals If TRUE then technical parameters are plotted, and slopes and intercepts are omited
-#' @param site A string to indicate group or feildsite.
+#' @param only_slopes If TRUE then technical parameters are omitted, and only slopes and intercepts are plotted.
+#' @param only_technicals If TRUE then technical parameters are plotted, and slopes and intercepts are omitted.
+#' @param site A string to indicate group or field-site.
 #' @param export_as_table If TRUE, the data are not plotted, and a data.frame is returned. This is useful for making complex ggplot objects with multiple groups/sites.
 #' @return A plot or dataframe
 #' @export
@@ -32,14 +31,14 @@ strand_caterpillar_plot = function(results, submodels=NULL, normalized=FALSE, on
   for(k in 1:length(results$summary_list)){
    dat[[k]] = data.frame(results$summary_list[[k]])
    dat[[k]]$SubModel = names(results$summary_list)[k]
-   colnames(dat[[k]]) = c("Variable", "Median", "LI", "HI", "Mean","SD","P", "SubModel")
+   colnames(dat[[k]]) = c("Variable", "Median", "LI", "HI", "Mean","SD","P","rhat", "ess_bulk","ess_tail", "SubModel")
    for(j in 2:6)
    dat[[k]][,j] = as.numeric(dat[[k]][,j])
   }
 
 df = do.call(rbind, dat)
 
-colnames(df) = c("Variable", "Median", "LI", "HI", "Mean","SD", "P", "SubModel")
+colnames(df) = c("Variable", "Median", "LI", "HI", "Mean","SD", "P","rhat", "ess_bulk","ess_tail", "SubModel")
 
 df$Submodel = factor(df$SubModel)
 df$Submodel = factor(df$SubModel, levels=c("False positive rate", "Recall of true ties","Theta: question-order effects",
@@ -59,8 +58,8 @@ exclude=c("false positive rate intercept, layer 1",
 "focal effects sd",                                            
 "target effects sd",                                            
 "dyadic effects sd",                                                         
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")   
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")   
 
 df = df[which(!df$Variable %in% exclude),]
 }
@@ -79,16 +78,16 @@ include=c("false positive rate intercept, layer 1",
 "focal effects sd",                                            
 "target effects sd",                                            
 "dyadic effects sd",                                                         
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")   
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")   
 
 unit=c("false positive rate intercept, layer 1",               
 "false positive rate intercept, layer 2",                                  
 "recall rate of true ties intercept, layer 1",          
 "recall rate of true ties intercept, layer 2",                          
 "theta intercept, layer 1 to 2",                                                                                                             
-"focal-target effects rho (generalized recipocity)",    
-"dyadic effects rho (dyadic recipocity)")
+"focal-target effects rho (generalized reciprocity)",    
+"dyadic effects rho (dyadic reciprocity)")
 
 df = df[which(df$Variable %in% include),]
 
@@ -109,8 +108,8 @@ if(normalized==TRUE) {
  
  df$Site = site
 
-df$Variable[which(df$Variable=="focal-target effects rho (generalized recipocity)")] = "focal-target effects rho"
-df$Variable[which(df$Variable=="dyadic effects rho (dyadic recipocity)")] = "dyadic effects rho"
+df$Variable[which(df$Variable=="focal-target effects rho (generalized reciprocity)")] = "focal-target effects rho"
+df$Variable[which(df$Variable=="dyadic effects rho (dyadic reciprocity)")] = "dyadic effects rho"
 
 df$Submodel = factor(df$SubModel)
 df$Submodel = factor(df$SubModel, levels=c("False positive rate", "Recall of true ties","Theta: question-order effects",

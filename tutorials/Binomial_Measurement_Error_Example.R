@@ -78,21 +78,24 @@ indiv =  data.frame(Coloration = Coloration)
 rownames(block) = animal_names
 rownames(indiv) = animal_names
 
+# Add in data needed for measurement model supplements
+m_e_data = list(sampled=A$true_exposure,          # How many times was individual i actually scanned for ties?
+                sampled_exposure=rep(20, N_id),   # How many times was individual i intended to be scanned for ties?
+                sampled_mask=rep(0,N_id),         # The mask is 1 if the data should be masked out of the model.
+                detected=A$detected,              # How many times was individual i detected when known to be present?
+                detected_exposure=A$trials,       # How many detection trials were on individual i were done?
+                detected_mask=rep(0,N_id)         # The mask is 1 if the data should be masked out of the model.
+                )
+
 model_dat = make_strand_data(outcome = grooming,
                              individual_covariates = indiv, 
                              block_covariates = block,
                              dyadic_covariates = dyad,
+                             m_e_data = m_e_data,
                              outcome_mode = "binomial",
                              link_mode = "logit",
                              exposure = exposure
                              )
-
-# Add in data needed for measurement model supplements
-model_dat$sampled = A$true_exposure
-model_dat$sampled_exposure = rep(20, N_id)
-
-model_dat$detected = A$detected
-model_dat$detected_exposure = A$trials 
 
 # Censoring model with correct specification                                                                
 fit =  fit_block_plus_social_relations_model_with_measurement_bias(data=model_dat,
@@ -105,7 +108,7 @@ fit =  fit_block_plus_social_relations_model_with_measurement_bias(data=model_da
                               mode="mcmc",
                               mcmc_parameters = list(chains = 1, refresh = 1,
                                                           iter_warmup = 500, iter_sampling = 500,
-                                                          max_treedepth = NULL, adapt_delta = .98)
+                                                          max_treedepth = NULL, adapt_delta = 0.98)
 )
 
 ######################################## Estimates
@@ -129,10 +132,10 @@ process_block_parameters(input=fit, focal="3 to 2", base="1 to 1", HPDI=0.9)
 ###############################################################################################################
 ############################### Model fit diagnostics
 # Note that these functions are run on the raw stan object, so variables are not mapped yet to parameter names.
-# See Supplementary Appendix for a list of parameter names
+
 ################# Rhat and Effective Samples
 # Check all the relevant parameters
-fit$fit$summary()
+fit$fit$summary("dyad_effects")
 fit$fit$summary("focal_effects")
 fit$fit$summary("target_effects")
 fit$fit$summary("block_effects")

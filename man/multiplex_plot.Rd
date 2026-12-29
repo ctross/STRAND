@@ -2,7 +2,7 @@
 % Please edit documentation in R/multiplex_plot.R
 \name{multiplex_plot}
 \alias{multiplex_plot}
-\title{Plot multiplex random effects in matrix form}
+\title{Plot multiplex random effects in matrix form.}
 \usage{
 multiplex_plot(
   input,
@@ -22,13 +22,13 @@ multiplex_plot(
 
 \item{type}{Plot dyadic reciprocity ("dyadic") or generalized reciprocity ("generalized")?.}
 
-\item{mode}{For dyadic plots, should the dyadic correlation "cor" be plotted, or the dyadic covariance "cov", or the adjusted dyadic+error correlation "adj".}
+\item{mode}{For dyadic plots, should the dyadic correlation "cor" be plotted, or the dyadic covariance "cov", or the adjusted dyadic+error correlation "adj". "cor" gives latent network correlations, "adj" gives measurement-level correlations.}
 
 \item{HPDI}{Highest Posterior Density Interval. Ranges in (0,1).}
 
 \item{plot}{Should a plot be displayed?}
 
-\item{export_as_table}{Should the tabular data rather than a ggplot object be returned?}
+\item{export_as_table}{Should the tabular data, rather than a ggplot object be returned?}
 
 \item{save_plot}{Should a plot be exported to working directory? If so, set save_plot="desired_filename.pdf".}
 
@@ -39,10 +39,10 @@ multiplex_plot(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot multiplex random effects in matrix form
+Plot multiplex random effects in matrix form.
 }
 \examples{
 \dontrun{

@@ -1,11 +1,12 @@
-#' A function to take logit
+#' A function to take the logit transform of a value.
 #'
-#' See McElreaths Rethinking package for details.
+#' See the Rethinking package from R. McElreath for details.
 #'
 #' @param x value
 #' @return logit(x)
 #' @export
 
 logit = function(x){
-    log(x) - log(1 - x)
+  y = log(x) - log(1 - x)
+  return(y)
 }

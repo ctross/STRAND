@@ -129,25 +129,25 @@ image(G$tie_strength[1,,]-t(G$tie_strength[1,,]))
 image(G$tie_strength[2,,]-t(G$tie_strength[2,,]))
 image(G$tie_strength[3,,]-t(G$tie_strength[3,,]))
 
-# As a hack to make layer 3 fully undirected, while keeping the current multiplex strucuture, we can add each layer to itself, but transpose layer 3:
+# As a hack to make layer 3 fully undirected, while keeping the current multiplex structure, we can add each layer to itself, but transpose layer 3:
 G$network2 = G$network
 G$samps2 = G$exposure
 
-G$network2[1,,] = G$network[1,,] + (G$network[1,,])  # Dont symmeterize
-G$network2[2,,] = G$network[2,,] + (G$network[2,,])  # Dont symmeterize
-G$network2[3,,] = G$network[3,,] + t(G$network[3,,]) # Fully symmeterize
+G$network2[1,,] = G$network[1,,] + (G$network[1,,])  # Dont symmetrize
+G$network2[2,,] = G$network[2,,] + (G$network[2,,])  # Dont symmetrize
+G$network2[3,,] = G$network[3,,] + t(G$network[3,,]) # Fully symmetrize
 
-G$samps2[1,,] = G$exposure[1,,] + (G$exposure[1,,])        # Dont symmeterize
-G$samps2[2,,] = G$exposure[2,,] + (G$exposure[2,,])        # Dont symmeterize
-G$samps2[3,,] = G$exposure[3,,] + t(G$exposure[3,,])       # Fully symmeterize
+G$samps2[1,,] = G$exposure[1,,] + (G$exposure[1,,])        # Dont symmetrize
+G$samps2[2,,] = G$exposure[2,,] + (G$exposure[2,,])        # Dont symmetrize
+G$samps2[3,,] = G$exposure[3,,] + t(G$exposure[3,,])       # Fully symmetrize
 
-######################## Pre-symmeterized
+######################## Pre-symmetrized
 par(mfrow=c(1,3))
 image(G$network[1,,])
 image(G$network[2,,])
 image(G$network[3,,])
 
-######################## Post-symmeterized
+######################## Post-symmetrized
 par(mfrow=c(1,3))
 image(G$network2[1,,])
 image(G$network2[2,,])
@@ -167,8 +167,8 @@ indiv =  data.frame(Mass=Mass,
                      )
 
 ### Col and row names are now a soft requirement
-# Ccan turn off with check_data_organization = FALSE, but its reccomended to always run checks on row and col names 
-# when applying STRAND models on real emprical data, just to be sure that everything is correctly organized.
+# Can turn off with check_data_organization = FALSE, but its recommended to always run checks on row and col names 
+# when applying STRAND models on real empirical data, just to be sure that everything is correctly organized.
 labels = paste("Ind", 1:N_id)
 colnames(outcome$Feeding) = rownames(outcome$Feeding) = labels
 colnames(outcome$Fighting) = rownames(outcome$Fighting) = labels
@@ -205,7 +205,7 @@ fit = fit_multiplex_model(data=dat,
                           dyad_regression = ~ Kinship + Dominance,      # Dyadic predictors should probably be undirected if used to predict other undirected layers.
                           mode="mcmc",
                           mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1,
-                                                        iter_warmup = 700, iter_sampling = 700,
+                                                        iter_warmup = 500, iter_sampling = 500,
                                                         max_treedepth = 11, adapt_delta = 0.95)
 )
 
@@ -267,7 +267,7 @@ df_plt$Outcome2 = c(
 
 df_plt$Variable2 = df_plt$Variable
 
-colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "TrueValues","Outcome2", "Variable2")
+colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P","rhat", "ess_bulk", "ess_tail", "TrueValues","Outcome2", "Variable2")
 
 df_plt$Median = as.numeric(df_plt$Median)
 df_plt$LI = as.numeric(df_plt$LI)
@@ -346,7 +346,7 @@ main_df$Variable = factor(main_df$Variable)
 main_df$Variable = factor(main_df$Variable, levels=rev(c("SD", "Age", "Mass", "Strength", "Dominance", "Kinship")))
 
 p = ggplot(main_df, aes(x = Variable, y = Median, ymin = LI, ymax = HI, group=Outcome)) + 
-           geom_linerange(size = 1, color=colors[4]) + 
+           geom_linerange(linewidth = 1, color=colors[4]) + 
            geom_point(size = 2, color=colors[4]) +
            geom_point(size = 2, aes(x = Variable, y = TrueValues, group=Outcome), color=colors[2], shape=18) +
            facet_grid(Type ~ Outcome, scales = "free_y", space = "free_y") + 
@@ -376,7 +376,7 @@ recip_df$Variable2 = gsub("Dyadic reciprocity - ", "", recip_df$Variable2)
 recip_df$Variable2 = gsub("Generalized reciprocity - ", "", recip_df$Variable2)
 
 p1 = ggplot(recip_df[which(recip_df$Type == "Generalized"),], aes(x = Variable2, y = Median, ymin = LI, ymax = HI, group=Outcome)) + 
-           geom_linerange(size = 1, color=colors[4]) + 
+           geom_linerange(linewidth = 1, color=colors[4]) + 
            geom_point(size = 2, color=colors[4]) +
            geom_point(size = 2, aes(x = Variable2, y = TrueValues, group=Outcome), color=colors[2], shape=18) +
            facet_grid(. ~ Type, scales = "free", space = "free") + 
@@ -396,7 +396,7 @@ p1
 
 
 p2 = ggplot(recip_df[which(recip_df$Type == "Dyadic"),], aes(x = Variable2, y = Median, ymin = LI, ymax = HI, group=Outcome)) + 
-           geom_linerange(size = 1, color=colors[4]) + 
+           geom_linerange(linewidth = 1, color=colors[4]) + 
            geom_point(size = 2, color=colors[4]) +
            geom_point(size = 2, aes(x = Variable2, y = TrueValues, group=Outcome), color=colors[2], shape=18) +
            facet_grid(. ~ Type, scales = "free", space = "free") + 

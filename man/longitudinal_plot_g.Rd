@@ -2,7 +2,7 @@
 % Please edit documentation in R/longitudinal_plot_g.R
 \name{longitudinal_plot_g}
 \alias{longitudinal_plot_g}
-\title{Plot multiplex random effects - generalized reciprocity}
+\title{Plot multiplex random effects - generalized reciprocity.}
 \usage{
 longitudinal_plot_g(
   input,
@@ -33,10 +33,10 @@ longitudinal_plot_g(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot multiplex random effects - generalized reciprocity
+Plot multiplex random effects - generalized reciprocity.
 }
 \examples{
 \dontrun{

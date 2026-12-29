@@ -3,7 +3,7 @@
 \docType{data}
 \name{AMENDS_Data}
 \alias{AMENDS_Data}
-\title{Friendship and sharing network data from a rural Colombian population}
+\title{Multi-wave friendship and sharing network data from a rural Colombian population}
 \format{
 An object of class \code{"list"}.
 }

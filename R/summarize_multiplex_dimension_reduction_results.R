@@ -1,11 +1,11 @@
-#' Organize Stan output and provide summaries of model parameters
+#' Organize Stan or NumPyro output and provide summaries of model parameters
 #' 
-#' This is a function to organize Stan output and provide summaries of key model parameters.
+#' This is a function to organize Stan or NumPyro output and provide summaries of key model parameters.
 #'
 #' @param input A STRAND model object, obtained by fitting a combined stochastic block and social relations model for multiplex dimension reduction.
-#' @param include_samples An indicator for the user to specify where raw samples, or only the summary statistics should be returned. Samples can take up a lot of space.
+#' @param include_samples An indicator for the user to specify if raw samples should be returned also, or if only the summary statistics should be returned. Samples can take up a lot of space.
 #' @param HPDI Highest Posterior Density Interval. Ranges in (0,1).
-#' @return A STRAND results object including summary table, a summary list, and samples.
+#' @return A STRAND results object including summary table, a summary list, and samples. NOTE: rhat and ess returned here come from a vectorized version of the MCMC samples. Final checks should be done by inspecting the multi-chain metrics in the "fit" object.  
 #' @export
 #' @examples
 #' \dontrun{
@@ -177,11 +177,11 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
      Q2 = dim(input$data$target_set)[2]-1
      Q3 = dim(input$data$dyad_set)[3]-1
 
-     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=7)
-     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=7)
-     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=7)
+     results_srm_focal = matrix(NA, nrow=(1+Q1) , ncol=10)
+     results_srm_target = matrix(NA, nrow=(1+Q2) , ncol=10)
+     results_srm_dyadic = matrix(NA, nrow=(1+Q3) , ncol=10)
 
-     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*2) , ncol=7)
+     results_srm_loadings = matrix(NA, nrow=(input$data$N_responses*3) , ncol=10)
 
     ######### Calculate all loadings
     for(m in 1:input$data$N_responses){
@@ -191,6 +191,14 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
     for(m in 1:input$data$N_responses){
      results_srm_loadings[m + input$data$N_responses,] = sum_stats(paste0("loading strength, ", attr(input$data,"layer_names")[m] ), samples$srm_model_samples$loadings[,m,2], HPDI)
     }
+
+    for(q in 1:input$data$N_responses){
+        if(outcome_mode == 4){
+        results_srm_loadings[2*input$data$N_responses + q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
+        } else{
+        results_srm_loadings[2*input$data$N_responses + q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,9))     
+        }
+      }
 
      results_list[[1]] = results_srm_loadings
 
@@ -227,19 +235,10 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
      results_list[[4]] = results_srm_dyadic
 
     ######### Calculate all block effects
-     results_srm_base = matrix(NA, nrow = 2 + input$data$N_responses + dim(block_effects)[2], ncol=7)
-     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized recipocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
-     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic recipocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
-      
-      for(q in 1:input$data$N_responses){
-        if(outcome_mode == 4){
-        results_srm_base[2+q,] = sum_stats(paste0("error sd, ", attr(input$data,"layer_names")[q]), c(samples$srm_model_samples$error_sd[,q]), HPDI)
-        } else{
-        results_srm_base[2+q,] = c(paste0("error sd, ", attr(input$data,"layer_names")[q]), rep(NA,6))     
-        }
-      }
-
- 
+     results_srm_base = matrix(NA, nrow = 2 + dim(block_effects)[2], ncol=10)
+     results_srm_base[1,] = sum_stats("focal-target effects rho (generalized reciprocity)", samples$srm_model_samples$focal_target_L[,2,1], HPDI)
+     results_srm_base[2,] = sum_stats("dyadic effects rho (dyadic reciprocity)", samples$srm_model_samples$dyadic_L[,2,1], HPDI)
+       
      group_ids_character_df = cbind(rep("Any",input$data$N_id),attr(input$data, "group_ids_character"))
 
      if(is.null(colnames(group_ids_character_df))){
@@ -266,7 +265,7 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
       for(b1 in 1:input$data$N_groups_per_var[q]){
       for(b2 in 1:input$data$N_groups_per_var[q]){
        ticker = ticker + 1  
-      results_srm_base[ 2 + input$data$N_responses + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
+      results_srm_base[ 2 + ticker,] = sum_stats(paste0("offset, ", group_ids_character[b1], " to ", group_ids_character[b2]), 
                                                                          samples$srm_model_samples$block_parameters[[q]][,b1,b2], HPDI)
      }}
 
@@ -276,14 +275,14 @@ summarize_multiplex_dimension_reduction_results = function(input, include_sample
 
    ############# Finally, merge all effects into a list
      for(i in 1:5)
-     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+     colnames(results_list[[i]]) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      names(results_list) = c("Layer loadings", "Focal effects: Out-degree", "Target effects: In-degree", "Dyadic effects", "Other estimates")
           
    results_out = rbind(results_srm_loadings, results_srm_focal, results_srm_target, results_srm_dyadic, results_srm_base)
    
    df = data.frame(results_out)
-   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+   colnames(df) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
    res_final = list(summary=df, summary_list=results_list)
 

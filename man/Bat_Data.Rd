@@ -5,7 +5,7 @@
 \alias{Bat_Data}
 \title{Blood sharing data in vampire bats}
 \format{
-An object of class \code{"list"}. N individuals = 19. The list contains three matrices (of dimension 19x19) containing data on licking duration, relatedness, and opportunity to be observed. 
+An object of class \code{"list"}. N individuals = 19. The list contains three matrices (of dimension 19 x 19) containing data on licking duration, relatedness, and opportunity to be observed. 
 Finally, there is covariate data on Sex.
 }
 \source{
@@ -15,7 +15,7 @@ Finally, there is covariate data on Sex.
 data(Bat_Data)
 }
 \description{
-Data on blood sharing observations. Kinship data is based on SPAGeDi software estimates from the authors STR data. See the reference to the original study below for full methodological information.
+Data on blood sharing observations. Kinship data is based on SPAGeDi software estimates from STR data. See the reference to the original study below for full methodological information.
 }
 \examples{
 data(Bat_Data)

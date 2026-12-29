@@ -2,7 +2,7 @@
 % Please edit documentation in R/rmvnorm2.R
 \name{rmvnorm2}
 \alias{rmvnorm2}
-\title{A function to simulate MV Normal data}
+\title{A function to simulate multivariate normal data.}
 \usage{
 rmvnorm2(
   n,
@@ -27,5 +27,5 @@ rmvnorm2(
 MV normal samples.
 }
 \description{
-See McElreaths Rethinking package for details
+See Rethinking package by R. McElreath for details.
 }

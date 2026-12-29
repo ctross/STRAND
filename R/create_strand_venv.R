@@ -1,9 +1,9 @@
-#' A function to create a Python venv for STRAND to use for NumPyro models
+#' A function to create a Python virtual environment for STRAND to use for NumPyro models.
 #'
-#' This is a simple helper function to get Python running smoothly
+#' This is a simple helper function to get Python running smoothly.
 #'
 #' @param rebuild The user needs to run this once as TRUE to rebuild. Inside of STRAND we will load the pre-built venv.
-#' @param verbose If TRUE, it will print details of GPU detections.
+#' @param verbose If TRUE, it will print details of GPU detection.
 #' @param mcmc_parameters A parameter list to control NUTS sampling. NumPyro uses the same control set as Stan.
 #' @export
 #'
@@ -80,7 +80,7 @@ create_strand_venv = function(rebuild = FALSE,
     }
    }
 
-   stop("This looks like you first time running a NumPyro model. Your toolchain has now been built, but you need to restart R before changes take effect. Try to run your model in a fresh R session.")
+   message("This looks like you first time running a NumPyro model. Your toolchain has now been built, but you need to restart R before changes take effect. Try to run your model in a fresh R session.")
   }
  
  if(rebuild == FALSE){
@@ -100,6 +100,3 @@ create_strand_venv = function(rebuild = FALSE,
  }
 
 }
-
-
-

@@ -2,7 +2,7 @@
 % Please edit documentation in R/logit.R
 \name{logit}
 \alias{logit}
-\title{A function to take logit}
+\title{A function to take the logit transform of a value.}
 \usage{
 logit(x)
 }
@@ -13,5 +13,5 @@ logit(x)
 logit(x)
 }
 \description{
-See McElreaths Rethinking package for details.
+See the Rethinking package from R. McElreath for details.
 }

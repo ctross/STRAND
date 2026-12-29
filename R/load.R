@@ -1,4 +1,6 @@
 #' A function to load some data when the package opens.
+#' 
+#' Much of this code was taken from the cmdstanr loading protocol.
 #'
 #' @param libname Library name.
 #' @param pkgname Package name.
@@ -59,7 +61,7 @@ latest_released_version = function(quiet=TRUE, ...) {
 }
 
 packageStartupMessage("STRAND: Social network analysis and simulation in R using Stan and NumPyro.")
-installed_version = "a_million_light_reflections"
+installed_version = "eyes_full_of_wonder"
 packageStartupMessage(paste0("This version of STRAND is: ", installed_version, "."))
 
 tryCatch({
@@ -78,12 +80,3 @@ tryCatch({
   })
 
 }
-
-
-
-
-
-
-
-
-

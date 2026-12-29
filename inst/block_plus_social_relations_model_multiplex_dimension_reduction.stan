@@ -28,10 +28,12 @@ data{
     int link_mode;                              //# Link type
     real expected_ties;                         //# Density measure to stop reflection loading
     int stop_reflection_invariance;             //# Boolean to turn on penalty
+    real penalty_raw;                           //# penalty term on sparsity
+    vector[N_responses] prior_loadings;         //#         
 }
 
 transformed data{
-  //# Refactor to the first predictor slot, becuase it is unity
+  //# Refactor to the first predictor slot, because it is unity
     matrix[N_id, N_params[1]-1] focal_predictors;           //# Same as focal_set without first column
     matrix[N_id, N_params[2]-1] target_predictors;          //# Same as target_set without first column
     array[N_id, N_id, N_params[3]-1] real dyad_predictors;  //# Same as dyad_set without first shelf
@@ -82,7 +84,7 @@ transformed data{
      }}
     
     S = expected_ties;
-    penalty = S^(1/priors[19,1]);
+    penalty = S^(1/penalty_raw);
 }
 
 parameters{
@@ -108,7 +110,8 @@ parameters{
     vector<lower=0>[N_responses] error_sigma;  
 
     //# Loading parameters
-    matrix[N_responses, 2] alpha_raw; 
+    vector[N_responses] alpha_intecept_raw; 
+    vector<lower=0>[N_responses] alpha_slope_raw;
     real<lower=0> alpha_1_2;
 }
 
@@ -120,8 +123,12 @@ transformed parameters{
     D_corr = tcrossprod(dr_L);  
     G_corr = tcrossprod(sr_L); 
 
-    alpha = alpha_raw;
-    alpha[1,2] = alpha_1_2;
+    for(s in 1:N_responses){
+      alpha[s,1] = alpha_intecept_raw[s];
+      alpha[s,2] = alpha_slope_raw[s]*prior_loadings[s];
+    }
+
+     alpha[1,2] = alpha_1_2;
 }
 
 model{
@@ -134,8 +141,9 @@ model{
     matrix[N_id, N_id] p;                                      //# Scrap  
 
     //# Loading priors
-    to_vector(alpha_raw) ~ normal(0, 5);   
-    alpha_1_2 ~ normal(3, 3);
+    alpha_intecept_raw ~ normal(0, 2);   
+    alpha_slope_raw ~ normal(4, 2);   
+    alpha_1_2 ~ normal(4, 2);
            
     //# Sender-receiver priors for social relations model
     for(i in 1:N_id)

@@ -2,7 +2,7 @@
 % Please edit documentation in R/sum_stats.R
 \name{sum_stats}
 \alias{sum_stats}
-\title{A function to summarize samples}
+\title{A function to summarize samples.}
 \usage{
 sum_stats(y, x, z)
 }

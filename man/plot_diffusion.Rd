@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_diffusion.R
 \name{plot_diffusion}
 \alias{plot_diffusion}
-\title{A function to simulate a network-based diffusion proccess using the STRAND framework}
+\title{A function to simulate a network-based diffusion process using the STRAND framework.}
 \usage{
 plot_diffusion(long_data, palette = c("#13667B", "#35ABC0"))
 }

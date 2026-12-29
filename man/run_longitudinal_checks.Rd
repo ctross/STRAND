@@ -2,7 +2,7 @@
 % Please edit documentation in R/run_longitudinal_checks.R
 \name{run_longitudinal_checks}
 \alias{run_longitudinal_checks}
-\title{An internal function to check that a list of STRAND data objects can be merged into a longitudinal object}
+\title{An internal function to check that a list of STRAND data objects can be merged into a longitudinal object.}
 \usage{
 run_longitudinal_checks(data, pass)
 }
@@ -15,5 +15,5 @@ run_longitudinal_checks(data, pass)
 Returns an error if objects do not match.
 }
 \description{
-An internal function to check that a list of STRAND data objects can be merged into a longitudinal object
+An internal function to check that a list of STRAND data objects can be merged into a longitudinal object.
 }

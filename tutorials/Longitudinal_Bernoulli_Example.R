@@ -163,7 +163,7 @@ fit_1 = fit_longitudinal_model(long_data=dat_long,
                                   priors=NULL
                                   )
 
-res_1 = summarize_longitudinal_bsrm_results(fit_1)
+res_1 = summarize_strand_results(fit_1)
 
 palLH = plvs_vltra("mystic_mausoleum", elements=c(7,5))
 palM = plvs_vltra("skinny_dipping", elements=c(4))
@@ -209,5 +209,5 @@ process_block_parameters(fit_1, "Embera to Afrocolombian", "Afrocolombian to Emb
 )
 
 pal = plvs_vltra("mystic_mausoleum", elements=c(1,3,7))
-longitudinal_plot(fit_1, type="custom", results=block_pars, plot = TRUE, save_plot = "Block_params.pdf", height=6, width=6, palette=pal)
+longitudinal_plot(fit_1, type="custom", results=block_pars, plot = TRUE, height=6, width=6, palette=pal)
 

@@ -1,4 +1,4 @@
-#' Food and Money sharing data from a rural Colombian population
+#' Food and Money sharing data from a rural Colombian population.
 #'
 #' Self-report data on transfers, double-sampled, paired with covariate data. 
 #'

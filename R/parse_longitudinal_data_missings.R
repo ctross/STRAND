@@ -1,7 +1,7 @@
 #' An internal function to parse a list of STRAND data objects into a longitudinal object and then apply regression models.
 #' 
 #' @param data A data objects of class STRAND, prepared using the make_strand_data() function. The data object must include all covariates used in the formulas of the fit_longitudinal_model function.
-#' @param block_regression A formula for the block-level predictors. This should be specified as in lm(), e.g.: ~ Ethnicity + Sex. Dont use interactions, however.
+#' @param block_regression A formula for the block-level predictors. This should be specified as in lm(), e.g.: ~ Ethnicity + Sex. Do not use interactions, however.
 #' @param focal_regression A formula for the predictors of out-degree (i.e., focal effects, or the effects of individual covariates on outgoing ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param target_regression A formula for the predictors of in-degree (i.e., target effects, or the effects of individual covariates on incoming ties). This should be specified as in lm(), e.g.: ~ Age * Education
 #' @param dyad_regression A formula for the predictors of dyadic relationships. This should be specified as in lm(), e.g.: ~ Kinship + Friendship
@@ -35,7 +35,7 @@ parse_longitudinal_data_missings = function(data,
         stop("No block covariate data has been provided. block_regression must equal ~ 1 ")
     }
 
-    ################################################################ Dyad model matrix
+    ################################################################ Dyadic model matrix
      if(data$N_dyadic_predictors>0){
      dyad_dims = c(data$N_id, data$N_id, length(dyad_names))
 
@@ -74,7 +74,7 @@ parse_longitudinal_data_missings = function(data,
 
     ################################################################ Block model matrix
      if(data$N_block_predictors>0){
-      data$block_set = model_matrix_strand(block_regression , model.frame(~ ., data$block_predictors, na.action=na.pass), "block_regression")
+      data$block_set = model_matrix_strand(block_regression, model.frame(~ ., data$block_predictors, na.action=na.pass), "block_regression")
      } else{
       data$block_set = as.array(matrix(1, nrow=data$N_id, ncol=1))
       colnames(data$block_set) = "(Intercept)"

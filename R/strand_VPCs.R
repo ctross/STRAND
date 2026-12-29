@@ -27,17 +27,17 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
     }
 
     if(!attributes(input)$fit_type %in% c("mcmc","numpyro")){
-      if(attributes(input)$fit_type == "vb"){
-         warning("Final, publication-ready model fits for STRAND models should always be produced using MCMC! Variational inference via Pathfinder can be used in Stan
-              during experimental model runs, but final inferences should be based on MCMC sampling. In our tests, Pathfinder results are decently similar to MCMC results, 
-              but often failed to recover strong true effects. ")  
-         } else{
-         stop("Fitted results can only be reorganized for STRAND model objects fit using MCMC. Variational inference or optimization can be used in Stan
-              during experimental model runs, but final inferences should be based on MCMC sampling.")  
-      }    
+         stop("strand_VPCs() can only be used on mcmc or numpyro fits.")   
     }
 
     if(!n_partitions %in% c(3,4,5)){stop("n_partitions must be 3, 4, or 5")}
+
+    supported_models = c("SRM", "SRM+SBM", "SRM+SBM+ME", "LNM", "LNM+Flows", "Multiplex", "Longitudinal")
+    model_type = attr(input, "model_type")
+
+    if(is.null(model_type) || !model_type %in% supported_models){
+     stop("strand_VPCs() does not support model_type: ", deparse(model_type))
+    }
 
     ###################################################### Create samples 
     N_responses = input$data$N_responses
@@ -159,7 +159,7 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
     results_list_vpcs5 = list()
     results_list_vpcs5b = list()
 
-    ######### Calculate all variance componants
+    ######### Calculate all variance components
 
      for(q in 1:N_responses){
       ################################### Three-way  
@@ -222,22 +222,22 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
      results_list_5b_vpcs = list()
 
     ################### SRM model
-     results_vcs3 = matrix(NA, nrow=3, ncol=7)
-     results_vpcs3 = matrix(NA, nrow=3, ncol=7)
+     results_vcs3 = matrix(NA, nrow=3, ncol=10)
+     results_vpcs3 = matrix(NA, nrow=3, ncol=10)
 
-     results_vcs4 = matrix(NA, nrow=4, ncol=7)
-     results_vpcs4 = matrix(NA, nrow=4, ncol=7)
+     results_vcs4 = matrix(NA, nrow=4, ncol=10)
+     results_vpcs4 = matrix(NA, nrow=4, ncol=10)
 
-     results_vcs5 = matrix(NA, nrow=5, ncol=7)
-     results_vpcs5 = matrix(NA, nrow=5, ncol=7)
+     results_vcs5 = matrix(NA, nrow=5, ncol=10)
+     results_vpcs5 = matrix(NA, nrow=5, ncol=10)
 
-     results_vcs5b = matrix(NA, nrow=4, ncol=7)
-     results_vpcs5b = matrix(NA, nrow=4, ncol=7)
+     results_vcs5b = matrix(NA, nrow=4, ncol=10)
+     results_vpcs5b = matrix(NA, nrow=4, ncol=10)
 
     ######### Calculate all corr and block effects
     layer_names_long = c(paste0(layer_names, " (out)"), paste0(layer_names, " (in)"))
     layer_names_long2 = c(paste0(layer_names, " (i to j)"), paste0(layer_names, " (j to i)"))
-     results_srm_base = matrix(NA, nrow = (2*N_responses*(2*N_responses-1)), ncol=7)
+     results_srm_base = matrix(NA, nrow = (2*N_responses*(2*N_responses-1)), ncol=10)
      ticker = 0
 
      for(m in 1:((N_responses*2)-1)){
@@ -299,19 +299,19 @@ strand_VPCs = function(input, n_partitions = 5, merge_noise_terms = TRUE, HPDI=0
    
 
 
-      colnames(results_vcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_vcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs3) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
-      colnames(results_vcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_vcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs4) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
-      colnames(results_vcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")
+      colnames(results_vcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs5) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")
 
-      colnames(results_vcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
-      colnames(results_vpcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P")
+      colnames(results_vcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
+      colnames(results_vpcs5b) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail")
 
-      colnames(results_srm_base) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P") 
+      colnames(results_srm_base) = c("Variable", "Median", paste("HPDI", (1-HPDI)/2, sep=":"), paste("HPDI", (1+HPDI)/2, sep=":"), "Mean","SD","P","rhat", "ess_bulk","ess_tail") 
 
      results_list_3_vcs[[q]] = results_vcs3
      results_list_4_vcs[[q]]  = results_vcs4

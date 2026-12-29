@@ -1,19 +1,19 @@
-// Correlation matrix methods contributed to STRAND by Sean Pinkney
+// This correlation matrix method contributed to STRAND by Sean Pinkney
 // Copyright 2025 Sean Pinkney <sean.pinkney@gmail.com>
 // Subject to the BSD 3-Clause License 
 
-functions {
-  vector lb_ub_lp(vector y, real lb, real ub) {
-     target += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
+functions{
+  vector lb_ub_jacobian(vector y, real lb, real ub) {
+     jacobian += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
     return lb + (ub - lb) * inv_logit(y);
   }
   
-  real lb_ub_lp(real y, real lb, real ub) {
-     target += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
+  real lb_ub_jacobian(real y, real lb, real ub) {
+     jacobian += log(ub - lb) + log_inv_logit(y) + log1m_inv_logit(y);
     return lb + (ub - lb) * inv_logit(y);
   }
   
-  matrix cholesky_corr_constrain_lp(int K, vector raw, int N_blocks,
+  matrix cholesky_corr_constrain_jacobian(int K, vector raw, int N_blocks,
                                     array[,] int res_index,
                                     array[] int res_id, vector lb, vector ub) {
     matrix[K, K] L = rep_matrix(0, K, K);
@@ -24,7 +24,7 @@ functions {
     int res_row = 1;
     
     L[1, 1] = 1;
-    L[2, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+    L[2, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
     L[2, 2] = sqrt(1 - L[2, 1] ^ 2);
     cnt += 1;
     
@@ -37,7 +37,7 @@ functions {
     for (i in 3 : K) {
       if (res_index[res_row, 1] == i && res_index[res_row, 2] == 1) {
         if (res_id_cnt[res_id[res_row]] == 1) {
-          L[i, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+          L[i, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
           x_cache[res_id[res_row]] = L[i, 1];
           res_id_cnt[res_id[res_row]] += 1;
           cnt += 1;
@@ -46,7 +46,7 @@ functions {
         }
         res_row += 1;
       } else {
-        L[i, 1] = lb_ub_lp(raw[cnt], lb[cnt], ub[cnt]);
+        L[i, 1] = lb_ub_jacobian(raw[cnt], lb[cnt], ub[cnt]);
         cnt += 1;
       }
       
@@ -60,17 +60,17 @@ functions {
         
         if (res_index[res_row, 1] == i && res_index[res_row, 2] == j) {
           if (res_id_cnt[res_id[res_row]] == 1) {
-            L[i, j] = lb_ub_lp(raw[cnt], low, up);
+            L[i, j] = lb_ub_jacobian(raw[cnt], low, up);
             x_cache[res_id[res_row]] = L[i, j] * L[j, j] + b1;
             res_id_cnt[res_id[res_row]] += 1;
             cnt += 1;
           } else {
             L[i, j] = (x_cache[res_id[res_row]] - b1) / L[j, j];
-            target += -log(L[j, j]);
+            jacobian += -log(L[j, j]);
           }
           res_row = res_row == N_res ? N_res : res_row + 1;
         } else {
-          L[i, j] = lb_ub_lp(raw[cnt], low, up);
+          L[i, j] = lb_ub_jacobian(raw[cnt], low, up);
           cnt += 1;
         }
         l_ij_old = log_diff_exp(l_ij_old, 2 * log(abs(L[i, j])));
@@ -80,16 +80,16 @@ functions {
     return L;
   }
 
- vector corr_unconstrain_lp(vector x) {
+ vector corr_unconstrain_jacobian(vector x) {
   int N = num_elements(x);
   vector[N] tanh_x = tanh(x);
-   target += sum(log1m(square(tanh_x)));
+   jacobian += sum(log1m(square(tanh_x)));
   return tanh_x;
 }
  
- matrix cholesky_corr_unconstrain_lp(int K, vector y) {
+ matrix cholesky_corr_unconstrain_jacobian(int K, vector y) {
   int k_choose_2 = (K * (K - 1)) %/% 2;
-  vector[k_choose_2] z = corr_unconstrain_lp(y);
+  vector[k_choose_2] z = corr_unconstrain_jacobian(y);
   matrix[K, K] x = rep_matrix(0, K, K);
   int iter = 0;
   
@@ -103,7 +103,7 @@ functions {
     if (i > 2) {
       for (j in 2 : i - 1) {
         iter += 1;
-        target += 0.5 * log1m(sum_sqs);
+        jacobian += 0.5 * log1m(sum_sqs);
         x[i, j] = z[iter] * sqrt(1.0 - sum_sqs);
         sum_sqs += square(x[i, j]);
       }
@@ -342,14 +342,14 @@ transformed parameters{
 
     //# If random_effects_mode = 1, for time-variant
     if(random_effects_mode==1){
-      dr_L = cholesky_corr_constrain_lp(2*N_responses, dr_par_set, N_dr_bindings, dr_indices, dr_id, lb, ub); 
-      sr_L = cholesky_corr_unconstrain_lp(2*N_responses, sr_par_set);  
+      dr_L = cholesky_corr_constrain_jacobian(2*N_responses, dr_par_set, N_dr_bindings, dr_indices, dr_id, lb, ub); 
+      sr_L = cholesky_corr_unconstrain_jacobian(2*N_responses, sr_par_set);  
     }
 
     //# If random_effects_mode = 2, for time-invariant
     if(random_effects_mode==2){
-      dr_L = cholesky_corr_constrain_lp(2*N_responses, dr_par_set, N_dr_bindings_l, dr_indices_l, dr_id_l, lb, ub);  
-      sr_L = cholesky_corr_constrain_lp(2*N_responses, sr_par_set, N_sr_bindings_l, sr_indices_l, sr_id_l, lb, ub); 
+      dr_L = cholesky_corr_constrain_jacobian(2*N_responses, dr_par_set, N_dr_bindings_l, dr_indices_l, dr_id_l, lb, ub);  
+      sr_L = cholesky_corr_constrain_jacobian(2*N_responses, sr_par_set, N_sr_bindings_l, sr_indices_l, sr_id_l, lb, ub); 
     }
 }
 

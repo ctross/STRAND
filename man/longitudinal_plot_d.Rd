@@ -2,7 +2,7 @@
 % Please edit documentation in R/longitudinal_plot_d.R
 \name{longitudinal_plot_d}
 \alias{longitudinal_plot_d}
-\title{Plot longitudinal random effects - dyadic reciprocity}
+\title{Plot longitudinal random effects - dyadic reciprocity.}
 \usage{
 longitudinal_plot_d(
   input,
@@ -36,10 +36,10 @@ longitudinal_plot_d(
 \item{palette}{Override the default palette with a 3-vector of color codes.}
 }
 \value{
-A figure or tabluar data to make a figure.
+A figure or tabular data to make a figure.
 }
 \description{
-Plot longitudinal random effects - dyadic reciprocity
+Plot longitudinal random effects - dyadic reciprocity.
 }
 \examples{
 \dontrun{

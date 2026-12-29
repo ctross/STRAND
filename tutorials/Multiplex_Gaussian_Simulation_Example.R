@@ -14,7 +14,6 @@ set.seed(46+2)
 library(STRAND)
 library(stringr)
 library(ggplot2)
-library(psych)
 
 
 # Make data
@@ -188,7 +187,7 @@ fit = fit_multiplex_model(data=dat,
                           dyad_regression = ~ Kinship + Dominance,
                           mode="mcmc",
                           mcmc_parameters = list(chains = 1, parallel_chains = 1, refresh = 1, seed=67,
-                                                        iter_warmup = 1000, iter_sampling = 1000,
+                                                        iter_warmup = 500, iter_sampling = 500,
                                                         max_treedepth = 12, adapt_delta = 0.95)
 )
 
@@ -257,7 +256,7 @@ df_plt$Outcome2 = c(
 
 df_plt$Variable2 = df_plt$Variable
 
-colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "TrueValues","Outcome2", "Variable2")
+colnames(df_plt) = c("Variable", "Median", "LI", "HI", "Mean", "SD", "P", "rhat", "ess_bulk", "ess_tail", "TrueValues","Outcome2", "Variable2")
 
 df_plt$Median = as.numeric(df_plt$Median)
 df_plt$LI = as.numeric(df_plt$LI)

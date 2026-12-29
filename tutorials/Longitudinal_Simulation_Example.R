@@ -2,11 +2,11 @@
 ###################################### Load packages
  library(stringr)
  library(ggplot2)
- library(psych)
  library(Matrix)
  library(igraph)
  library(STRAND)
- library(PlvsVltra)
+ # install_github('ctross/PlvsVltra')
+ library(PlvsVltra) # for colors
 
 ###################################### Make simulated longitudinal data
  set.seed(666)
@@ -493,7 +493,7 @@ df_plt$Wave2 = ifelse(str_detect(df_plt$Variable, "Time 1"), "Time 1",
 ################################################################# Coloration
 make_blocks = function(df,B,t,Par,par){
   pat = df[which(df$Block==Par & df$Wave == t),]
-  colnames(pat) = c("Variable", "Median", "L", "H", "Mean", "SD", "Block", "Wave", "Wave2")
+  colnames(pat) = c("Variable", "Median", "L", "H", "Mean", "SD","P","rhat","ess_bulk","ess_tail", "Block", "Wave", "Wave2")
   pat$Variable = gsub(paste0("offset, Time ", t, " - "), "", pat$Variable)
 
   X = mean(as.numeric(pat$Mean))
